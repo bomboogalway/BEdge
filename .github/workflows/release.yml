@@ -196,10 +196,36 @@ jobs:
             }
           }
 
+          $notesText = ''
+          if (Test-Path 'RELEASE_NOTES.md') {
+            $lines = Get-Content 'RELEASE_NOTES.md'
+            $capturing = $false
+            $bullets = New-Object System.Collections.Generic.List[string]
+            foreach ($line in $lines) {
+              if ($line -match ("^###\s+v?" + [regex]::Escape($env:RELEASE_VERSION) + "\b")) {
+                $capturing = $true
+                continue
+              }
+              if ($capturing -and $line -match '^###\s+|^---') { break }
+              if ($capturing -and $line -match '^\s*-\s+(.+)$') {
+                $clean = ($Matches[1] -replace '\*\*([^*]+)\*\*', '$1' -replace '`([^`]+)`', '$1').Trim()
+                if ($clean) { $bullets.Add($clean) }
+              }
+            }
+            if ($bullets.Count -gt 0) {
+              $notesText = ($bullets | Select-Object -First 3) -join ' '
+            }
+          }
+          if ([string]::IsNullOrWhiteSpace($notesText)) {
+            $commitSubject = (git log -1 --pretty=%s 2>$null | Out-String).Trim()
+            $notesText = if ($commitSubject) { $commitSubject } else { "BEdge v$env:RELEASE_VERSION Windows release." }
+          }
+          if ($notesText.Length -gt 240) { $notesText = $notesText.Substring(0, 237) + '...' }
+
           $manifest = [ordered]@{
             version = $env:RELEASE_VERSION
             publishedAt = (Get-Date -Format 'yyyy-MM-dd')
-            releaseNotes = "BEdge v$env:RELEASE_VERSION signed Windows release."
+            releaseNotes = $notesText
             releaseUrl = "https://github.com/${{ github.repository }}/releases/tag/v$env:RELEASE_VERSION"
             downloadUrl = "$baseUrl/BEdge_Setup_x64.exe"
             sha256 = (Get-FileHash -Path 'dist\BEdge_Setup_x64.exe' -Algorithm SHA256).Hash.ToLowerInvariant()

@@ -10,7 +10,9 @@
 
 #define MyAppName "BEdge – Microsoft Edge Removal Tool"
 #define MyAppShortName "BEdge"
-#define MyAppVersion "1.6.0"
+#ifndef MyAppVersion
+  #define MyAppVersion "1.6.0"
+#endif
 #define MyAppPublisher "Bomboo Galway Design Company"
 #define MyAppURL "https://bomboogalway.com"
 #define MyAppExeName "BEdge.exe"

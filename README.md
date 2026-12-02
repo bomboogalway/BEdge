@@ -124,4 +124,8 @@ Free code signing provided by [SignPath.io](https://signpath.io), certificate by
 4. In `bomboogalway/BEdge` **Settings -> Secrets and variables -> Actions**:
    - Add Secret: `SIGNPATH_API_TOKEN`
    - Add Variable: `SIGNPATH_ORGANIZATION_ID` (and optional `SIGNPATH_PROJECT_SLUG`, defaults to `bedge`)
-5. Push a tag (`git tag v1.6.0 && git push origin v1.6.0`) to produce Authenticode-signed releases automatically.
+### Direct GitHub Release & Push-Notification Publishing
+BEdge's built-in updater & Windows push notifications poll `https://github.com/bomboogalway/BEdge/releases/latest/download/bedge-update.json` directly from GitHub Releases. To ship a new update directly from Git (bumping versions, running tests, building & publishing installers + `bedge-update.json`):
+```powershell
+.\tools\Publish-Update.ps1 -Version 1.6.1 -Notes "Short summary shown in update notifications"
+```

@@ -86,7 +86,7 @@ namespace BEdge.Core
     /// </summary>
     public static class UpdateManager
     {
-        public const string DefaultManifestUrl = "https://bomboogalway.com/bedge/bedge-update.json";
+        public const string DefaultManifestUrl = "https://github.com/bomboogalway/BEdge/releases/latest/download/bedge-update.json";
 
         public static bool IsNewerVersion(string candidate, string current)
         {
@@ -223,7 +223,8 @@ namespace BEdge.Core
             try
             {
                 ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
-                using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
+                using var handler = new HttpClientHandler { AllowAutoRedirect = true };
+                using var client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(15) };
                 client.DefaultRequestHeaders.UserAgent.ParseAdd($"BEdge/{current}");
 
                 var json = await client.GetStringAsync(uri).ConfigureAwait(false);
@@ -266,7 +267,8 @@ namespace BEdge.Core
             {
                 progress?.Report(new ProgressInfo(5, "Connecting to update server…"));
                 ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
-                using var client = new HttpClient { Timeout = TimeSpan.FromMinutes(4) };
+                using var handler = new HttpClientHandler { AllowAutoRedirect = true };
+                using var client = new HttpClient(handler) { Timeout = TimeSpan.FromMinutes(4) };
                 client.DefaultRequestHeaders.UserAgent.ParseAdd($"BEdge/{BackupManager.AppVersion}");
 
                 using var resp = await client.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead, ct).ConfigureAwait(false);

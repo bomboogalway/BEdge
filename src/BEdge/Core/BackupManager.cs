@@ -50,7 +50,11 @@ namespace BEdge.Core
 
         public static AppSettings Load()
         {
-            const string legacyUrl = "https://github.com/bedge-project/bedge/releases/latest/download/bedge-update.json";
+            var legacyUrls = new[]
+            {
+                "https://github.com/bedge-project/bedge/releases/latest/download/bedge-update.json",
+                "https://bomboogalway.com/bedge/bedge-update.json"
+            };
             try
             {
                 if (File.Exists(KnownPaths.SettingsFile))
@@ -58,7 +62,7 @@ namespace BEdge.Core
                     var loaded = JsonUtil.Load<AppSettings>(KnownPaths.SettingsFile) ?? new AppSettings();
                     loaded.Theme = "Dark";
                     if (string.IsNullOrWhiteSpace(loaded.UpdateManifestUrl)
-                        || string.Equals(loaded.UpdateManifestUrl.Trim(), legacyUrl, StringComparison.OrdinalIgnoreCase))
+                        || legacyUrls.Any(u => string.Equals(loaded.UpdateManifestUrl.Trim(), u, StringComparison.OrdinalIgnoreCase)))
                     {
                         loaded.UpdateManifestUrl = UpdateManager.DefaultManifestUrl;
                     }

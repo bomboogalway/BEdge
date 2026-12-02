@@ -17,7 +17,7 @@ You can inspect or delete any of these folders directly from **Settings -> Open 
 
 ## Optional Network Access
 Core scanning, Edge/IE/WebView2 removal, leftover cleanup, and recovery **never** connect to the internet. Network access only occurs if you keep optional **Check for Updates** enabled or manually check for updates:
-- BEdge sends a read-only HTTPS GET request to the configured manifest URL (default: `https://bomboogalway.com/bedge/bedge-update.json`) with the `BEdge/<version>` User-Agent header.
+- BEdge sends a read-only HTTPS GET request to the configured manifest URL (default: `https://github.com/bomboogalway/BEdge/releases/latest/download/bedge-update.json`) with the `BEdge/<version>` User-Agent header.
 - No personal data, machine identifiers, or system scan contents are transmitted.
 - Downloaded updates are verified using SHA-256 and Windows Authenticode trust checks (`WinVerifyTrust`) before launch.
 

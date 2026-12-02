@@ -394,6 +394,8 @@ namespace BEdge.Tests
 
         private static void TestUpdateManifestAndVersionResolution()
         {
+            Assert(UpdateManager.DefaultManifestUrl == "https://github.com/bomboogalway/BEdge/releases/latest/download/bedge-update.json",
+                $"Expected GitHub Releases DefaultManifestUrl, got '{UpdateManager.DefaultManifestUrl}'");
             Assert(UpdateManager.IsNewerVersion("1.6.0", "1.5.0"), "1.6.0 should be newer than 1.5.0");
             Assert(UpdateManager.IsNewerVersion("v2.0.0", "1.6.0"), "v2.0.0 should parse with leading v");
             Assert(!UpdateManager.IsNewerVersion("1.6.0", "1.6.0"), "Equal versions must not report newer");
