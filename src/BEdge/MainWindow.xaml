@@ -1,0 +1,308 @@
+<Window x:Class="BEdge.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:BEdge.Views"
+        Title="BEdge – Microsoft Edge Removal Tool"
+        Icon="Assets/BEdge.ico"
+        Width="1264" Height="824"
+        MinWidth="1004" MinHeight="684"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterScreen"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        UseLayoutRounding="True"
+        FontFamily="{StaticResource AppFontRegular}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        Background="Transparent">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome x:Name="AppWindowChrome"
+                      CaptionHeight="58"
+                      ResizeBorderThickness="14"
+                      GlassFrameThickness="0"
+                      CornerRadius="14"
+                      UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <Grid>
+        <!-- Dedicated sibling shadow layer so ClearType text inside RootGrid stays razor-sharp -->
+        <Border x:Name="ShadowLayer" Margin="12" CornerRadius="14" Background="{DynamicResource AppBackgroundBrush}" IsHitTestVisible="False">
+            <Border.Effect>
+                <DropShadowEffect x:Name="ShellShadow" Color="#000000" BlurRadius="22" ShadowDepth="4" Direction="270" Opacity="0.45" />
+            </Border.Effect>
+        </Border>
+
+        <Border x:Name="OuterChromeBorder" Margin="12" CornerRadius="14" BorderBrush="{DynamicResource ShellBorderBrush}" BorderThickness="1"
+                Background="{DynamicResource AppBackgroundBrush}" SnapsToDevicePixels="True">
+            <Grid x:Name="RootGrid" SizeChanged="RootGrid_SizeChanged">
+                <Grid.Clip>
+                    <RectangleGeometry x:Name="RootClip" RadiusX="13" RadiusY="13" Rect="0,0,1238,798" />
+                </Grid.Clip>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="228" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Sidebar -->
+                <Border Grid.Column="0" Background="{DynamicResource NavBackgroundBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="0,0,1,0">
+                    <DockPanel LastChildFill="True">
+                        <!-- Brand Header (46px aligned with top chrome) -->
+                        <Grid DockPanel.Dock="Top" Height="46" Margin="14,0,12,4">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Width="30" Height="30" CornerRadius="8" Background="{DynamicResource BrandSurfaceBrush}"
+                                        BorderBrush="{DynamicResource BrandBorderBrush}" BorderThickness="1">
+                                    <Image Source="Assets/BEdge.png" Width="21" Height="21" RenderOptions.BitmapScalingMode="HighQuality">
+                                        <Image.Effect>
+                                            <DropShadowEffect Color="#E5484D" BlurRadius="10" ShadowDepth="0" Opacity="0.45" />
+                                        </Image.Effect>
+                                    </Image>
+                                </Border>
+                                <TextBlock Text="BEdge" FontSize="15.5" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" />
+                                <Border Margin="8,0,0,0" Padding="6,2" CornerRadius="6" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1" VerticalAlignment="Center">
+                                    <TextBlock x:Name="VersionText" Text="1.6.0 · x64" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" />
+                                </Border>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Bottom WebView2 Shield Card (clickable) -->
+                        <Border x:Name="SidebarShieldCard" DockPanel.Dock="Bottom" Margin="10,6,10,12" Padding="11,9" CornerRadius="10"
+                                Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1"
+                                Cursor="Hand" MouseLeftButtonUp="SidebarShield_Click"
+                                WindowChrome.IsHitTestVisibleInChrome="True">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Ellipse x:Name="SidebarShieldDot" Width="7" Height="7" Fill="{DynamicResource GoodBrush}" VerticalAlignment="Center" Margin="0,1,7,0" />
+                                    <TextBlock x:Name="SidebarShieldTitle" Text="WebView2 Protected" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource GoodBrush}" />
+                                </StackPanel>
+                                <TextBlock x:Name="SidebarShieldSub" Text="Runtime &amp; Windows protected" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" Margin="14,2,0,0" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Grouped Navigation -->
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" WindowChrome.IsHitTestVisibleInChrome="True">
+                            <StackPanel Margin="0,6,0,6">
+                                <TextBlock Text="OVERVIEW" Style="{StaticResource MicroLabelStyle}" Margin="16,4,12,4" />
+                                <RadioButton x:Name="NavDashboard" Style="{StaticResource NavRadioStyle}" IsChecked="True" Click="Nav_Click" Tag="Dashboard">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE80F;" FontSize="14" VerticalAlignment="Center" Width="22" />
+                                        <TextBlock Text="Dashboard" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </RadioButton>
+
+                                <TextBlock Text="REMOVAL &amp; CLEANUP" Style="{StaticResource MicroLabelStyle}" Margin="16,12,12,4" />
+                                <RadioButton x:Name="NavWizard" Style="{StaticResource NavRadioStyle}" Click="Nav_Click" Tag="Wizard">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image Source="{StaticResource EdgeBrandIcon}" Width="15" Height="15" VerticalAlignment="Center" Margin="0,0,7,0" RenderOptions.BitmapScalingMode="HighQuality" />
+                                        <TextBlock Text="Edge Removal Wizard" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </RadioButton>
+                                <RadioButton x:Name="NavInternetExplorer" Style="{StaticResource NavRadioStyle}" Click="Nav_Click" Tag="InternetExplorer">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Image Source="{StaticResource IeBrandIcon}" Width="15" Height="15" VerticalAlignment="Center" Margin="0,0,7,0" RenderOptions.BitmapScalingMode="HighQuality" />
+                                        <TextBlock Text="Internet Explorer" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </RadioButton>
+                                <RadioButton x:Name="NavLeftovers" Style="{StaticResource NavRadioStyle}" Click="Nav_Click" Tag="Leftovers">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" FontSize="14" VerticalAlignment="Center" Width="22" />
+                                        <TextBlock Text="Leftover Cleaner" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </RadioButton>
+                                <RadioButton x:Name="NavRegistry" Style="{StaticResource NavRadioStyle}" Click="Nav_Click" Tag="Registry">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8F1;" FontSize="14" VerticalAlignment="Center" Width="22" />
+                                        <TextBlock Text="Registry Cleaner" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </RadioButton>
+
+                                <TextBlock Text="PROTECTION &amp; RECOVERY" Style="{StaticResource MicroLabelStyle}" Margin="16,12,12,4" />
+                                <RadioButton x:Name="NavProtection" Style="{StaticResource NavRadioStyle}" Click="Nav_Click" Tag="Protection">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72E;" FontSize="14" VerticalAlignment="Center" Width="22" />
+                                        <TextBlock Text="WebView2 &amp; Protection" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </RadioButton>
+                                <RadioButton x:Name="NavRecovery" Style="{StaticResource NavRadioStyle}" Click="Nav_Click" Tag="Recovery">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE81C;" FontSize="14" VerticalAlignment="Center" Width="22" />
+                                        <TextBlock Text="Recovery Center" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </RadioButton>
+
+                                <TextBlock Text="SYSTEM" Style="{StaticResource MicroLabelStyle}" Margin="16,12,12,4" />
+                                <RadioButton x:Name="NavReports" Style="{StaticResource NavRadioStyle}" Click="Nav_Click" Tag="Reports">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE9F9;" FontSize="14" VerticalAlignment="Center" Width="22" />
+                                        <TextBlock Text="Reports &amp; Logs" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </RadioButton>
+                                <RadioButton x:Name="NavSettings" Style="{StaticResource NavRadioStyle}" Click="Nav_Click" Tag="Settings">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE713;" FontSize="14" VerticalAlignment="Center" Width="22" />
+                                        <TextBlock Text="Settings" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </RadioButton>
+                                <RadioButton x:Name="NavAbout" Style="{StaticResource NavRadioStyle}" Click="Nav_Click" Tag="About">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE946;" FontSize="14" VerticalAlignment="Center" Width="22" />
+                                        <TextBlock Text="About Us" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </RadioButton>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+
+                <!-- Main Content Column -->
+                <DockPanel Grid.Column="1" LastChildFill="True">
+                    <!-- Unified Integrated Title + Utility Header (46px) -->
+                    <Border DockPanel.Dock="Top" Height="46" Background="{DynamicResource TopBarBackgroundBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="0,0,0,1" Padding="20,0,10,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock x:Name="OsSummaryText" Text="Detecting Windows environment…" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                                <Border x:Name="AdminBadge" Margin="10,0,0,0" Padding="8,3" CornerRadius="10" Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1" VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse x:Name="AdminDot" Width="6" Height="6" Fill="{DynamicResource GoodBrush}" Margin="0,0,5,0" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="AdminBadgeText" Text="Administrator" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" />
+                                    </StackPanel>
+                                </Border>
+                                <Button x:Name="ElevateButton" Style="{StaticResource SmallSecondaryButtonStyle}" Content="Run as Admin" Margin="8,0,0,0" Visibility="Collapsed" Click="Elevate_Click" WindowChrome.IsHitTestVisibleInChrome="True" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True">
+                                <Button x:Name="UpdateBellButton" Style="{StaticResource GhostButtonStyle}" Margin="0,0,6,0" Padding="8,5" Click="UpdateBell_Click" ToolTip="Check update notifications &amp; settings">
+                                    <Grid Width="18" Height="18">
+                                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xEA8F;" FontSize="13.5" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <Ellipse x:Name="UpdateBadgeDot" Width="7" Height="7" Fill="{DynamicResource BrandBrush}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-1,-1,0" Visibility="Collapsed" />
+                                    </Grid>
+                                </Button>
+                                <Button x:Name="QuickScanButton" Style="{StaticResource SmallSecondaryButtonStyle}" Margin="0,0,10,0" Click="QuickScan_Click">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock x:Name="QuickScanGlyph" FontFamily="Segoe MDL2 Assets" Text="&#xE72C;" FontSize="11.5" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                        <TextBlock Text="Scan System" FontSize="12" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+
+                                <Border Width="1" Height="18" Background="{DynamicResource BorderBrushSubtle}" Margin="0,0,8,0" />
+                                <Button Style="{StaticResource CaptionButtonStyle}" Click="Minimize_Click" ToolTip="Minimize">
+                                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE921;" FontSize="10" />
+                                </Button>
+                                <Button x:Name="MaximizeBtn" Style="{StaticResource CaptionButtonStyle}" Click="Maximize_Click" ToolTip="Maximize">
+                                    <TextBlock x:Name="MaximizeGlyph" FontFamily="Segoe MDL2 Assets" Text="&#xE922;" FontSize="10" />
+                                </Button>
+                                <Button Style="{StaticResource CloseCaptionButtonStyle}" Click="Close_Click" ToolTip="Close">
+                                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8BB;" FontSize="10" />
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Slim Status Footer (28px) -->
+                    <Border DockPanel.Dock="Bottom" Height="28" Background="{DynamicResource TopBarBackgroundBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="0,1,0,0" Padding="20,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="200" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Ellipse x:Name="StatusDot" Width="6" Height="6" Fill="{DynamicResource GoodBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <TextBlock x:Name="StatusText" Grid.Column="1" Text="Ready" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            <ProgressBar x:Name="GlobalProgress" Grid.Column="2" Height="5" Margin="12,0" VerticalAlignment="Center" Minimum="0" Maximum="100" Value="0" Visibility="Collapsed" />
+                            <Button x:Name="CancelGlobalButton" Grid.Column="3" Style="{StaticResource GhostButtonStyle}" Content="Cancel" MinHeight="22" Padding="8,0" FontSize="11" Visibility="Collapsed" Click="CancelWork_Click" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Page Host with Subtle Ambient Backdrop Glow -->
+                    <Grid>
+                        <Rectangle IsHitTestVisible="False" Fill="{DynamicResource AmbientGlowBrush}" />
+                        <views:DashboardView x:Name="ViewDashboard" Visibility="Visible" />
+                        <views:WizardView x:Name="ViewWizard" Visibility="Collapsed" />
+                        <views:InternetExplorerView x:Name="ViewInternetExplorer" Visibility="Collapsed" />
+                        <views:LeftoverCleanerView x:Name="ViewLeftovers" Visibility="Collapsed" />
+                        <views:RegistryCleanerView x:Name="ViewRegistry" Visibility="Collapsed" />
+                        <views:ProtectionView x:Name="ViewProtection" Visibility="Collapsed" />
+                        <views:RecoveryView x:Name="ViewRecovery" Visibility="Collapsed" />
+                        <views:ReportsView x:Name="ViewReports" Visibility="Collapsed" />
+                        <views:SettingsView x:Name="ViewSettings" Visibility="Collapsed" />
+                        <views:AboutView x:Name="ViewAbout" Visibility="Collapsed" />
+
+                        <!-- Floating Push Notification Toast Overlay -->
+                        <Border x:Name="UpdateToastOverlay"
+                                Panel.ZIndex="99"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom"
+                                Margin="0,0,22,22"
+                                Width="396"
+                                CornerRadius="12"
+                                Background="{DynamicResource CardBackgroundBrush}"
+                                BorderBrush="{DynamicResource BrandBorderBrush}"
+                                BorderThickness="1"
+                                Visibility="Collapsed">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#000000" BlurRadius="22" ShadowDepth="6" Direction="270" Opacity="0.42" />
+                            </Border.Effect>
+                            <Grid>
+                                <Border Height="3" VerticalAlignment="Top" CornerRadius="12,12,0,0" Background="{DynamicResource BrandBrush}" />
+                                <StackPanel Margin="16,15,14,14">
+                                    <Grid Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <Border x:Name="ToastIconBadge" Grid.Column="0" Width="32" Height="32" CornerRadius="9"
+                                                Background="{DynamicResource BrandSurfaceBrush}" BorderBrush="{DynamicResource BrandBorderBrush}" BorderThickness="1" Margin="0,0,10,0">
+                                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xEA8F;" FontSize="14" Foreground="{DynamicResource BrandBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock x:Name="ToastTitleText" Text="Update Available" FontWeight="SemiBold" FontSize="13.5" VerticalAlignment="Center" />
+                                                <Border x:Name="ToastVersionPill" Margin="8,0,0,0" Padding="7,2" CornerRadius="6"
+                                                        Background="{DynamicResource BrandSurfaceBrush}" BorderBrush="{DynamicResource BrandBorderBrush}" BorderThickness="1" VerticalAlignment="Center">
+                                                    <TextBlock x:Name="ToastVersionText" Text="v1.6.1" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource BrandBrush}" />
+                                                </Border>
+                                            </StackPanel>
+                                            <TextBlock x:Name="ToastSubheadText" Text="Signed BEdge release ready" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,1,0,0" />
+                                        </StackPanel>
+
+                                        <Button Grid.Column="2" Style="{StaticResource GhostButtonStyle}" MinHeight="24" Padding="6,2" VerticalAlignment="Top" Click="ToastDismiss_Click" ToolTip="Dismiss notification">
+                                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8BB;" FontSize="10" />
+                                        </Button>
+                                    </Grid>
+
+                                    <TextBlock x:Name="ToastBodyText"
+                                               Text="A new BEdge release is ready to verify and install."
+                                               FontSize="12"
+                                               Foreground="{DynamicResource TextSecondaryBrush}"
+                                               TextWrapping="Wrap"
+                                               Margin="0,0,0,10" />
+
+                                    <StackPanel x:Name="ToastProgressPanel" Visibility="Collapsed" Margin="0,0,0,10">
+                                        <ProgressBar x:Name="ToastProgressBar" Height="5" Minimum="0" Maximum="100" Value="0" />
+                                        <TextBlock x:Name="ToastProgressText" Text="Preparing update…" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="0,5,0,0" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button x:Name="ToastUpdateNowBtn" Style="{StaticResource PrimaryButtonStyle}" MinHeight="30" Padding="13,5" Content="Update Now" Margin="0,0,8,0" Click="ToastUpdateNow_Click" />
+                                        <Button x:Name="ToastSettingsBtn" Style="{StaticResource SmallSecondaryButtonStyle}" Content="Details" Margin="0,0,6,0" Click="ToastDetails_Click" />
+                                        <Button x:Name="ToastSkipBtn" Style="{StaticResource GhostButtonStyle}" MinHeight="28" Padding="9,4" Content="Skip" Click="ToastSkip_Click" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </DockPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

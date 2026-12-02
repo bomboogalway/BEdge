@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <zip-file>
+    <authenticode-sign-step>
+      <include>
+        <file>BEdge_x64.exe</file>
+        <file>BEdge_x86.exe</file>
+      </include>
+    </authenticode-sign-step>
+  </zip-file>
+</artifact-configuration>

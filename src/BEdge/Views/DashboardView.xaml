@@ -1,0 +1,225 @@
+<UserControl x:Class="BEdge.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28,24,28,28">
+        <StackPanel MaxWidth="1120">
+            <!-- Clean Page Header + Hero Metric -->
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+                    <TextBlock Text="System Overview" Style="{StaticResource PageTitleStyle}" />
+                    <TextBlock x:Name="SubtitleText" Text="Scanning Windows environment…" Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
+                </StackPanel>
+
+                <!-- Protection Pulse & Live System Shield Card (replaces storage box) -->
+                <Border x:Name="ProtectionPulseCard" Grid.Column="1" Style="{StaticResource InteractiveCardStyle}" Padding="16,12" VerticalAlignment="Center" MouseLeftButtonUp="Protection_Click" ToolTip="Click to inspect WebView2 and Windows protection">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Grid Width="42" Height="42" Margin="0,0,14,0" VerticalAlignment="Center">
+                            <Ellipse x:Name="DashShieldHalo" Width="42" Height="42" Fill="{DynamicResource GoodSurfaceBrush}" Stroke="{DynamicResource GoodBrush}" StrokeThickness="1.3" Opacity="0.45" />
+                            <Border x:Name="DashShieldOrb" Width="30" Height="30" CornerRadius="15" Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xEA18;" FontSize="14" Foreground="{DynamicResource GoodBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                        </Grid>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="PROTECTION PULSE" Style="{StaticResource MicroLabelStyle}" />
+                            <TextBlock x:Name="DashProtectScore" Text="Checking guards…" FontSize="15.5" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" Margin="0,2,0,4" />
+                            <StackPanel Orientation="Horizontal">
+                                <Border Padding="6,2" CornerRadius="6" Margin="0,0,5,0" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse x:Name="PulseDotEdge" Width="5.5" Height="5.5" Fill="{DynamicResource NeutralBrush}" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="PulseTextEdge" Text="Edge" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Padding="6,2" CornerRadius="6" Margin="0,0,5,0" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse x:Name="PulseDotIe" Width="5.5" Height="5.5" Fill="{DynamicResource NeutralBrush}" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                        <TextBlock x:Name="PulseTextIe" Text="IE 11" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Padding="6,2" CornerRadius="6" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse x:Name="PulseDotWv" Width="5.5" Height="5.5" Fill="{DynamicResource GoodBrush}" Margin="0,0,4,0" VerticalAlignment="Center" />
+                                        <TextBlock Text="WebView2" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Focused Action Bar (unboxed, spacious) -->
+            <WrapPanel VerticalAlignment="Center" Margin="0,0,0,22">
+                <Button x:Name="BtnRemove" Style="{StaticResource DangerButtonStyle}" Margin="0,2,8,2" Click="Remove_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="{StaticResource EdgeBrandIcon}" Width="15" Height="15" VerticalAlignment="Center" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality" />
+                        <TextBlock Text="Remove Microsoft Edge" Foreground="#FFFFFF" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="BtnRemoveIe" Style="{StaticResource SecondaryButtonStyle}" Margin="0,2,8,2" Click="RemoveIe_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="{StaticResource IeBrandIcon}" Width="15" Height="15" VerticalAlignment="Center" Margin="0,0,7,0" RenderOptions.BitmapScalingMode="HighQuality" />
+                        <TextBlock Text="Uninstall Internet Explorer" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="BtnClean" Style="{StaticResource SecondaryButtonStyle}" Content="Clean Leftovers" Margin="0,2,8,2" Click="Clean_Click" />
+                <Button x:Name="BtnScan" Style="{StaticResource SecondaryButtonStyle}" Content="Scan System" Margin="0,2,8,2" Click="Scan_Click" />
+                <Button x:Name="BtnRecovery" Style="{StaticResource GhostButtonStyle}" Content="Restore &amp; Recovery" Margin="4,2,4,2" Click="Recovery_Click" />
+                <Button x:Name="BtnReports" Style="{StaticResource GhostButtonStyle}" Content="View Reports" Margin="0,2,0,2" Click="Reports_Click" />
+            </WrapPanel>
+
+            <!-- 6 Interactive Bento Status Cards (3x2 Grid with even 12px gaps) -->
+            <TextBlock Text="STATUS &amp; PROTECTION" Style="{StaticResource MicroLabelStyle}" Margin="0,0,0,10" />
+            <Grid Margin="0,0,0,22">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="12" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Card 1: Edge Browser -->
+                <Border x:Name="DashCard1" Grid.Row="0" Grid.Column="0" Style="{StaticResource InteractiveCardStyle}" MouseLeftButtonUp="Remove_Click">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Image Source="{StaticResource EdgeBrandIcon}" Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality" />
+                                <TextBlock Text="Microsoft Edge" FontWeight="SemiBold" FontSize="13.5" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <Border x:Name="Card1Pill" HorizontalAlignment="Right" Padding="8,3" CornerRadius="10" Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1">
+                                <TextBlock x:Name="Card1Badge" Text="Scanning" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource NeutralBrush}" />
+                            </Border>
+                        </Grid>
+                        <TextBlock x:Name="Card1Title" Text="Checking…" FontSize="20" FontWeight="SemiBold" Margin="0,12,0,4" />
+                        <TextBlock x:Name="Card1Detail" Text="Detecting Stable, Beta, Dev, and Canary channels." Style="{StaticResource MutedTextStyle}" MinHeight="38" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 2: Edge Leftovers -->
+                <Border x:Name="DashCard2" Grid.Row="0" Grid.Column="2" Style="{StaticResource InteractiveCardStyle}" MouseLeftButtonUp="Clean_Click">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <TextBlock Text="Edge Leftovers" FontWeight="SemiBold" FontSize="13.5" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <Border x:Name="Card2Pill" HorizontalAlignment="Right" Padding="8,3" CornerRadius="10" Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1">
+                                <TextBlock x:Name="Card2Badge" Text="Scanning" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource NeutralBrush}" />
+                            </Border>
+                        </Grid>
+                        <TextBlock x:Name="Card2Title" Text="0 items" FontSize="20" FontWeight="SemiBold" Margin="0,12,0,4" />
+                        <TextBlock x:Name="Card2Detail" Text="Caches, logs, shortcuts, tasks, and residual folders." Style="{StaticResource MutedTextStyle}" MinHeight="38" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 3: WebView2 Runtime -->
+                <Border x:Name="DashCard3" Grid.Row="0" Grid.Column="4" Style="{StaticResource InteractiveCardStyle}" MouseLeftButtonUp="Protection_Click">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xEA18;" FontSize="14" Foreground="{DynamicResource GoodBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <TextBlock Text="WebView2 Runtime" FontWeight="SemiBold" FontSize="13.5" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <Border x:Name="Card3Pill" HorizontalAlignment="Right" Padding="8,3" CornerRadius="10" Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
+                                <TextBlock x:Name="Card3Badge" Text="Protected" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" />
+                            </Border>
+                        </Grid>
+                        <TextBlock x:Name="Card3Title" Text="Checking…" FontSize="20" FontWeight="SemiBold" Margin="0,12,0,4" />
+                        <TextBlock x:Name="Card3Detail" Text="Apps relying on WebView2 remain fully functional." Style="{StaticResource MutedTextStyle}" MinHeight="38" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 4: Windows Component Protection -->
+                <Border x:Name="DashCard4" Grid.Row="2" Grid.Column="0" Style="{StaticResource InteractiveCardStyle}" MouseLeftButtonUp="Protection_Click">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72E;" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <TextBlock Text="Windows Protection" FontWeight="SemiBold" FontSize="13.5" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <Border x:Name="Card4Pill" HorizontalAlignment="Right" Padding="8,3" CornerRadius="10" Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
+                                <TextBlock x:Name="Card4Badge" Text="Active" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" />
+                            </Border>
+                        </Grid>
+                        <TextBlock x:Name="Card4Title" Text="Checking…" FontSize="20" FontWeight="SemiBold" Margin="0,12,0,4" />
+                        <TextBlock x:Name="Card4Detail" Text="Shell, Start Menu, Search, Update, Security, and Widgets." Style="{StaticResource MutedTextStyle}" MinHeight="38" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 5: Registry Cleanup -->
+                <Border x:Name="DashCard5" Grid.Row="2" Grid.Column="2" Style="{StaticResource InteractiveCardStyle}" MouseLeftButtonUp="Registry_Click">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8F1;" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <TextBlock Text="Registry Cleanup" FontWeight="SemiBold" FontSize="13.5" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <Border x:Name="Card5Pill" HorizontalAlignment="Right" Padding="8,3" CornerRadius="10" Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1">
+                                <TextBlock x:Name="Card5Badge" Text="Scanning" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource NeutralBrush}" />
+                            </Border>
+                        </Grid>
+                        <TextBlock x:Name="Card5Title" Text="0 entries" FontSize="20" FontWeight="SemiBold" Margin="0,12,0,4" />
+                        <TextBlock x:Name="Card5Detail" Text="Obsolete browser-only keys; .reg backup always created first." Style="{StaticResource MutedTextStyle}" MinHeight="38" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 6: Recovery & Backup -->
+                <Border x:Name="DashCard6" Grid.Row="2" Grid.Column="4" Style="{StaticResource InteractiveCardStyle}" MouseLeftButtonUp="Recovery_Click">
+                    <StackPanel>
+                        <Grid>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE81C;" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <TextBlock Text="Recovery &amp; Backup" FontWeight="SemiBold" FontSize="13.5" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <Border x:Name="Card6Pill" HorizontalAlignment="Right" Padding="8,3" CornerRadius="10" Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
+                                <TextBlock x:Name="Card6Badge" Text="Ready" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" />
+                            </Border>
+                        </Grid>
+                        <TextBlock x:Name="Card6Title" Text="0 operations" FontSize="20" FontWeight="SemiBold" Margin="0,12,0,4" />
+                        <TextBlock x:Name="Card6Detail" Text="Backups, operation logs, and restore points." Style="{StaticResource MutedTextStyle}" MinHeight="38" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Detected Installations Table -->
+            <TextBlock Text="DETECTED MICROSOFT EDGE INSTALLATIONS" Style="{StaticResource MicroLabelStyle}" Margin="0,0,0,10" />
+            <Border Style="{StaticResource CardBorderStyle}" Padding="0" Margin="0,0,0,16">
+                <StackPanel>
+                    <DataGrid x:Name="InstallationsGrid" IsReadOnly="True" MaxHeight="240" BorderThickness="0" Visibility="Collapsed">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="CHANNEL" Binding="{Binding DisplayName}" Width="160" />
+                            <DataGridTextColumn Header="SCOPE" Binding="{Binding ScopeText}" Width="155" />
+                            <DataGridTextColumn Header="VERSION" Binding="{Binding Version}" Width="125" />
+                            <DataGridTextColumn Header="STATUS" Binding="{Binding StateText}" Width="170" />
+                            <DataGridTextColumn Header="SIZE" Binding="{Binding SizeText}" Width="90" />
+                            <DataGridTextColumn Header="INSTALL DIRECTORY" Binding="{Binding ApplicationDir}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel x:Name="NoInstallText" Margin="24,26" HorizontalAlignment="Center" Visibility="Collapsed">
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE73E;" FontSize="22" Foreground="{DynamicResource GoodBrush}" HorizontalAlignment="Center" Margin="0,0,0,6" />
+                        <TextBlock Text="Microsoft Edge browser is not installed" FontWeight="SemiBold" FontSize="13.5" HorizontalAlignment="Center" />
+                        <TextBlock Text="No active Edge Stable, Beta, Dev, or Canary browser channels were found on this PC." Style="{StaticResource MutedTextStyle}" HorizontalAlignment="Center" Margin="0,2,0,0" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Warnings Box -->
+            <Border x:Name="WarningsPanel" Style="{StaticResource CalloutWarningStyle}" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="System Notes &amp; Advisories" FontWeight="SemiBold" Foreground="{DynamicResource WarningBrush}" Margin="0,0,0,4" />
+                    <TextBlock x:Name="WarningsText" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

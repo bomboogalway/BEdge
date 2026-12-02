@@ -1,0 +1,14 @@
+# Build artifacts & local toolchains (required clean for SignPath Foundation open-source compliance)
+.tools/
+dist/
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.log
+*.bak
+*.tmp
+unsigned-*/
+signed-*/
+release-assets/

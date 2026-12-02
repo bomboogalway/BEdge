@@ -1,0 +1,31 @@
+name: CI Build & Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build BEdge (x64 Release)
+        run: dotnet build src\BEdge\BEdge.csproj -c Release -p:Platform=x64
+
+      - name: Build BEdge (x86 Release)
+        run: dotnet build src\BEdge\BEdge.csproj -c Release -p:Platform=x86
+
+      - name: Build & Run Automated Tests
+        run: |
+          dotnet build tests\BEdge.Tests\BEdge.Tests.csproj -c Release -p:Platform=x64 --no-incremental
+          .\tests\BEdge.Tests\bin\x64\Release\net48\BEdge.Tests.exe

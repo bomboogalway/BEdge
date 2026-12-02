@@ -1,0 +1,299 @@
+<UserControl x:Class="BEdge.Views.ProtectionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="28,24,28,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="WebView2 &amp; Windows Component Protection" Style="{StaticResource PageTitleStyle}" />
+            <TextBlock Text="BEdge isolates Microsoft Edge browser binaries from Evergreen WebView2 Runtime, shared EdgeUpdate infrastructure, and protected Windows components." Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <!-- WebView2 Status Card + 4-Column Metadata Strip -->
+        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
+            <StackPanel>
+                <Grid Margin="0,0,0,12">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="Microsoft Edge WebView2 Runtime" Style="{StaticResource SectionTitleStyle}" VerticalAlignment="Center" />
+                        <Border x:Name="WvPill" Margin="10,0,0,0" Padding="9,3" CornerRadius="10" Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
+                            <TextBlock x:Name="WvBadge" Text="Protected" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" />
+                        </Border>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button Style="{StaticResource SmallSecondaryButtonStyle}" Content="Remove WebView2…" Margin="0,0,8,0" Click="OpenRemoveTab_Click" ToolTip="Open safe optional WebView2 Runtime uninstaller" />
+                        <Button Style="{StaticResource SmallSecondaryButtonStyle}" Content="Refresh Detection" Click="Refresh_Click" />
+                    </StackPanel>
+                </Grid>
+
+                <Border Padding="14,10" CornerRadius="8" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1" Margin="0,0,0,10">
+                    <UniformGrid Columns="4">
+                        <StackPanel>
+                            <TextBlock Text="RUNTIME VERSION" Style="{StaticResource MicroLabelStyle}" />
+                            <TextBlock x:Name="WvVersionVal" Text="—" FontWeight="SemiBold" FontSize="13.5" Margin="0,3,0,0" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="INSTALL SCOPE" Style="{StaticResource MicroLabelStyle}" />
+                            <TextBlock x:Name="WvScopeVal" Text="—" FontWeight="SemiBold" FontSize="13.5" Margin="0,3,0,0" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="SHARED EDGEUPDATE" Style="{StaticResource MicroLabelStyle}" />
+                            <TextBlock x:Name="WvUpdaterVal" Text="—" FontWeight="SemiBold" FontSize="13.5" Margin="0,3,0,0" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="DEPENDENT APPS" Style="{StaticResource MicroLabelStyle}" />
+                            <TextBlock x:Name="WvDepsVal" Text="—" FontWeight="SemiBold" FontSize="13.5" Margin="0,3,0,0" />
+                        </StackPanel>
+                    </UniformGrid>
+                </Border>
+
+                <TextBlock x:Name="WvDetails" Text="Scanning WebView2 Runtime…" Style="{StaticResource MutedTextStyle}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Detailed Inspection Tabs -->
+        <TabControl x:Name="ProtectionTabs" Grid.Row="2">
+            <TabItem Header="WebView2 Dependents">
+                <Border Style="{StaticResource CardBorderStyle}" Padding="0" Margin="0,12,0,0">
+                    <DataGrid x:Name="WvDependentsGrid" IsReadOnly="True" BorderThickness="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="APPLICATION / PACKAGE" Binding="{Binding Name}" Width="240" />
+                            <DataGridTextColumn Header="EVIDENCE" Binding="{Binding Evidence}" Width="290" />
+                            <DataGridTextColumn Header="LOCATION / FAMILY" Binding="{Binding Path}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </TabItem>
+            <TabItem Header="Windows Components">
+                <Border Style="{StaticResource CardBorderStyle}" Padding="0" Margin="0,12,0,0">
+                    <DataGrid x:Name="WinCompGrid" IsReadOnly="True" BorderThickness="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="PROTECTED COMPONENT" Binding="{Binding Name}" Width="240" />
+                            <DataGridTextColumn Header="DESCRIPTION" Binding="{Binding Description}" Width="330" />
+                            <DataGridTemplateColumn Header="HEALTH" Width="96">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="8,2" CornerRadius="9" HorizontalAlignment="Left"
+                                                Background="{Binding Healthy, Converter={StaticResource SemanticBrush}, ConverterParameter=bg}"
+                                                BorderBrush="{Binding Healthy, Converter={StaticResource SemanticBrush}, ConverterParameter=border}" BorderThickness="1">
+                                            <TextBlock Text="{Binding Healthy, Converter={StaticResource BoolToStatusText}, ConverterParameter=Healthy|Check}" FontSize="11" FontWeight="SemiBold"
+                                                       Foreground="{Binding Healthy, Converter={StaticResource SemanticBrush}, ConverterParameter=fg}" />
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="CURRENT STATE" Binding="{Binding State}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </TabItem>
+            <TabItem Header="Running Processes">
+                <Border Style="{StaticResource CardBorderStyle}" Padding="0" Margin="0,12,0,0">
+                    <DataGrid x:Name="ProcGrid" IsReadOnly="True" BorderThickness="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="PID" Binding="{Binding Pid}" Width="75" />
+                            <DataGridTextColumn Header="PROCESS" Binding="{Binding Name}" Width="200" />
+                            <DataGridTextColumn Header="CATEGORY" Binding="{Binding Category}" Width="140" />
+                            <DataGridTextColumn Header="EXECUTABLE PATH" Binding="{Binding Path}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Border>
+            </TabItem>
+            <TabItem Header="Scheduled Tasks &amp; Services">
+                <Grid Margin="0,12,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="12" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" Style="{StaticResource CardBorderStyle}" Padding="0">
+                        <DataGrid x:Name="TaskGrid" IsReadOnly="True" BorderThickness="0">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="TASK NAME" Binding="{Binding Name}" Width="220" />
+                                <DataGridTextColumn Header="STATE" Binding="{Binding State}" Width="90" />
+                                <DataGridTextColumn Header="CATEGORY" Binding="{Binding Category}" Width="135" />
+                                <DataGridTextColumn Header="COMMAND" Binding="{Binding Command}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Border>
+                    <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Padding="0">
+                        <DataGrid x:Name="ServiceGrid" IsReadOnly="True" BorderThickness="0">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="SERVICE" Binding="{Binding Name}" Width="180" />
+                                <DataGridTextColumn Header="DISPLAY NAME" Binding="{Binding DisplayName}" Width="220" />
+                                <DataGridTextColumn Header="STATUS" Binding="{Binding Status}" Width="90" />
+                                <DataGridTextColumn Header="STARTUP" Binding="{Binding StartType}" Width="95" />
+                                <DataGridTextColumn Header="CATEGORY" Binding="{Binding Category}" Width="130" />
+                                <DataGridTextColumn Header="IMAGE PATH" Binding="{Binding ImagePath}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Border>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Startup &amp; Policies">
+                <Grid Margin="0,12,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="12" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Border Grid.Row="0" Style="{StaticResource CardBorderStyle}" Padding="0">
+                        <DataGrid x:Name="StartupGrid" IsReadOnly="True" BorderThickness="0">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="REGISTRY KEY" Binding="{Binding KeyPath}" Width="330" />
+                                <DataGridTextColumn Header="VALUE NAME" Binding="{Binding ValueName}" Width="180" />
+                                <DataGridTextColumn Header="COMMAND" Binding="{Binding Command}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Border>
+                    <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Padding="0">
+                        <DataGrid x:Name="PolicyGrid" IsReadOnly="True" BorderThickness="0">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="POLICY KEY" Binding="{Binding KeyPath}" Width="350" />
+                                <DataGridTextColumn Header="NAME" Binding="{Binding ValueName}" Width="220" />
+                                <DataGridTextColumn Header="VALUE" Binding="{Binding Value}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Border>
+                </Grid>
+            </TabItem>
+            <TabItem x:Name="TabRemoveWebView2" Header="Safe Removal">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,12,4,8">
+                    <StackPanel>
+                        <!-- Impact & Protection Notice -->
+                        <Border x:Name="WvNoticeBanner" Style="{StaticResource CalloutWarningStyle}" Margin="0,0,0,14">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" FontFamily="Segoe MDL2 Assets" Text="&#xE7BA;" FontSize="16" Foreground="{DynamicResource WarningBrush}" VerticalAlignment="Top" Margin="0,2,12,0" />
+                                <StackPanel Grid.Column="1" Margin="0,0,16,0">
+                                    <TextBlock Text="Optional WebView2 Runtime Uninstaller (Protected by Default)" FontWeight="SemiBold" Foreground="{DynamicResource WarningBrush}" />
+                                    <TextBlock Text="BEdge preserves Evergreen WebView2 Runtime during Edge cleanup because Windows Widgets, Teams, Outlook, and desktop apps rely on it. Here you can inspect dependencies and safely run Microsoft's official WebView2 setup.exe uninstaller while honoring Windows NoRemove=1 protections."
+                                               Style="{StaticResource MutedTextStyle}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,4,0,0" />
+                                </StackPanel>
+                                <Button Grid.Column="2" Style="{StaticResource SmallSecondaryButtonStyle}" Content="Official Reinstall Link" VerticalAlignment="Center" Click="OpenOfficialDownload_Click" />
+                            </Grid>
+                        </Border>
+
+                        <!-- Safety Verification & Execution Card -->
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,14">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,12">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="WebView2 Pre-Flight Safety Verification" Style="{StaticResource SectionTitleStyle}" VerticalAlignment="Center" />
+                                        <Border x:Name="WvSafetyPill" Margin="10,0,0,0" Padding="9,3" CornerRadius="10" Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1">
+                                            <TextBlock x:Name="WvSafetyPillText" Text="Checking…" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource NeutralBrush}" />
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                        <Button x:Name="BtnWvElevate" Style="{StaticResource PrimaryButtonStyle}" Content="Restart as Administrator" Visibility="Collapsed" Margin="0,0,8,0" Click="WvElevate_Click" />
+                                        <Button Style="{StaticResource SmallSecondaryButtonStyle}" Content="Re-check" Click="RecheckWv_Click" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <DataGrid x:Name="WvSafetyGrid" IsReadOnly="True" MaxHeight="250" Margin="0,0,0,14">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="CHECK" Binding="{Binding Name}" Width="195" />
+                                        <DataGridTemplateColumn Header="STATUS" Width="92">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Border Padding="8,2" CornerRadius="9" HorizontalAlignment="Left"
+                                                            Background="{Binding Converter={StaticResource SemanticBrush}, ConverterParameter=bg}"
+                                                            BorderBrush="{Binding Converter={StaticResource SemanticBrush}, ConverterParameter=border}" BorderThickness="1">
+                                                        <TextBlock Text="{Binding Converter={StaticResource SafetyCheckStatus}}" FontSize="11" FontWeight="SemiBold"
+                                                                   Foreground="{Binding Converter={StaticResource SemanticBrush}, ConverterParameter=fg}" />
+                                                    </Border>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTextColumn Header="DETAIL" Binding="{Binding Detail}" Width="*">
+                                            <DataGridTextColumn.ElementStyle>
+                                                <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+                                                    <Setter Property="TextWrapping" Value="Wrap" />
+                                                    <Setter Property="Padding" Value="0,3" />
+                                                </Style>
+                                            </DataGridTextColumn.ElementStyle>
+                                        </DataGridTextColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+
+                                <CheckBox x:Name="ChkWvStopProcs" Content="Close active msedgewebview2.exe runtime processes gracefully before uninstalling" IsChecked="True" Margin="0,0,0,8" Checked="WvOption_Changed" Unchecked="WvOption_Changed" />
+                                <CheckBox x:Name="ChkWvRestorePoint" Content="Create a Windows System Restore point before modifying WebView2 Runtime" IsChecked="True" Margin="0,0,0,12" Checked="WvOption_Changed" Unchecked="WvOption_Changed" />
+
+                                <Border Padding="13,10" CornerRadius="8" Background="{DynamicResource BrandSurfaceBrush}" BorderBrush="{DynamicResource BrandBorderBrush}" BorderThickness="1" Margin="0,0,0,14">
+                                    <CheckBox x:Name="ChkWvConfirm" Content="I have reviewed the dependent applications list and understand uninstalling WebView2 uses Microsoft's official uninstaller without bypassing NoRemove protections." FontWeight="SemiBold" />
+                                </Border>
+
+                                <StackPanel Orientation="Horizontal">
+                                    <Button x:Name="BtnUninstallWv" Style="{StaticResource DangerButtonStyle}" Content="Safely Uninstall WebView2 Runtime" Click="UninstallWv_Click" Margin="0,0,10,0" />
+                                    <Button x:Name="BtnCancelWv" Style="{StaticResource SecondaryButtonStyle}" Content="Cancel" Visibility="Collapsed" Click="CancelWv_Click" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Animated Live Removal Progress & Verification -->
+                        <Border x:Name="WvProgressCard" Style="{StaticResource CardBorderStyle}" Visibility="Collapsed">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Grid Width="32" Height="32" Margin="0,0,12,0" VerticalAlignment="Center">
+                                        <Ellipse Width="30" Height="30" Stroke="{DynamicResource BorderBrushStrong}" StrokeThickness="2" />
+                                        <Path x:Name="WvOpSpinner" Width="30" Height="30" Data="M 15,1 A 14,14 0 0 1 29,15"
+                                              Stroke="{DynamicResource BrandBrush}" StrokeThickness="2.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                    </Grid>
+
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="WebView2 Runtime Uninstallation" Style="{StaticResource SectionTitleStyle}" />
+                                        <TextBlock x:Name="WvOpStatusText" Text="Running official WebView2 uninstaller…" Style="{StaticResource MutedTextStyle}" Margin="0,2,0,0" />
+                                    </StackPanel>
+
+                                    <TextBlock x:Name="WvOpPercent" Grid.Column="2" Text="0%" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource BrandBrush}" VerticalAlignment="Center" />
+                                </Grid>
+
+                                <ProgressBar x:Name="WvOpProgress" Height="8" Minimum="0" Maximum="100" Margin="0,0,0,14" />
+
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                    <Ellipse x:Name="WvLiveDot" Width="7" Height="7" Fill="{DynamicResource BrandBrush}" VerticalAlignment="Center" Margin="0,0,7,0" />
+                                    <TextBlock Text="LIVE OPERATION LOG" Style="{StaticResource MicroLabelStyle}" VerticalAlignment="Center" />
+                                </StackPanel>
+                                <TextBox x:Name="WvLiveLogBox" IsReadOnly="True" Height="150" Background="{DynamicResource TerminalBackgroundBrush}"
+                                         FontFamily="{StaticResource AppFontRegular}" FontSize="11.5" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Margin="0,0,0,14" />
+
+                                <TextBlock Text="POST-REMOVAL VERIFICATION" Style="{StaticResource MicroLabelStyle}" Margin="0,0,0,8" />
+                                <DataGrid x:Name="WvVerifyGrid" IsReadOnly="True" MaxHeight="190">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="COMPONENT / CHECK" Binding="{Binding Name}" Width="240" />
+                                        <DataGridTemplateColumn Header="STATUS" Width="100">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Border Padding="8,2" CornerRadius="9" HorizontalAlignment="Left"
+                                                            Background="{Binding Passed, Converter={StaticResource SemanticBrush}, ConverterParameter=bg}"
+                                                            BorderBrush="{Binding Passed, Converter={StaticResource SemanticBrush}, ConverterParameter=border}" BorderThickness="1">
+                                                        <TextBlock Text="{Binding Passed, Converter={StaticResource BoolToStatusText}, ConverterParameter=Pass|Attention}" FontSize="11" FontWeight="SemiBold"
+                                                                   Foreground="{Binding Passed, Converter={StaticResource SemanticBrush}, ConverterParameter=fg}" />
+                                                    </Border>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTextColumn Header="VERIFICATION RESULT" Binding="{Binding Detail}" Width="*" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

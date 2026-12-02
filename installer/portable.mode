@@ -1,0 +1,4 @@
+BEdge Portable Mode Marker
+--------------------------
+When this file sits next to BEdge.exe, BEdge stores all logs, registry backups,
+reports, and settings inside the local "Data\" subfolder rather than %ProgramData% or %LocalAppData%.

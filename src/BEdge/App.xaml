@@ -1,0 +1,22 @@
+<Application x:Class="BEdge.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:BEdge.Converters"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/DarkTheme.xaml" />
+                <ResourceDictionary Source="Themes/Controls.xaml" />
+                <ResourceDictionary Source="Themes/BrandIcons.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <conv:BoolToStatusTextConverter x:Key="BoolToStatusText" />
+            <conv:SafetyCheckStatusConverter x:Key="SafetyCheckStatus" />
+            <conv:SemanticBrushConverter x:Key="SemanticBrush" />
+            <conv:StringEmptyToVisibilityConverter x:Key="EmptyToVis" />
+            <conv:InverseBoolToVisibilityConverter x:Key="InvBoolToVis" />
+            <conv:ZeroToVisibilityConverter x:Key="ZeroToVis" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,90 @@
+<UserControl x:Class="BEdge.Views.LeftoverCleanerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="28,24,28,24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="Intelligent Leftover Cleaner" Style="{StaticResource PageTitleStyle}" />
+            <TextBlock Text="Review browser-specific caches, logs, crash reports, shortcuts, tasks, services, and residual folders before removing anything. Shared Windows and WebView2 components are always excluded." Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <!-- Mode & Filters Toolbar -->
+        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" Padding="14,12" Margin="0,0,0,14">
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="MODE" Style="{StaticResource MicroLabelStyle}" VerticalAlignment="Center" Margin="0,0,12,0" />
+                        <RadioButton x:Name="RadSafe" Content="Safe Cleanup" IsChecked="True" Margin="0,0,16,0" Checked="Mode_Changed" />
+                        <RadioButton x:Name="RadAdvanced" Content="Advanced Cleanup" Margin="0,0,16,0" Checked="Mode_Changed" />
+                        <RadioButton x:Name="RadCustom" Content="Custom" Checked="Mode_Changed" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Grid Width="230" Margin="0,0,8,0">
+                            <TextBox x:Name="SearchBox" Padding="28,6,10,6" TextChanged="SearchBox_TextChanged" />
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" FontSize="12" Foreground="{DynamicResource TextMutedBrush}"
+                                       Margin="10,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Left" IsHitTestVisible="False" />
+                            <TextBlock Text="Filter path or description…" FontSize="12" Foreground="{DynamicResource TextMutedBrush}"
+                                       Margin="29,0,10,0" VerticalAlignment="Center" IsHitTestVisible="False"
+                                       Visibility="{Binding Text, ElementName=SearchBox, Converter={StaticResource EmptyToVis}}" />
+                        </Grid>
+                        <Button Style="{StaticResource SmallSecondaryButtonStyle}" Content="Select All" Margin="0,0,6,0" Click="SelectAll_Click" />
+                        <Button Style="{StaticResource SmallSecondaryButtonStyle}" Content="Clear" Click="ClearAll_Click" />
+                    </StackPanel>
+                </Grid>
+
+                <Border x:Name="AdvancedWarning" Style="{StaticResource CalloutWarningStyle}" Margin="0,12,0,0" Padding="12,9" Visibility="Collapsed">
+                    <TextBlock Text="Advanced mode includes superseded version folders, orphaned services, and Edge browser user data (profiles/bookmarks/passwords) when Edge is uninstalled. Review items carefully before cleaning." Foreground="{DynamicResource WarningBrush}" FontSize="12" TextWrapping="Wrap" />
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- Items Grid -->
+        <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Padding="0">
+            <DataGrid x:Name="LeftoversGrid" BorderThickness="0">
+                <DataGrid.Columns>
+                    <DataGridCheckBoxColumn Header="" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="40" />
+                    <DataGridTemplateColumn Header="RISK" Width="96">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border Padding="8,2" CornerRadius="9" HorizontalAlignment="Left"
+                                        Background="{Binding RiskText, Converter={StaticResource SemanticBrush}, ConverterParameter=bg}"
+                                        BorderBrush="{Binding RiskText, Converter={StaticResource SemanticBrush}, ConverterParameter=border}" BorderThickness="1">
+                                    <TextBlock Text="{Binding RiskText}" FontSize="11" FontWeight="SemiBold"
+                                               Foreground="{Binding RiskText, Converter={StaticResource SemanticBrush}, ConverterParameter=fg}" />
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="CATEGORY" Binding="{Binding CategoryText}" Width="165" IsReadOnly="True" />
+                    <DataGridTextColumn Header="KIND" Binding="{Binding KindText}" Width="105" IsReadOnly="True" />
+                    <DataGridTextColumn Header="SIZE" Binding="{Binding SizeText}" Width="85" IsReadOnly="True" />
+                    <DataGridTextColumn Header="DESCRIPTION" Binding="{Binding Description}" Width="230" IsReadOnly="True" />
+                    <DataGridTextColumn Header="TARGET PATH" Binding="{Binding DisplayTarget}" Width="270" IsReadOnly="True" />
+                    <DataGridTextColumn Header="EVIDENCE" Binding="{Binding Evidence}" Width="*" IsReadOnly="True" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Footer -->
+        <Grid Grid.Row="3" Margin="0,14,0,0">
+            <TextBlock x:Name="SelectionSummary" Text="0 items selected" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Style="{StaticResource SecondaryButtonStyle}" Content="Rescan Leftovers" Margin="0,0,8,0" Click="Rescan_Click" />
+                <Button x:Name="BtnCleanSelected" Style="{StaticResource DangerButtonStyle}" Content="Clean Selected Items" Click="Clean_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>
