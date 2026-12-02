@@ -76,7 +76,7 @@
                                 </Border>
                                 <TextBlock Text="BEdge" FontSize="15.5" FontWeight="SemiBold" Margin="10,0,0,0" VerticalAlignment="Center" />
                                 <Border Margin="8,0,0,0" Padding="6,2" CornerRadius="6" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1" VerticalAlignment="Center">
-                                    <TextBlock x:Name="VersionText" Text="1.6.0 · x64" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" />
+                                    <TextBlock x:Name="VersionText" Text="1.6.1 · x64" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource TextMutedBrush}" />
                                 </Border>
                             </StackPanel>
                         </Grid>

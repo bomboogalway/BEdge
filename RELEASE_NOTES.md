@@ -1,12 +1,15 @@
-# Release Notes — BEdge v1.6.0
+# Release Notes — BEdge v1.6.1
 
-**Release Date:** December 2, 2026  
+**Release Date:** December 3, 2026
 **Product:** BEdge – Microsoft Edge Removal Tool  
 **Target Platform:** Windows 10 and Windows 11 (64-bit x64 & 32-bit x86)
 
 ---
 
 ## Revision History (7 Updates Since v1.0.0)
+
+### v1.6.1 — Frosted FL Studio-inspired studio glass UI.
+- Frosted FL Studio-inspired studio glass UI.
 
 ### v1.6.0 — Push Notifications for Updates, One-Click Self-Update, Inter Typography & Safe WebView2 Removal
 - **Push Notifications & Background Update Monitor**: Added native Windows Notification Center alerts via `PushNotificationService`, top-bar Update Bell badge with pulsing indicator, and an animated floating in-app toast overlay with **Update Now**, **Details**, and **Skip** actions.

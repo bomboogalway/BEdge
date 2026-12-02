@@ -18,9 +18,9 @@
     <AssemblyName>BEdge</AssemblyName>
     <ApplicationIcon>Assets\BEdge.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.6.0</Version>
-    <FileVersion>1.6.0.0</FileVersion>
-    <AssemblyVersion>1.6.0.0</AssemblyVersion>
+    <Version>1.6.1</Version>
+    <FileVersion>1.6.1.0</FileVersion>
+    <AssemblyVersion>1.6.1.0</AssemblyVersion>
     <Product>BEdge – Microsoft Edge Removal Tool</Product>
     <AssemblyTitle>BEdge – Microsoft Edge Removal Tool</AssemblyTitle>
     <Description>Safely removes the Microsoft Edge browser while protecting WebView2 and Windows components.</Description>
