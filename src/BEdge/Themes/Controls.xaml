@@ -92,7 +92,7 @@
         <Setter Property="Padding" Value="14,11" />
     </Style>
 
-    <!-- Buttons -->
+    <!-- Buttons (Specular Glass Sheen & Bevel Rims) -->
     <Style x:Key="PrimaryButtonStyle" TargetType="Button">
         <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
@@ -101,14 +101,18 @@
         <Setter Property="FontSize" Value="12.5" />
         <Setter Property="MinHeight" Value="34" />
         <Setter Property="Padding" Value="16,0" />
-        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="BorderBrush" Value="#AAFFFFFF" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" SnapsToDevicePixels="True">
+                        <Grid>
+                            <Border Height="15" VerticalAlignment="Top" CornerRadius="7,7,0,0" Background="{DynamicResource GlassSheenBrush}" IsHitTestVisible="False" />
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -134,14 +138,18 @@
         <Setter Property="FontSize" Value="12.5" />
         <Setter Property="MinHeight" Value="34" />
         <Setter Property="Padding" Value="16,0" />
-        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="BorderBrush" Value="#7AFFA88E" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Setter Property="Cursor" Value="Hand" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" SnapsToDevicePixels="True">
+                        <Grid>
+                            <Border Height="15" VerticalAlignment="Top" CornerRadius="7,7,0,0" Background="{DynamicResource GlassSheenBrush}" IsHitTestVisible="False" />
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -174,8 +182,11 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" SnapsToDevicePixels="True">
+                        <Grid>
+                            <Border Height="15" VerticalAlignment="Top" CornerRadius="7,7,0,0" Background="{DynamicResource GlassSheenBrush}" IsHitTestVisible="False" />
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -201,8 +212,11 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" SnapsToDevicePixels="True">
+                        <Grid>
+                            <Border Height="12" VerticalAlignment="Top" CornerRadius="5,5,0,0" Background="{DynamicResource GlassSheenBrush}" IsHitTestVisible="False" />
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -316,10 +330,14 @@
                     <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
                         <Grid>
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="4" />
+                                <ColumnDefinition Width="5" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <Border x:Name="Pill" Width="3" Height="16" CornerRadius="1.5" Background="{DynamicResource BrandBrush}" Visibility="Collapsed" HorizontalAlignment="Left" />
+                            <Border x:Name="Pill" Width="3.5" Height="18" CornerRadius="1.75" Background="{DynamicResource BrandGlowGradientBrush}" Visibility="Collapsed" HorizontalAlignment="Left">
+                                <Border.Effect>
+                                    <DropShadowEffect Color="#FF6B4A" BlurRadius="10" ShadowDepth="0" Opacity="0.85" />
+                                </Border.Effect>
+                            </Border>
                             <ContentPresenter Grid.Column="1" VerticalAlignment="Center" Margin="6,0,0,0" />
                         </Grid>
                     </Border>
@@ -330,7 +348,7 @@
                         </Trigger>
                         <Trigger Property="IsChecked" Value="True">
                             <Setter TargetName="Bd" Property="Background" Value="{DynamicResource NavSelectedBrush}" />
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource BorderBrushSubtle}" />
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource BorderBrushStrong}" />
                             <Setter TargetName="Pill" Property="Visibility" Value="Visible" />
                             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
                             <Setter Property="FontFamily" Value="{StaticResource AppFontBold}" />
@@ -538,20 +556,23 @@
         </Setter>
     </Style>
 
-    <!-- Custom Slim ProgressBar -->
+    <!-- FL Studio Illuminated Meter ProgressBar -->
     <Style TargetType="ProgressBar">
-        <Setter Property="Height" Value="6" />
-        <Setter Property="Foreground" Value="{DynamicResource BrandBrush}" />
-        <Setter Property="Background" Value="{DynamicResource BorderBrushSubtle}" />
-        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Height" Value="7" />
+        <Setter Property="Foreground" Value="{DynamicResource BrandGlowGradientBrush}" />
+        <Setter Property="Background" Value="#B0080C12" />
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushSubtle}" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ProgressBar">
-                    <Grid x:Name="TemplateRoot">
-                        <Border Background="{TemplateBinding Background}" CornerRadius="3" />
-                        <Border x:Name="PART_Track" CornerRadius="3" />
-                        <Decorator x:Name="PART_Indicator" HorizontalAlignment="Left">
-                            <Border Background="{TemplateBinding Foreground}" CornerRadius="3" />
+                    <Grid x:Name="TemplateRoot" SnapsToDevicePixels="True">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="3.5" />
+                        <Border x:Name="PART_Track" Margin="1" CornerRadius="3" />
+                        <Decorator x:Name="PART_Indicator" HorizontalAlignment="Left" Margin="1">
+                            <Border Background="{TemplateBinding Foreground}" CornerRadius="3">
+                                <Border Height="2" VerticalAlignment="Top" CornerRadius="2,2,0,0" Background="#48FFFFFF" />
+                            </Border>
                         </Decorator>
                     </Grid>
                 </ControlTemplate>
@@ -638,14 +659,14 @@
         </Setter>
     </Style>
 
-    <!-- DataGrid -->
+    <!-- Frosted Glass DataGrid -->
     <Style TargetType="DataGrid">
-        <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}" />
+        <Setter Property="Background" Value="#8E121A26" />
         <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
         <Setter Property="FontFamily" Value="{StaticResource AppFontRegular}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushSubtle}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="RowBackground" Value="{DynamicResource CardBackgroundBrush}" />
+        <Setter Property="RowBackground" Value="#6E162030" />
         <Setter Property="AlternatingRowBackground" Value="{DynamicResource GridAlternateBrush}" />
         <Setter Property="GridLinesVisibility" Value="Horizontal" />
         <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource BorderBrushSubtle}" />
@@ -660,7 +681,7 @@
     </Style>
 
     <Style TargetType="DataGridRow">
-        <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}" />
+        <Setter Property="Background" Value="#6E162030" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" />
         <Style.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -737,12 +758,17 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="TabItem">
-                    <Border x:Name="Bd" Background="Transparent" BorderThickness="0,0,0,2" BorderBrush="Transparent" Padding="{TemplateBinding Padding}" Margin="0,0,4,-1" Cursor="Hand">
-                        <ContentPresenter ContentSource="Header" />
+                    <Border x:Name="Bd" Background="Transparent" BorderThickness="1,1,1,0" BorderBrush="Transparent" CornerRadius="8,8,0,0" Margin="0,0,4,-1" Cursor="Hand">
+                        <Grid>
+                            <ContentPresenter ContentSource="Header" Margin="{TemplateBinding Padding}" />
+                            <Border x:Name="GlowLine" Height="2.5" VerticalAlignment="Bottom" CornerRadius="1.25" Background="{DynamicResource BrandGlowGradientBrush}" Visibility="Collapsed" />
+                        </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource BrandBrush}" />
+                            <Setter TargetName="Bd" Property="Background" Value="#3E293952" />
+                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource BorderBrushSubtle}" />
+                            <Setter TargetName="GlowLine" Property="Visibility" Value="Visible" />
                             <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
                             <Setter Property="FontWeight" Value="SemiBold" />
                         </Trigger>

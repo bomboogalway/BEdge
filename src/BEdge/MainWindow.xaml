@@ -28,9 +28,9 @@
 
     <Grid>
         <!-- Dedicated sibling shadow layer so ClearType text inside RootGrid stays razor-sharp -->
-        <Border x:Name="ShadowLayer" Margin="12" CornerRadius="14" Background="{DynamicResource AppBackgroundBrush}" IsHitTestVisible="False">
+        <Border x:Name="ShadowLayer" Margin="12" CornerRadius="14" Background="#0A0F17" IsHitTestVisible="False">
             <Border.Effect>
-                <DropShadowEffect x:Name="ShellShadow" Color="#000000" BlurRadius="22" ShadowDepth="4" Direction="270" Opacity="0.45" />
+                <DropShadowEffect x:Name="ShellShadow" Color="#000000" BlurRadius="24" ShadowDepth="4" Direction="270" Opacity="0.5" />
             </Border.Effect>
         </Border>
 
@@ -44,6 +44,21 @@
                     <ColumnDefinition Width="228" />
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
+
+                <!-- FL Studio Luminous Studio Glass Backdrop (visible behind all translucent smoked-glass surfaces) -->
+                <Rectangle Grid.ColumnSpan="2" IsHitTestVisible="False" Fill="{DynamicResource AmbientGlowBrush}" />
+                <Rectangle Grid.ColumnSpan="2" IsHitTestVisible="False" Fill="{DynamicResource AmbientCyanGlowBrush}" />
+                <Rectangle Grid.ColumnSpan="2" IsHitTestVisible="False" Fill="{DynamicResource AmbientIndigoGlowBrush}" />
+                <Rectangle Grid.ColumnSpan="2" IsHitTestVisible="False" Fill="{DynamicResource StudioGridBrush}" />
+                <Border Grid.ColumnSpan="2" Height="1" VerticalAlignment="Top" IsHitTestVisible="False">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#10FFFFFF" Offset="0" />
+                            <GradientStop Color="#44FFFFFF" Offset="0.5" />
+                            <GradientStop Color="#10FFFFFF" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
 
                 <!-- Left Sidebar -->
                 <Border Grid.Column="0" Background="{DynamicResource NavBackgroundBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="0,0,1,0">
@@ -73,7 +88,11 @@
                                 WindowChrome.IsHitTestVisibleInChrome="True">
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Ellipse x:Name="SidebarShieldDot" Width="7" Height="7" Fill="{DynamicResource GoodBrush}" VerticalAlignment="Center" Margin="0,1,7,0" />
+                                    <Ellipse x:Name="SidebarShieldDot" Width="7" Height="7" Fill="{DynamicResource GoodBrush}" VerticalAlignment="Center" Margin="0,1,7,0">
+                                        <Ellipse.Effect>
+                                            <DropShadowEffect Color="#3EE59B" BlurRadius="8" ShadowDepth="0" Opacity="0.8" />
+                                        </Ellipse.Effect>
+                                    </Ellipse>
                                     <TextBlock x:Name="SidebarShieldTitle" Text="WebView2 Protected" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource GoodBrush}" />
                                 </StackPanel>
                                 <TextBlock x:Name="SidebarShieldSub" Text="Runtime &amp; Windows protected" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" Margin="14,2,0,0" />
@@ -169,7 +188,11 @@
                                 <TextBlock x:Name="OsSummaryText" Text="Detecting Windows environment…" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
                                 <Border x:Name="AdminBadge" Margin="10,0,0,0" Padding="8,3" CornerRadius="10" Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1" VerticalAlignment="Center">
                                     <StackPanel Orientation="Horizontal">
-                                        <Ellipse x:Name="AdminDot" Width="6" Height="6" Fill="{DynamicResource GoodBrush}" Margin="0,0,5,0" VerticalAlignment="Center" />
+                                        <Ellipse x:Name="AdminDot" Width="6" Height="6" Fill="{DynamicResource GoodBrush}" Margin="0,0,5,0" VerticalAlignment="Center">
+                                            <Ellipse.Effect>
+                                                <DropShadowEffect Color="#3EE59B" BlurRadius="7" ShadowDepth="0" Opacity="0.8" />
+                                            </Ellipse.Effect>
+                                        </Ellipse>
                                         <TextBlock x:Name="AdminBadgeText" Text="Administrator" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" />
                                     </StackPanel>
                                 </Border>
@@ -180,7 +203,11 @@
                                 <Button x:Name="UpdateBellButton" Style="{StaticResource GhostButtonStyle}" Margin="0,0,6,0" Padding="8,5" Click="UpdateBell_Click" ToolTip="Check update notifications &amp; settings">
                                     <Grid Width="18" Height="18">
                                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xEA8F;" FontSize="13.5" HorizontalAlignment="Center" VerticalAlignment="Center" />
-                                        <Ellipse x:Name="UpdateBadgeDot" Width="7" Height="7" Fill="{DynamicResource BrandBrush}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-1,-1,0" Visibility="Collapsed" />
+                                        <Ellipse x:Name="UpdateBadgeDot" Width="7" Height="7" Fill="{DynamicResource BrandBrush}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-1,-1,0" Visibility="Collapsed">
+                                            <Ellipse.Effect>
+                                                <DropShadowEffect Color="#FF6B4A" BlurRadius="8" ShadowDepth="0" Opacity="0.85" />
+                                            </Ellipse.Effect>
+                                        </Ellipse>
                                     </Grid>
                                 </Button>
                                 <Button x:Name="QuickScanButton" Style="{StaticResource SmallSecondaryButtonStyle}" Margin="0,0,10,0" Click="QuickScan_Click">
@@ -213,16 +240,19 @@
                                 <ColumnDefinition Width="200" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <Ellipse x:Name="StatusDot" Width="6" Height="6" Fill="{DynamicResource GoodBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <Ellipse x:Name="StatusDot" Width="6" Height="6" Fill="{DynamicResource GoodBrush}" VerticalAlignment="Center" Margin="0,0,8,0">
+                                <Ellipse.Effect>
+                                    <DropShadowEffect Color="#3EE59B" BlurRadius="7" ShadowDepth="0" Opacity="0.8" />
+                                </Ellipse.Effect>
+                            </Ellipse>
                             <TextBlock x:Name="StatusText" Grid.Column="1" Text="Ready" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                             <ProgressBar x:Name="GlobalProgress" Grid.Column="2" Height="5" Margin="12,0" VerticalAlignment="Center" Minimum="0" Maximum="100" Value="0" Visibility="Collapsed" />
                             <Button x:Name="CancelGlobalButton" Grid.Column="3" Style="{StaticResource GhostButtonStyle}" Content="Cancel" MinHeight="22" Padding="8,0" FontSize="11" Visibility="Collapsed" Click="CancelWork_Click" />
                         </Grid>
                     </Border>
 
-                    <!-- Page Host with Subtle Ambient Backdrop Glow -->
+                    <!-- Page Host -->
                     <Grid>
-                        <Rectangle IsHitTestVisible="False" Fill="{DynamicResource AmbientGlowBrush}" />
                         <views:DashboardView x:Name="ViewDashboard" Visibility="Visible" />
                         <views:WizardView x:Name="ViewWizard" Visibility="Collapsed" />
                         <views:InternetExplorerView x:Name="ViewInternetExplorer" Visibility="Collapsed" />
@@ -242,15 +272,15 @@
                                 Margin="0,0,22,22"
                                 Width="396"
                                 CornerRadius="12"
-                                Background="{DynamicResource CardBackgroundBrush}"
+                                Background="#E6182232"
                                 BorderBrush="{DynamicResource BrandBorderBrush}"
                                 BorderThickness="1"
                                 Visibility="Collapsed">
                             <Border.Effect>
-                                <DropShadowEffect Color="#000000" BlurRadius="22" ShadowDepth="6" Direction="270" Opacity="0.42" />
+                                <DropShadowEffect Color="#000000" BlurRadius="26" ShadowDepth="8" Direction="270" Opacity="0.55" />
                             </Border.Effect>
                             <Grid>
-                                <Border Height="3" VerticalAlignment="Top" CornerRadius="12,12,0,0" Background="{DynamicResource BrandBrush}" />
+                                <Border Height="3" VerticalAlignment="Top" CornerRadius="12,12,0,0" Background="{DynamicResource BrandGlowGradientBrush}" />
                                 <StackPanel Margin="16,15,14,14">
                                     <Grid Margin="0,0,0,8">
                                         <Grid.ColumnDefinitions>
