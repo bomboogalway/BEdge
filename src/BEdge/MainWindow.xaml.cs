@@ -109,6 +109,9 @@ namespace BEdge
                 int dark = 1;
                 DwmSetWindowAttribute(hwnd, 20, ref dark, sizeof(int)); // DWMWA_USE_IMMERSIVE_DARK_MODE
                 DwmSetWindowAttribute(hwnd, 19, ref dark, sizeof(int)); // Windows 10 pre-20H1 fallback
+
+                int cornerPref = 1; // DWMWCP_DONOTROUND
+                DwmSetWindowAttribute(hwnd, 33, ref cornerPref, sizeof(int)); // DWMWA_WINDOW_CORNER_PREFERENCE
             }
             catch { }
         }
@@ -118,10 +121,8 @@ namespace BEdge
         private void UpdateRootClip()
         {
             if (RootClip == null || RootGrid == null) return;
-            bool max = WindowState == WindowState.Maximized;
-            double radius = max ? 0 : 13;
-            RootClip.RadiusX = radius;
-            RootClip.RadiusY = radius;
+            RootClip.RadiusX = 0;
+            RootClip.RadiusY = 0;
             RootClip.Rect = new Rect(0, 0, Math.Max(0, RootGrid.ActualWidth), Math.Max(0, RootGrid.ActualHeight));
         }
 
@@ -130,17 +131,17 @@ namespace BEdge
             bool max = WindowState == WindowState.Maximized;
             var margin = max ? new Thickness(0) : new Thickness(12);
             OuterChromeBorder.Margin = margin;
-            OuterChromeBorder.CornerRadius = max ? new CornerRadius(0) : new CornerRadius(14);
+            OuterChromeBorder.CornerRadius = new CornerRadius(0);
             OuterChromeBorder.BorderThickness = max ? new Thickness(0) : new Thickness(1);
             ShadowLayer.Margin = margin;
-            ShadowLayer.CornerRadius = OuterChromeBorder.CornerRadius;
+            ShadowLayer.CornerRadius = new CornerRadius(0);
             ShadowLayer.Visibility = max ? Visibility.Collapsed : Visibility.Visible;
 
             if (AppWindowChrome != null)
             {
                 AppWindowChrome.CaptionHeight = max ? 46 : 58;
                 AppWindowChrome.ResizeBorderThickness = max ? new Thickness(0) : new Thickness(14);
-                AppWindowChrome.CornerRadius = max ? new CornerRadius(0) : new CornerRadius(14);
+                AppWindowChrome.CornerRadius = new CornerRadius(0);
             }
 
             MaximizeGlyph.Text = max ? "\uE923" : "\uE922";

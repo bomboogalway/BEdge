@@ -19,7 +19,7 @@
                 <TextBlock Text="Microsoft Edge Removal Wizard" Style="{StaticResource PageTitleStyle}" />
                 <TextBlock x:Name="StepSubtitle" Text="Step 1 of 7 — System Scan" Style="{StaticResource MutedTextStyle}" Margin="0,3,0,0" />
             </StackPanel>
-            <Border Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Padding="11,5" CornerRadius="12"
+            <Border Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Padding="11,5" CornerRadius="0"
                     Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
                 <StackPanel Orientation="Horizontal">
                     <Ellipse x:Name="HeaderStepDot" Width="6" Height="6" Fill="{DynamicResource BrandBrush}" Margin="0,0,7,0" VerticalAlignment="Center" />
@@ -38,8 +38,8 @@
                         <ColumnDefinition Width="12*" />
                         <ColumnDefinition Width="1*" />
                     </Grid.ColumnDefinitions>
-                    <Border Grid.Column="1" Height="2.5" CornerRadius="1.25" Background="{DynamicResource BorderBrushSubtle}" SnapsToDevicePixels="True" />
-                    <Border x:Name="RailFill" Grid.Column="1" Height="2.5" CornerRadius="1.25" Background="{DynamicResource BrandBrush}"
+                    <Border Grid.Column="1" Height="2.5" CornerRadius="0" Background="{DynamicResource BorderBrushSubtle}" SnapsToDevicePixels="True" />
+                    <Border x:Name="RailFill" Grid.Column="1" Height="2.5" CornerRadius="0" Background="{DynamicResource BrandBrush}"
                             RenderTransformOrigin="0,0.5" SnapsToDevicePixels="True">
                         <Border.RenderTransform>
                             <ScaleTransform ScaleX="0" />
@@ -148,7 +148,7 @@
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,18,0">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <TextBlock Text="Step 1 — System Inspection" Style="{StaticResource SectionTitleStyle}" FontSize="15.5" />
-                                    <Border x:Name="Step1TimePill" Margin="10,0,0,0" Padding="8,2" CornerRadius="8" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
+                                    <Border x:Name="Step1TimePill" Margin="10,0,0,0" Padding="8,2" CornerRadius="0" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
                                         <TextBlock x:Name="Step1SummaryTitle" Text="Waiting for scan" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
                                     </Border>
                                 </StackPanel>
@@ -198,7 +198,7 @@
                     </UniformGrid>
 
                     <!-- Animated "Edge Already Uninstalled" Notification Card -->
-                    <Border x:Name="EdgeRemovedNoticeBanner" Padding="18,16" CornerRadius="12" Visibility="Collapsed" Margin="0,0,0,14"
+                    <Border x:Name="EdgeRemovedNoticeBanner" Padding="18,16" CornerRadius="0" Visibility="Collapsed" Margin="0,0,0,14"
                             Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -217,7 +217,7 @@
                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,16,0">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <TextBlock Text="Microsoft Edge is Already Uninstalled" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" />
-                                    <Border Margin="10,0,0,0" Padding="8,2" CornerRadius="8" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
+                                    <Border Margin="10,0,0,0" Padding="8,2" CornerRadius="0" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
                                         <TextBlock Text="Verified Clean" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" />
                                     </Border>
                                 </StackPanel>
@@ -250,7 +250,7 @@
                                     <TextBlock Text="Step 2 — Detected Edge Components (Removable)" Style="{StaticResource SectionTitleStyle}" />
                                     <TextBlock Text="Microsoft Edge browser installations and residual items identified for potential removal." Style="{StaticResource MutedTextStyle}" Margin="0,3,0,0" />
                                 </StackPanel>
-                                <Border x:Name="ReviewCountPill" HorizontalAlignment="Right" VerticalAlignment="Top" Padding="9,3" CornerRadius="10"
+                                <Border x:Name="ReviewCountPill" HorizontalAlignment="Right" VerticalAlignment="Top" Padding="9,3" CornerRadius="0"
                                         Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1">
                                     <TextBlock x:Name="ReviewCountText" Text="0 installed" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
                                 </Border>
@@ -277,21 +277,21 @@
                                 <TextBlock Text="Protected System Components (Never Removed by BEdge)" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" VerticalAlignment="Center" />
                             </StackPanel>
                             <UniformGrid Columns="3" Margin="-5,0">
-                                <Border Margin="5,0" Padding="12,10" CornerRadius="7" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
+                                <Border Margin="5,0" Padding="12,10" CornerRadius="0" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
                                     <StackPanel>
                                         <TextBlock Text="WEBVIEW2 RUNTIME" Style="{StaticResource MicroLabelStyle}" />
                                         <TextBlock x:Name="ProtWebView2Title" Text="Preserved" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource GoodBrush}" Margin="0,4,0,2" />
                                         <TextBlock x:Name="ProtWebView2Sub" Text="Evergreen runtime untouched" Style="{StaticResource MutedTextStyle}" FontSize="11.5" />
                                     </StackPanel>
                                 </Border>
-                                <Border Margin="5,0" Padding="12,10" CornerRadius="7" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
+                                <Border Margin="5,0" Padding="12,10" CornerRadius="0" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
                                     <StackPanel>
                                         <TextBlock Text="EDGE UPDATE INFRASTRUCTURE" Style="{StaticResource MicroLabelStyle}" />
                                         <TextBlock x:Name="ProtEdgeUpdateTitle" Text="Shared Updater" FontWeight="SemiBold" FontSize="13" Margin="0,4,0,2" />
                                         <TextBlock x:Name="ProtEdgeUpdateSub" Text="Maintained for WebView2 security updates" Style="{StaticResource MutedTextStyle}" FontSize="11.5" />
                                     </StackPanel>
                                 </Border>
-                                <Border Margin="5,0" Padding="12,10" CornerRadius="7" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
+                                <Border Margin="5,0" Padding="12,10" CornerRadius="0" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
                                     <StackPanel>
                                         <TextBlock Text="WINDOWS COMPONENTS" Style="{StaticResource MicroLabelStyle}" />
                                         <TextBlock x:Name="ProtWindowsTitle" Text="System Guarded" FontWeight="SemiBold" FontSize="13" Margin="0,4,0,2" />
@@ -339,7 +339,7 @@
                             </UniformGrid>
 
                             <TextBlock Text="REMOVAL &amp; SAFETY OPTIONS" Style="{StaticResource MicroLabelStyle}" Margin="0,0,0,8" />
-                            <Border Padding="14,12" CornerRadius="8" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1" Margin="0,0,0,16">
+                            <Border Padding="14,12" CornerRadius="0" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1" Margin="0,0,0,16">
                                 <StackPanel>
                                     <CheckBox x:Name="ChkStopProcesses" Content="Close active Edge browser processes before uninstall (WebView2 &amp; EdgeUpdate remain untouched)" IsChecked="True" Margin="0,0,0,9" />
                                     <CheckBox x:Name="ChkRestorePoint" Content="Create a Windows System Restore point before making changes (requires administrator)" IsChecked="True" Margin="0,0,0,9" />
@@ -348,7 +348,7 @@
                                 </StackPanel>
                             </Border>
 
-                            <Border x:Name="WizardCleanupOpts" Padding="14" CornerRadius="8" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
+                            <Border x:Name="WizardCleanupOpts" Padding="14" CornerRadius="0" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
                                 <StackPanel>
                                     <TextBlock Text="POST-REMOVAL LEFTOVER CLEANUP MODE" Style="{StaticResource MicroLabelStyle}" Margin="0,0,0,10" />
                                     <UniformGrid Columns="3" Margin="-5,0">
@@ -400,7 +400,7 @@
                                 <TextBlock Text="Step 4 — Pre-Flight Safety Verification" Style="{StaticResource SectionTitleStyle}" />
                                 <TextBlock Text="BEdge validates administrator privileges, WebView2 dependencies, Windows component protections, and backup storage before applying changes." Style="{StaticResource MutedTextStyle}" Margin="0,3,0,0" />
                             </StackPanel>
-                            <Border Grid.Column="1" x:Name="SafetySummaryPill" HorizontalAlignment="Right" VerticalAlignment="Top" Padding="10,4" CornerRadius="10"
+                            <Border Grid.Column="1" x:Name="SafetySummaryPill" HorizontalAlignment="Right" VerticalAlignment="Top" Padding="10,4" CornerRadius="0"
                                     Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
                                 <TextBlock x:Name="SafetySummaryText" Text="Checking…" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" />
                             </Border>
@@ -419,7 +419,7 @@
                                 <DataGridTemplateColumn Header="STATUS" Width="98">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
-                                            <Border Padding="8,2" CornerRadius="9" HorizontalAlignment="Left"
+                                            <Border Padding="8,2" CornerRadius="0" HorizontalAlignment="Left"
                                                     Background="{Binding Converter={StaticResource SemanticBrush}, ConverterParameter=bg}"
                                                     BorderBrush="{Binding Converter={StaticResource SemanticBrush}, ConverterParameter=border}" BorderThickness="1">
                                                 <TextBlock Text="{Binding Converter={StaticResource SafetyCheckStatus}}" FontSize="11" FontWeight="SemiBold"
@@ -437,7 +437,7 @@
                             <Button Style="{StaticResource SecondaryButtonStyle}" Content="Re-run Safety Checks" Click="RecheckSafety_Click" />
                         </StackPanel>
 
-                        <Border Padding="12,10" CornerRadius="8" Background="{DynamicResource BrandSurfaceBrush}" BorderBrush="{DynamicResource BrandBorderBrush}" BorderThickness="1">
+                        <Border Padding="12,10" CornerRadius="0" Background="{DynamicResource BrandSurfaceBrush}" BorderBrush="{DynamicResource BrandBorderBrush}" BorderThickness="1">
                             <CheckBox x:Name="ChkConfirmRemoval" Content="I have reviewed the safety checks and want to proceed with Edge removal and backed-up cleanup." FontWeight="SemiBold" />
                         </Border>
                     </StackPanel>
@@ -500,7 +500,7 @@
                                 <DataGridTemplateColumn Header="STATUS" Width="100">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
-                                            <Border Padding="8,2" CornerRadius="9" HorizontalAlignment="Left"
+                                            <Border Padding="8,2" CornerRadius="0" HorizontalAlignment="Left"
                                                     Background="{Binding Passed, Converter={StaticResource SemanticBrush}, ConverterParameter=bg}"
                                                     BorderBrush="{Binding Passed, Converter={StaticResource SemanticBrush}, ConverterParameter=border}" BorderThickness="1">
                                                 <TextBlock Text="{Binding Passed, Converter={StaticResource BoolToStatusText}, ConverterParameter=Pass|Attention}" FontSize="11" FontWeight="SemiBold"
@@ -563,7 +563,7 @@
                                 <DataGridTemplateColumn Header="STATUS" Width="105">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
-                                            <Border Padding="8,2" CornerRadius="9" HorizontalAlignment="Left"
+                                            <Border Padding="8,2" CornerRadius="0" HorizontalAlignment="Left"
                                                     Background="{Binding Status, Converter={StaticResource SemanticBrush}, ConverterParameter=bg}"
                                                     BorderBrush="{Binding Status, Converter={StaticResource SemanticBrush}, ConverterParameter=border}" BorderThickness="1">
                                                 <TextBlock Text="{Binding Status}" FontSize="11" FontWeight="SemiBold"
