@@ -35,12 +35,6 @@ namespace BEdge.Views
                 38, 12, 230);
         }
 
-        private void OpenWebsite_Click(object sender, RoutedEventArgs e)
-        {
-            UiAnimations.PopScale(sender as FrameworkElement, 0.96, 160);
-            OpenExternal("https://bomboogalway.com");
-        }
-
         private void OpenLink_Click(object sender, RoutedEventArgs e)
         {
             if (sender is FrameworkElement fe && fe.Tag is string url)

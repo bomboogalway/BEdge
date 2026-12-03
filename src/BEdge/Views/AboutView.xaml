@@ -70,12 +70,6 @@
 
                         <!-- Centered Action Row -->
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                            <Button Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,8,0" Click="OpenWebsite_Click">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE774;" FontSize="13" VerticalAlignment="Center" Margin="0,0,7,0" />
-                                    <TextBlock Text="Visit bomboogalway.com" VerticalAlignment="Center" />
-                                </StackPanel>
-                            </Button>
                             <Button Style="{StaticResource SecondaryButtonStyle}" Tag="mailto:bomboogalway@gmail.com" Click="OpenLink_Click">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE715;" FontSize="12.5" VerticalAlignment="Center" Margin="0,0,7,0" />
@@ -215,25 +209,14 @@
             </Border>
 
             <!-- Editorial Footer -->
-            <Border x:Name="AboutFooterCard" Padding="18,14" CornerRadius="10" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Grid.Column="0">
-                        <TextBlock x:Name="FooterVersionText" Text="BEdge v1.6.1" FontWeight="SemiBold" FontSize="13" />
-                        <TextBlock Text="Developed by Bomboo Galway Design Company" Style="{StaticResource MutedTextStyle}" FontSize="12" Margin="0,2,0,0" />
-                        <TextBlock Text="© 2026 Bomboo Galway. All rights reserved." FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0" />
-                    </StackPanel>
-                    <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center">
-                        <TextBlock Text="Made in Arusha, Tanzania. Available worldwide." FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Right" />
-                        <Button Style="{StaticResource GhostButtonStyle}" HorizontalAlignment="Right" MinHeight="24" Padding="6,2" Margin="0,4,-6,0"
-                                Tag="https://bomboogalway.com" Click="OpenLink_Click" ToolTip="Open https://bomboogalway.com">
-                            <TextBlock Text="Website: https://bomboogalway.com" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource BrandBrush}" />
-                        </Button>
-                    </StackPanel>
-                </Grid>
+            <Border x:Name="AboutFooterCard" Padding="18,12" CornerRadius="10" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock x:Name="FooterVersionText" Text="BEdge v1.6.1" FontWeight="SemiBold" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" />
+                    <TextBlock Text=" · " FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="4,0" />
+                    <TextBlock Text="Developed by Bomboo Galway Design Company" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                    <TextBlock Text=" · " FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="4,0" />
+                    <TextBlock Text="© 2026 Bomboo Galway. All rights reserved." FontSize="12" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                </StackPanel>
             </Border>
         </StackPanel>
     </ScrollViewer>
