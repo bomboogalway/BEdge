@@ -26,7 +26,13 @@
                       UseAeroCaptionButtons="False" />
     </WindowChrome.WindowChrome>
 
-    <Grid>
+    <Grid x:Name="ShellRootGrid" RenderTransformOrigin="0.5,0.5">
+        <Grid.RenderTransform>
+            <TransformGroup>
+                <ScaleTransform x:Name="ShellScale" ScaleX="1" ScaleY="1" />
+                <TranslateTransform x:Name="ShellTranslate" X="0" Y="0" />
+            </TransformGroup>
+        </Grid.RenderTransform>
         <!-- Dedicated sibling shadow layer so ClearType text inside RootGrid stays razor-sharp -->
         <Border x:Name="ShadowLayer" Margin="12" CornerRadius="0" Background="#111214" IsHitTestVisible="False">
             <Border.Effect>

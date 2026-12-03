@@ -16,6 +16,10 @@ namespace BEdge
         private readonly AppState _state = AppState.Instance;
         private UpdateCheckResult _toastUpdate;
         private bool _toastIsPreview;
+        private WindowState _lastWindowState = WindowState.Normal;
+        private bool _isMinimizing;
+        private bool _bypassMinimizeAnim;
+        private int _shellAnimToken;
 
         public MainWindow()
         {
@@ -41,7 +45,7 @@ namespace BEdge
             }));
 
             SourceInitialized += MainWindow_SourceInitialized;
-            StateChanged += (_, __) => UpdateMaximizedBounds();
+            StateChanged += MainWindow_StateChanged;
             Closed += (_, __) =>
             {
                 _state.StopUpdateMonitor();
@@ -68,10 +72,22 @@ namespace BEdge
         private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
         {
             const int WM_GETMINMAXINFO = 0x0024;
+            const int WM_SYSCOMMAND = 0x0112;
+            const int SC_MINIMIZE = 0xF020;
+
             if (msg == WM_GETMINMAXINFO)
             {
                 AdjustMinMaxInfo(hwnd, lParam);
                 handled = true;
+            }
+            else if (msg == WM_SYSCOMMAND
+                     && (wParam.ToInt32() & 0xFFF0) == SC_MINIMIZE
+                     && !_bypassMinimizeAnim
+                     && UiAnimations.Enabled
+                     && WindowState != WindowState.Minimized)
+            {
+                handled = true;
+                AnimateMinimize();
             }
             return IntPtr.Zero;
         }
@@ -443,7 +459,67 @@ namespace BEdge
             if (Elevation.RelaunchElevated()) Application.Current.Shutdown();
         }
 
-        private void Minimize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
+        private void AnimateMinimize()
+        {
+            if (_isMinimizing || WindowState == WindowState.Minimized) return;
+
+            if (!UiAnimations.Enabled)
+            {
+                _bypassMinimizeAnim = true;
+                try { WindowState = WindowState.Minimized; }
+                finally { _bypassMinimizeAnim = false; }
+                return;
+            }
+
+            _isMinimizing = true;
+            int token = ++_shellAnimToken;
+            UiAnimations.AnimateWindowMinimize(ShellRootGrid, ShellScale, ShellTranslate, () =>
+            {
+                if (token != _shellAnimToken) return;
+                _isMinimizing = false;
+                _bypassMinimizeAnim = true;
+                try { WindowState = WindowState.Minimized; }
+                finally { _bypassMinimizeAnim = false; }
+            });
+        }
+
+        private void MainWindow_StateChanged(object sender, EventArgs e)
+        {
+            var prev = _lastWindowState;
+            var curr = WindowState;
+            _lastWindowState = curr;
+
+            UpdateMaximizedBounds();
+
+            if (curr == WindowState.Minimized)
+            {
+                _isMinimizing = false;
+                return;
+            }
+
+            _isMinimizing = false;
+            int token = ++_shellAnimToken;
+            Action onDone = () =>
+            {
+                if (token == _shellAnimToken)
+                    UiAnimations.ResetWindowTransform(ShellRootGrid, ShellScale, ShellTranslate);
+            };
+
+            if (prev == WindowState.Minimized)
+            {
+                UiAnimations.AnimateWindowRestore(ShellRootGrid, ShellScale, ShellTranslate, onDone);
+            }
+            else if (prev == WindowState.Normal && curr == WindowState.Maximized)
+            {
+                UiAnimations.AnimateWindowMaximizeTransition(ShellRootGrid, ShellScale, ShellTranslate, expanding: true, onDone);
+            }
+            else if (prev == WindowState.Maximized && curr == WindowState.Normal)
+            {
+                UiAnimations.AnimateWindowMaximizeTransition(ShellRootGrid, ShellScale, ShellTranslate, expanding: false, onDone);
+            }
+        }
+
+        private void Minimize_Click(object sender, RoutedEventArgs e) => AnimateMinimize();
         private void Maximize_Click(object sender, RoutedEventArgs e) => WindowState = WindowState.Maximized == WindowState ? WindowState.Normal : WindowState.Maximized;
         private void Close_Click(object sender, RoutedEventArgs e) => Close();
 

@@ -249,5 +249,126 @@ namespace BEdge.Helpers
                 el.Visibility = Visibility.Collapsed;
             }
         }
+
+        public static void ResetWindowTransform(FrameworkElement shell, ScaleTransform scale, TranslateTransform translate)
+        {
+            if (shell != null)
+            {
+                shell.BeginAnimation(UIElement.OpacityProperty, null);
+                shell.Opacity = 1.0;
+            }
+            if (scale != null)
+            {
+                scale.BeginAnimation(ScaleTransform.ScaleXProperty, null);
+                scale.BeginAnimation(ScaleTransform.ScaleYProperty, null);
+                scale.ScaleX = 1.0;
+                scale.ScaleY = 1.0;
+            }
+            if (translate != null)
+            {
+                translate.BeginAnimation(TranslateTransform.XProperty, null);
+                translate.BeginAnimation(TranslateTransform.YProperty, null);
+                translate.X = 0.0;
+                translate.Y = 0.0;
+            }
+        }
+
+        public static void AnimateWindowMinimize(FrameworkElement shell, ScaleTransform scale, TranslateTransform translate, Action onCompleted)
+        {
+            if (shell == null || scale == null || translate == null || !Enabled)
+            {
+                ResetWindowTransform(shell, scale, translate);
+                onCompleted?.Invoke();
+                return;
+            }
+
+            double startOpacity = shell.Opacity;
+            double startScaleX = scale.ScaleX;
+            double startScaleY = scale.ScaleY;
+            double startY = translate.Y;
+
+            var duration = TimeSpan.FromMilliseconds(180);
+            var ease = new QuarticEase { EasingMode = EasingMode.EaseIn };
+
+            var fade = new DoubleAnimation(startOpacity, 0.0, duration)
+            {
+                EasingFunction = ease,
+                FillBehavior = FillBehavior.HoldEnd
+            };
+            fade.Completed += (_, __) => onCompleted?.Invoke();
+
+            shell.BeginAnimation(UIElement.OpacityProperty, fade);
+            scale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(startScaleX, 0.82, duration) { EasingFunction = ease, FillBehavior = FillBehavior.HoldEnd });
+            scale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(startScaleY, 0.82, duration) { EasingFunction = ease, FillBehavior = FillBehavior.HoldEnd });
+            translate.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(startY, 64.0, duration) { EasingFunction = ease, FillBehavior = FillBehavior.HoldEnd });
+        }
+
+        public static void AnimateWindowRestore(FrameworkElement shell, ScaleTransform scale, TranslateTransform translate, Action onCompleted = null)
+        {
+            if (shell == null || scale == null || translate == null || !Enabled)
+            {
+                ResetWindowTransform(shell, scale, translate);
+                onCompleted?.Invoke();
+                return;
+            }
+
+            ResetWindowTransform(shell, scale, translate);
+            shell.Opacity = 0.0;
+            scale.ScaleX = 0.84;
+            scale.ScaleY = 0.84;
+            translate.Y = 56.0;
+
+            var fadeDur = TimeSpan.FromMilliseconds(200);
+            var motionDur = TimeSpan.FromMilliseconds(260);
+            var fadeEase = new CubicEase { EasingMode = EasingMode.EaseOut };
+            var motionEase = new QuinticEase { EasingMode = EasingMode.EaseOut };
+
+            shell.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0.0, 1.0, fadeDur) { EasingFunction = fadeEase, FillBehavior = FillBehavior.HoldEnd });
+            scale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(0.84, 1.0, motionDur) { EasingFunction = motionEase, FillBehavior = FillBehavior.HoldEnd });
+            scale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(0.84, 1.0, motionDur) { EasingFunction = motionEase, FillBehavior = FillBehavior.HoldEnd });
+
+            var move = new DoubleAnimation(56.0, 0.0, motionDur) { EasingFunction = motionEase, FillBehavior = FillBehavior.HoldEnd };
+            move.Completed += (_, __) =>
+            {
+                if (onCompleted != null) onCompleted();
+                else ResetWindowTransform(shell, scale, translate);
+            };
+            translate.BeginAnimation(TranslateTransform.YProperty, move);
+        }
+
+        public static void AnimateWindowMaximizeTransition(FrameworkElement shell, ScaleTransform scale, TranslateTransform translate, bool expanding, Action onCompleted = null)
+        {
+            if (shell == null || scale == null || translate == null || !Enabled)
+            {
+                ResetWindowTransform(shell, scale, translate);
+                onCompleted?.Invoke();
+                return;
+            }
+
+            ResetWindowTransform(shell, scale, translate);
+
+            double fromScale = expanding ? 0.96 : 1.018;
+            double fromY = expanding ? 10.0 : -8.0;
+            double fromOpacity = expanding ? 0.86 : 0.88;
+            var duration = TimeSpan.FromMilliseconds(expanding ? 210 : 190);
+            var ease = new QuinticEase { EasingMode = EasingMode.EaseOut };
+
+            shell.Opacity = fromOpacity;
+            scale.ScaleX = fromScale;
+            scale.ScaleY = fromScale;
+            translate.Y = fromY;
+
+            shell.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(fromOpacity, 1.0, duration) { EasingFunction = ease, FillBehavior = FillBehavior.HoldEnd });
+            scale.BeginAnimation(ScaleTransform.ScaleXProperty, new DoubleAnimation(fromScale, 1.0, duration) { EasingFunction = ease, FillBehavior = FillBehavior.HoldEnd });
+            scale.BeginAnimation(ScaleTransform.ScaleYProperty, new DoubleAnimation(fromScale, 1.0, duration) { EasingFunction = ease, FillBehavior = FillBehavior.HoldEnd });
+
+            var move = new DoubleAnimation(fromY, 0.0, duration) { EasingFunction = ease, FillBehavior = FillBehavior.HoldEnd };
+            move.Completed += (_, __) =>
+            {
+                if (onCompleted != null) onCompleted();
+                else ResetWindowTransform(shell, scale, translate);
+            };
+            translate.BeginAnimation(TranslateTransform.YProperty, move);
+        }
     }
 }
