@@ -1,194 +1,139 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- Deep FL Studio Slate-Obsidian Chassis -->
-    <LinearGradientBrush x:Key="AppBackgroundBrush" StartPoint="0,0" EndPoint="0.85,1">
-        <GradientStop Color="#0A0F17" Offset="0" />
-        <GradientStop Color="#101724" Offset="0.48" />
-        <GradientStop Color="#090D14" Offset="1" />
-    </LinearGradientBrush>
-
-    <LinearGradientBrush x:Key="NavBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#D6131B28" Offset="0" />
-        <GradientStop Color="#CC0D131D" Offset="1" />
-    </LinearGradientBrush>
+    <!-- Minimal Near-Black Dark Graphite Chassis (~20% Frosted Glass Depth) -->
+    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#111214" />
+    <SolidColorBrush x:Key="NavBackgroundBrush" Color="#141518" />
 
     <LinearGradientBrush x:Key="TopBarBackgroundBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#E61C273A" Offset="0" />
-        <GradientStop Color="#D8131B29" Offset="0.52" />
-        <GradientStop Color="#E00F1520" Offset="1" />
+        <GradientStop Color="#EB17191C" Offset="0" />
+        <GradientStop Color="#E0141518" Offset="1" />
     </LinearGradientBrush>
 
-    <!-- Frosted Translucent Smoked Glass Surfaces -->
+    <!-- Subtle Translucent Smoked-Glass Surfaces -->
     <LinearGradientBrush x:Key="CardBackgroundBrush" StartPoint="0,0" EndPoint="0.15,1">
-        <GradientStop Color="#C81E2A3B" Offset="0" />
-        <GradientStop Color="#B0141C29" Offset="0.45" />
-        <GradientStop Color="#BC101722" Offset="1" />
+        <GradientStop Color="#E21C1E22" Offset="0" />
+        <GradientStop Color="#D817191D" Offset="1" />
     </LinearGradientBrush>
 
     <LinearGradientBrush x:Key="CardHoverBrush" StartPoint="0,0" EndPoint="0.15,1">
-        <GradientStop Color="#DE28374E" Offset="0" />
-        <GradientStop Color="#C81B2537" Offset="0.55" />
-        <GradientStop Color="#D2151E2D" Offset="1" />
+        <GradientStop Color="#EC23262B" Offset="0" />
+        <GradientStop Color="#E21C1F24" Offset="1" />
     </LinearGradientBrush>
 
-    <SolidColorBrush x:Key="SubtleSurfaceBrush" Color="#A00E141E" />
-    <SolidColorBrush x:Key="TerminalBackgroundBrush" Color="#CE070B11" />
+    <SolidColorBrush x:Key="SubtleSurfaceBrush" Color="#CC16181C" />
+    <SolidColorBrush x:Key="TerminalBackgroundBrush" Color="#E60C0D0F" />
 
-    <!-- Top-Lit Specular Glass Rim Borders -->
+    <!-- Monochrome Top-Lit Glass Hairline Borders -->
     <LinearGradientBrush x:Key="BorderBrushSubtle" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#6696B7E0" Offset="0" />
-        <GradientStop Color="#2E5D7698" Offset="0.32" />
-        <GradientStop Color="#24394B63" Offset="1" />
+        <GradientStop Color="#2AFFFFFF" Offset="0" />
+        <GradientStop Color="#14FFFFFF" Offset="0.45" />
+        <GradientStop Color="#0FFFFFFF" Offset="1" />
     </LinearGradientBrush>
 
     <LinearGradientBrush x:Key="BorderBrushStrong" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#9CBCE0FF" Offset="0" />
-        <GradientStop Color="#526E8CB4" Offset="0.45" />
-        <GradientStop Color="#3E4B6486" Offset="1" />
+        <GradientStop Color="#3DFFFFFF" Offset="0" />
+        <GradientStop Color="#20FFFFFF" Offset="0.5" />
+        <GradientStop Color="#16FFFFFF" Offset="1" />
     </LinearGradientBrush>
 
-    <!-- Studio Typography -->
-    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F5F7FA" />
-    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#A7B5C8" />
-    <SolidColorBrush x:Key="TextMutedBrush" Color="#74849C" />
+    <!-- Minimal Neutral Typography -->
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F3F4F6" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#A1A6B0" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#6E737D" />
 
-    <!-- Luminous Coral-Amber & Specular Glass Highlights -->
-    <SolidColorBrush x:Key="BrandBrush" Color="#F25449" />
-    <SolidColorBrush x:Key="BrandHoverBrush" Color="#FF6B59" />
-    <SolidColorBrush x:Key="BrandSurfaceBrush" Color="#3CE5484D" />
-    <SolidColorBrush x:Key="BrandBorderBrush" Color="#88FF725E" />
+    <!-- Restrained Brand Accent & Soft Top Specular Sheen -->
+    <SolidColorBrush x:Key="BrandBrush" Color="#E5484D" />
+    <SolidColorBrush x:Key="BrandHoverBrush" Color="#F0585D" />
+    <SolidColorBrush x:Key="BrandSurfaceBrush" Color="#24E5484D" />
+    <SolidColorBrush x:Key="BrandBorderBrush" Color="#4DE5484D" />
 
     <LinearGradientBrush x:Key="BrandGlowGradientBrush" StartPoint="0,0" EndPoint="1,0">
-        <GradientStop Color="#FF8746" Offset="0" />
-        <GradientStop Color="#F25449" Offset="0.55" />
+        <GradientStop Color="#F25D52" Offset="0" />
         <GradientStop Color="#E5484D" Offset="1" />
     </LinearGradientBrush>
 
     <LinearGradientBrush x:Key="GlassSheenBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#26FFFFFF" Offset="0" />
-        <GradientStop Color="#0BFFFFFF" Offset="0.55" />
+        <GradientStop Color="#0FFFFFFF" Offset="0" />
+        <GradientStop Color="#04FFFFFF" Offset="0.6" />
         <GradientStop Color="#00FFFFFF" Offset="1" />
     </LinearGradientBrush>
 
-    <!-- Frosted Platinum-Glass Primary Action -->
+    <!-- Crisp Neutral Primary Action -->
     <LinearGradientBrush x:Key="AccentBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#FFFFFF" Offset="0" />
-        <GradientStop Color="#EAF0F8" Offset="0.55" />
-        <GradientStop Color="#D6E0EE" Offset="1" />
+        <GradientStop Color="#F4F5F7" Offset="0" />
+        <GradientStop Color="#E2E5EA" Offset="1" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="AccentHoverBrush" StartPoint="0,0" EndPoint="0,1">
         <GradientStop Color="#FFFFFF" Offset="0" />
-        <GradientStop Color="#F6F9FD" Offset="1" />
+        <GradientStop Color="#F0F2F5" Offset="1" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="AccentPressedBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#D7E0EC" Offset="0" />
-        <GradientStop Color="#C4D0E0" Offset="1" />
+        <GradientStop Color="#D5D9E0" Offset="0" />
+        <GradientStop Color="#C5CAD3" Offset="1" />
     </LinearGradientBrush>
-    <SolidColorBrush x:Key="AccentTextBrush" Color="#0B111B" />
-    <SolidColorBrush x:Key="FocusRingBrush" Color="#FF6B4A" />
+    <SolidColorBrush x:Key="AccentTextBrush" Color="#111214" />
+    <SolidColorBrush x:Key="FocusRingBrush" Color="#60FFFFFF" />
 
-    <!-- Left-Lit FL Channel Rack Selection Rail -->
-    <LinearGradientBrush x:Key="NavSelectedBrush" StartPoint="0,0" EndPoint="1,0">
-        <GradientStop Color="#4AFF6E4A" Offset="0" />
-        <GradientStop Color="#36283952" Offset="0.3" />
-        <GradientStop Color="#261C283B" Offset="1" />
-    </LinearGradientBrush>
+    <!-- Minimal Frosted Selection State -->
+    <SolidColorBrush x:Key="NavSelectedBrush" Color="#1EFFFFFF" />
 
-    <!-- Semantic LED Status Pill & Callout Surfaces -->
-    <SolidColorBrush x:Key="GoodBrush" Color="#3EE59B" />
-    <SolidColorBrush x:Key="GoodSurfaceBrush" Color="#2C14995D" />
-    <SolidColorBrush x:Key="GoodBorderBrush" Color="#6E34D399" />
+    <!-- Semantic Status Badges -->
+    <SolidColorBrush x:Key="GoodBrush" Color="#34D399" />
+    <SolidColorBrush x:Key="GoodSurfaceBrush" Color="#1E34D399" />
+    <SolidColorBrush x:Key="GoodBorderBrush" Color="#4534D399" />
 
-    <SolidColorBrush x:Key="WarningBrush" Color="#FFBE3D" />
-    <SolidColorBrush x:Key="WarningSurfaceBrush" Color="#32D97706" />
-    <SolidColorBrush x:Key="WarningBorderBrush" Color="#76F59E0B" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#F5B041" />
+    <SolidColorBrush x:Key="WarningSurfaceBrush" Color="#1EF5B041" />
+    <SolidColorBrush x:Key="WarningBorderBrush" Color="#45F5B041" />
 
-    <SolidColorBrush x:Key="CriticalBrush" Color="#FF5C66" />
-    <SolidColorBrush x:Key="CriticalSurfaceBrush" Color="#38E11D48" />
-    <SolidColorBrush x:Key="CriticalBorderBrush" Color="#7CFB7185" />
+    <SolidColorBrush x:Key="CriticalBrush" Color="#F87171" />
+    <SolidColorBrush x:Key="CriticalSurfaceBrush" Color="#1EF87171" />
+    <SolidColorBrush x:Key="CriticalBorderBrush" Color="#45F87171" />
 
-    <SolidColorBrush x:Key="NeutralBrush" Color="#9FB2CA" />
-    <SolidColorBrush x:Key="NeutralSurfaceBrush" Color="#4A26354B" />
-    <SolidColorBrush x:Key="NeutralBorderBrush" Color="#567E9BC0" />
+    <SolidColorBrush x:Key="NeutralBrush" Color="#A1A6B0" />
+    <SolidColorBrush x:Key="NeutralSurfaceBrush" Color="#16FFFFFF" />
+    <SolidColorBrush x:Key="NeutralBorderBrush" Color="#26FFFFFF" />
 
-    <!-- Glossy Beveled Transport & Secondary Buttons -->
+    <!-- Minimal Glass Danger & Secondary Buttons -->
     <LinearGradientBrush x:Key="DangerButtonBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#FF724A" Offset="0" />
-        <GradientStop Color="#E5484D" Offset="0.52" />
-        <GradientStop Color="#C72E38" Offset="1" />
+        <GradientStop Color="#E5484D" Offset="0" />
+        <GradientStop Color="#C83238" Offset="1" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="DangerButtonHoverBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#FF845C" Offset="0" />
-        <GradientStop Color="#F2565B" Offset="0.55" />
-        <GradientStop Color="#D63640" Offset="1" />
+        <GradientStop Color="#F0585D" Offset="0" />
+        <GradientStop Color="#D93D43" Offset="1" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="DangerButtonPressedBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#D9453A" Offset="0" />
-        <GradientStop Color="#B82931" Offset="1" />
+        <GradientStop Color="#C83238" Offset="0" />
+        <GradientStop Color="#A8242A" Offset="1" />
     </LinearGradientBrush>
 
     <LinearGradientBrush x:Key="SecondaryButtonBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#CC263348" Offset="0" />
-        <GradientStop Color="#B81B2537" Offset="0.52" />
-        <GradientStop Color="#BF151E2C" Offset="1" />
+        <GradientStop Color="#DC23262B" Offset="0" />
+        <GradientStop Color="#CC1A1C20" Offset="1" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SecondaryButtonHoverBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#DC30405A" Offset="0" />
-        <GradientStop Color="#CA233046" Offset="0.55" />
-        <GradientStop Color="#D01C273A" Offset="1" />
+        <GradientStop Color="#E62B2E34" Offset="0" />
+        <GradientStop Color="#D8212429" Offset="1" />
     </LinearGradientBrush>
     <LinearGradientBrush x:Key="SecondaryButtonPressedBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#B8192232" Offset="0" />
-        <GradientStop Color="#C0121926" Offset="1" />
+        <GradientStop Color="#CC191B1F" Offset="0" />
+        <GradientStop Color="#D4141619" Offset="1" />
     </LinearGradientBrush>
 
     <!-- Inputs, Tables & Scrollbars -->
-    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#B40B1018" />
-    <SolidColorBrush x:Key="GridAlternateBrush" Color="#7C121A26" />
-    <SolidColorBrush x:Key="GridHeaderBrush" Color="#CE141C2B" />
-    <SolidColorBrush x:Key="RowHoverBrush" Color="#462B3E5A" />
-    <SolidColorBrush x:Key="ScrollThumbBrush" Color="#607692B4" />
-    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#96A1BEE0" />
+    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#D8141619" />
+    <SolidColorBrush x:Key="GridAlternateBrush" Color="#B014161A" />
+    <SolidColorBrush x:Key="GridHeaderBrush" Color="#E617191D" />
+    <SolidColorBrush x:Key="RowHoverBrush" Color="#18FFFFFF" />
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="#33FFFFFF" />
+    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#52FFFFFF" />
 
-    <!-- Shell Container Luminous Glass Bezel -->
+    <!-- Shell Container Monochrome Hairline Bezel -->
     <LinearGradientBrush x:Key="ShellBorderBrush" StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#9ABCE0FF" Offset="0" />
-        <GradientStop Color="#4C587498" Offset="0.22" />
-        <GradientStop Color="#323C506B" Offset="1" />
+        <GradientStop Color="#33FFFFFF" Offset="0" />
+        <GradientStop Color="#18FFFFFF" Offset="0.25" />
+        <GradientStop Color="#12FFFFFF" Offset="1" />
     </LinearGradientBrush>
-
-    <!-- Multi-Layer FL Studio Ambient Glows & Precision Rack Grid -->
-    <RadialGradientBrush x:Key="AmbientGlowBrush" GradientOrigin="0.86,0.06" Center="0.86,0.06" RadiusX="0.68" RadiusY="0.56">
-        <GradientStop Color="#3AFF6B3D" Offset="0" />
-        <GradientStop Color="#1CE5484D" Offset="0.42" />
-        <GradientStop Color="#000A0F17" Offset="1" />
-    </RadialGradientBrush>
-
-    <RadialGradientBrush x:Key="AmbientCyanGlowBrush" GradientOrigin="0.14,0.88" Center="0.14,0.88" RadiusX="0.62" RadiusY="0.54">
-        <GradientStop Color="#3022D3EE" Offset="0" />
-        <GradientStop Color="#183B82F6" Offset="0.46" />
-        <GradientStop Color="#000A0F17" Offset="1" />
-    </RadialGradientBrush>
-
-    <RadialGradientBrush x:Key="AmbientIndigoGlowBrush" GradientOrigin="0.46,0.22" Center="0.46,0.22" RadiusX="0.55" RadiusY="0.48">
-        <GradientStop Color="#226366F1" Offset="0" />
-        <GradientStop Color="#000A0F17" Offset="1" />
-    </RadialGradientBrush>
-
-    <DrawingBrush x:Key="StudioGridBrush" TileMode="Tile" Viewport="0,0,28,28" ViewportUnits="Absolute">
-        <DrawingBrush.Drawing>
-            <GeometryDrawing>
-                <GeometryDrawing.Geometry>
-                    <GeometryGroup>
-                        <LineGeometry StartPoint="0,0" EndPoint="28,0" />
-                        <LineGeometry StartPoint="0,0" EndPoint="0,28" />
-                    </GeometryGroup>
-                </GeometryDrawing.Geometry>
-                <GeometryDrawing.Pen>
-                    <Pen Brush="#0C9CC0E8" Thickness="1" />
-                </GeometryDrawing.Pen>
-            </GeometryDrawing>
-        </DrawingBrush.Drawing>
-    </DrawingBrush>
 </ResourceDictionary>
