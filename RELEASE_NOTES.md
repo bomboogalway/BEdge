@@ -1,4 +1,4 @@
-# Release Notes — BEdge v1.6.1
+# Release Notes — BEdge v1.6.2
 
 **Release Date:** December 3, 2026
 **Product:** BEdge – Microsoft Edge Removal Tool  
@@ -7,6 +7,9 @@
 ---
 
 ## Revision History (7 Updates Since v1.0.0)
+
+### v1.6.2 — Minimal dark graphite frosted-glass UI, sharp square corners, single-line About footer, locked minimum window size, and smooth window minimize/restore/maximize animations.
+- Minimal dark graphite frosted-glass UI, sharp square corners, single-line About footer, locked minimum window size, and smooth window minimize/restore/maximize animations.
 
 ### v1.6.1 — Frosted FL Studio-inspired studio glass UI.
 - Frosted FL Studio-inspired studio glass UI.
