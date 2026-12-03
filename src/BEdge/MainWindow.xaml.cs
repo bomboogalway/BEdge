@@ -76,9 +76,23 @@ namespace BEdge
             return IntPtr.Zero;
         }
 
-        private static void AdjustMinMaxInfo(IntPtr hwnd, IntPtr lParam)
+        private void AdjustMinMaxInfo(IntPtr hwnd, IntPtr lParam)
         {
             var mmi = Marshal.PtrToStructure<MINMAXINFO>(lParam);
+
+            double dpiX = 1.0;
+            double dpiY = 1.0;
+            var source = PresentationSource.FromVisual(this);
+            if (source?.CompositionTarget != null)
+            {
+                var m = source.CompositionTarget.TransformToDevice;
+                dpiX = m.M11;
+                dpiY = m.M22;
+            }
+
+            int minW = (int)Math.Ceiling(MinWidth * dpiX);
+            int minH = (int)Math.Ceiling(MinHeight * dpiY);
+
             var monitor = MonitorFromWindow(hwnd, 0x00000002 /* MONITOR_DEFAULTTONEAREST */);
             if (monitor != IntPtr.Zero)
             {
@@ -87,12 +101,19 @@ namespace BEdge
                 {
                     var work = info.rcWork;
                     var bounds = info.rcMonitor;
+                    int workW = Math.Abs(work.right - work.left);
+                    int workH = Math.Abs(work.bottom - work.top);
                     mmi.ptMaxPosition.x = Math.Abs(work.left - bounds.left);
                     mmi.ptMaxPosition.y = Math.Abs(work.top - bounds.top);
-                    mmi.ptMaxSize.x = Math.Abs(work.right - work.left);
-                    mmi.ptMaxSize.y = Math.Abs(work.bottom - work.top);
+                    mmi.ptMaxSize.x = workW;
+                    mmi.ptMaxSize.y = workH;
+                    minW = Math.Min(minW, workW);
+                    minH = Math.Min(minH, workH);
                 }
             }
+
+            mmi.ptMinTrackSize.x = minW;
+            mmi.ptMinTrackSize.y = minH;
             Marshal.StructureToPtr(mmi, lParam, true);
         }
 

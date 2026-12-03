@@ -5,7 +5,7 @@
         Title="BEdge – Microsoft Edge Removal Tool"
         Icon="Assets/BEdge.ico"
         Width="1264" Height="824"
-        MinWidth="1004" MinHeight="684"
+        MinWidth="1264" MinHeight="824"
         WindowStyle="None"
         AllowsTransparency="True"
         ResizeMode="CanResize"
