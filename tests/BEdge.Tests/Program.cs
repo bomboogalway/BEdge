@@ -32,6 +32,7 @@ namespace BEdge.Tests
             Run("UpdateManager resolves architecture/deployment packages, versions, and HTTPS enforcement", TestUpdateManifestAndVersionResolution);
             Run("UpdateManager enforces SHA-256 + Authenticode policy, prevents Zip-Slip, and generates safe swap script", TestUpdateVerificationAndPortableSwap);
             Run("BroadcastNotificationManager validates active broadcasts, HTTPS links, expiry, and version targeting", TestBroadcastNotificationParsing);
+            Run("Reg.Open and Reg.SubKeys safely enumerate root hives (HKEY_USERS) without premature disposal", TestRootHiveEnumeration);
 
             Console.WriteLine();
             Console.WriteLine($"Summary: {_passed} passed, {_failed} failed.");
@@ -541,6 +542,13 @@ namespace BEdge.Tests
             var tooNew = BroadcastNotificationManager.ParseNotificationJson(
                 "{\"id\":\"n4\",\"title\":\"T\",\"message\":\"M\",\"maxVersion\":\"1.6.1\",\"active\":true}", "1.6.2", now);
             Assert(tooNew == null, "Broadcast capped at maxVersion 1.6.1 must skip 1.6.2");
+        }
+
+        private static void TestRootHiveEnumeration()
+        {
+            var users = Reg.SubKeys("HKEY_USERS");
+            Assert(users != null && users.Length > 0, "Reg.SubKeys(\"HKEY_USERS\") must enumerate live user hives without disposing the base key");
+            Assert(Reg.KeyExists("HKEY_CURRENT_USER"), "Reg.KeyExists on root hive should return true");
         }
     }
 }

@@ -110,15 +110,15 @@ namespace BEdge.Core
         private static readonly string ChannelNames = @"(| Beta| Dev| Canary)";
         private static readonly string Soft = @"^HKEY_(LOCAL_MACHINE|CURRENT_USER|USERS\\[^\\]+)\\SOFTWARE\\(WOW6432Node\\)?";
 
-        private static Regex[] AllowedKeyPatterns => new[]
+        private static readonly Regex[] AllowedKeyPatterns =
         {
-            new Regex(Soft + @"Microsoft\\Windows\\CurrentVersion\\Uninstall\\Microsoft Edge" + ChannelNames + "$", RegexOptions.IgnoreCase),
-            new Regex(Soft + @"Microsoft\\Edge( Beta| Dev| SxS)?$", RegexOptions.IgnoreCase),
-            new Regex(Soft + @"Clients\\StartMenuInternet\\Microsoft Edge" + ChannelNames + @"(\.[A-Z0-9]+)?$", RegexOptions.IgnoreCase),
-            new Regex(Soft + @"Classes\\MSEdge[A-Z]*(HTM|HTML|PDF|MHT)(\.[A-Z0-9]+)?$", RegexOptions.IgnoreCase),
-            new Regex(Soft + @"Microsoft\\Windows\\CurrentVersion\\App Paths\\msedge\.exe$", RegexOptions.IgnoreCase),
-            new Regex(Soft + @"Microsoft\\Active Setup\\Installed Components\\\{9459C573-B17A-45AE-9F64-1857B5D58CEE\}$", RegexOptions.IgnoreCase),
-            new Regex(@"^HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\MicrosoftEdgeElevationService$", RegexOptions.IgnoreCase),
+            new Regex(Soft + @"Microsoft\\Windows\\CurrentVersion\\Uninstall\\Microsoft Edge" + ChannelNames + "$", RegexOptions.IgnoreCase | RegexOptions.Compiled),
+            new Regex(Soft + @"Microsoft\\Edge( Beta| Dev| SxS)?$", RegexOptions.IgnoreCase | RegexOptions.Compiled),
+            new Regex(Soft + @"Clients\\StartMenuInternet\\Microsoft Edge" + ChannelNames + @"(\.[A-Z0-9]+)?$", RegexOptions.IgnoreCase | RegexOptions.Compiled),
+            new Regex(Soft + @"Classes\\MSEdge[A-Z]*(HTM|HTML|PDF|MHT)(\.[A-Z0-9]+)?$", RegexOptions.IgnoreCase | RegexOptions.Compiled),
+            new Regex(Soft + @"Microsoft\\Windows\\CurrentVersion\\App Paths\\msedge\.exe$", RegexOptions.IgnoreCase | RegexOptions.Compiled),
+            new Regex(Soft + @"Microsoft\\Active Setup\\Installed Components\\\{9459C573-B17A-45AE-9F64-1857B5D58CEE\}$", RegexOptions.IgnoreCase | RegexOptions.Compiled),
+            new Regex(@"^HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\MicrosoftEdgeElevationService$", RegexOptions.IgnoreCase | RegexOptions.Compiled),
         };
 
         /// <summary>Browser-specific Edge Update client registrations are allowed only for the exact browser channel GUIDs.</summary>

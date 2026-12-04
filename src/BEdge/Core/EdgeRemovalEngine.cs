@@ -439,57 +439,120 @@ namespace BEdge.Core
 
         private static async Task StopBrowserProcessesAsync(List<EdgeChannel> channels, OperationRecord op, CancellationToken ct)
         {
-            var running = EdgeDetectionEngine.DetectProcesses()
-                .Where(p => p.Category == ComponentCategory.BrowserSpecific && (!p.Channel.HasValue || channels.Contains(p.Channel.Value)))
-                .ToList();
+            var handledPids = new HashSet<int>();
 
-            foreach (var info in running)
+            for (int pass = 0; pass < 2; pass++)
             {
                 if (ct.IsCancellationRequested) break;
-                var action = new OperationAction
-                {
-                    Type = ActionType.StopProcess,
-                    Target = $"{info.Name} (PID {info.Pid})",
-                    Category = "Process"
-                };
-                try
-                {
-                    using var p = Process.GetProcessById(info.Pid);
-                    if (!p.HasExited)
-                    {
-                        try
-                        {
-                            if (p.MainWindowHandle != IntPtr.Zero)
-                            {
-                                p.CloseMainWindow();
-                                await Task.Run(() => p.WaitForExit(2500)).ConfigureAwait(false);
-                            }
-                        }
-                        catch { }
 
+                var running = EdgeDetectionEngine.DetectProcesses()
+                    .Where(p => p.Category == ComponentCategory.BrowserSpecific
+                             && (!p.Channel.HasValue || channels.Contains(p.Channel.Value))
+                             && !handledPids.Contains(p.Pid))
+                    .ToList();
+
+                if (running.Count == 0) break;
+
+                // Phase 1: ask all visible browser windows to close gracefully in parallel.
+                var opened = new List<(EdgeProcessInfo Info, Process Proc)>();
+                foreach (var info in running)
+                {
+                    handledPids.Add(info.Pid);
+                    try
+                    {
+                        var p = Process.GetProcessById(info.Pid);
                         if (!p.HasExited)
                         {
-                            p.Kill();
-                            await Task.Run(() => p.WaitForExit(3000)).ConfigureAwait(false);
+                            try { if (p.MainWindowHandle != IntPtr.Zero) p.CloseMainWindow(); } catch { }
+                            opened.Add((info, p));
+                        }
+                        else
+                        {
+                            p.Dispose();
+                            op.Actions.Add(new OperationAction
+                            {
+                                Type = ActionType.StopProcess,
+                                Target = $"{info.Name} (PID {info.Pid})",
+                                Category = "Process",
+                                Status = ActionStatus.Skipped,
+                                Message = "Process had already exited."
+                            });
                         }
                     }
-                    action.Status = ActionStatus.Succeeded;
-                    action.Message = $"Stopped browser process {info.Path}";
-                    LoggingService.Success(action.Target + " stopped.");
+                    catch (ArgumentException)
+                    {
+                        op.Actions.Add(new OperationAction
+                        {
+                            Type = ActionType.StopProcess,
+                            Target = $"{info.Name} (PID {info.Pid})",
+                            Category = "Process",
+                            Status = ActionStatus.Skipped,
+                            Message = "Process had already exited."
+                        });
+                    }
+                    catch (Exception ex)
+                    {
+                        op.Actions.Add(new OperationAction
+                        {
+                            Type = ActionType.StopProcess,
+                            Target = $"{info.Name} (PID {info.Pid})",
+                            Category = "Process",
+                            Status = ActionStatus.Failed,
+                            Message = "Could not inspect process: " + ex.Message
+                        });
+                    }
                 }
-                catch (ArgumentException)
+
+                // Wait once (up to 1.5s) for graceful shutdown across all windows.
+                if (opened.Any(x => !x.Proc.HasExited))
                 {
-                    action.Status = ActionStatus.Skipped;
-                    action.Message = "Process had already exited.";
+                    var deadline = DateTime.UtcNow.AddMilliseconds(1500);
+                    while (DateTime.UtcNow < deadline && !ct.IsCancellationRequested && opened.Any(x => !x.Proc.HasExited))
+                        await Task.Delay(120, CancellationToken.None).ConfigureAwait(false);
                 }
-                catch (Exception ex)
+
+                // Phase 2: terminate remaining browser-specific processes in parallel.
+                foreach (var (info, p) in opened)
                 {
-                    action.Status = ActionStatus.Failed;
-                    action.Message = "Could not stop process: " + ex.Message;
-                    LoggingService.Warn(action.Target + ": " + action.Message);
+                    var action = new OperationAction
+                    {
+                        Type = ActionType.StopProcess,
+                        Target = $"{info.Name} (PID {info.Pid})",
+                        Category = "Process"
+                    };
+                    try
+                    {
+                        using (p)
+                        {
+                            if (!p.HasExited)
+                            {
+                                p.Kill();
+                                await Task.Run(() => p.WaitForExit(2000)).ConfigureAwait(false);
+                            }
+                        }
+                        action.Status = ActionStatus.Succeeded;
+                        action.Message = $"Stopped browser process {info.Path}";
+                        LoggingService.Success(action.Target + " stopped.");
+                    }
+                    catch (InvalidOperationException)
+                    {
+                        action.Status = ActionStatus.Succeeded;
+                        action.Message = $"Stopped browser process {info.Path}";
+                    }
+                    catch (Exception ex)
+                    {
+                        action.Status = ActionStatus.Failed;
+                        action.Message = "Could not stop process: " + ex.Message;
+                        LoggingService.Warn(action.Target + ": " + action.Message);
+                    }
+                    op.Actions.Add(action);
                 }
-                op.Actions.Add(action);
+
+                // Brief pause on pass 0 to catch Startup Boost / child respawns before running setup.exe.
+                if (pass == 0 && !ct.IsCancellationRequested)
+                    await Task.Delay(350, CancellationToken.None).ConfigureAwait(false);
             }
+
             BackupManager.SaveOperation(op);
         }
 

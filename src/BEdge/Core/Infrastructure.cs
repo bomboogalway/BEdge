@@ -271,8 +271,10 @@ namespace BEdge.Core
         {
             try
             {
-                using var root = Root(fullPath, out var sub);
-                return sub.Length == 0 ? root : root.OpenSubKey(sub, writable);
+                var root = Root(fullPath, out var sub);
+                if (sub.Length == 0) return root;
+                using (root)
+                    return root.OpenSubKey(sub, writable);
             }
             catch { return null; }
         }

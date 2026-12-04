@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
@@ -235,31 +236,57 @@ namespace BEdge.Core
         public static List<LeftoverItem> ScanShortcuts(CancellationToken ct = default)
         {
             var list = new List<LeftoverItem>();
-            dynamic shell;
-            try { shell = Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell")); }
-            catch { return list; }
-
-            foreach (var root in WindowsProtectionEngine.ShortcutRoots())
+            object shellObj = null;
+            try
             {
-                if (string.IsNullOrEmpty(root) || !Directory.Exists(root)) continue;
-                IEnumerable<string> files;
-                try { files = Directory.EnumerateFiles(root, "*.lnk", SearchOption.AllDirectories).Take(5000).ToList(); }
-                catch { files = SafeEnumerate(root); }
-                foreach (var lnk in files)
+                var shellType = Type.GetTypeFromProgID("WScript.Shell");
+                if (shellType == null) return list;
+                shellObj = Activator.CreateInstance(shellType);
+                dynamic shell = shellObj;
+
+                foreach (var root in WindowsProtectionEngine.ShortcutRoots())
                 {
-                    ct.ThrowIfCancellationRequested();
-                    string target = null;
-                    try { target = (string)shell.CreateShortcut(lnk).TargetPath; } catch { }
-                    if (string.IsNullOrEmpty(target) || !WindowsProtectionEngine.IsBrowserExecutable(target)) continue;
-                    if (File.Exists(target)) continue; // still valid shortcut to an installed browser
-                    list.Add(new LeftoverItem
+                    if (string.IsNullOrEmpty(root) || !Directory.Exists(root)) continue;
+                    IEnumerable<string> files;
+                    try { files = Directory.EnumerateFiles(root, "*.lnk", SearchOption.AllDirectories).Take(5000).ToList(); }
+                    catch { files = SafeEnumerate(root); }
+                    foreach (var lnk in files)
                     {
-                        Category = CleanupCategory.Shortcuts, Kind = LeftoverKind.File, Risk = RiskLevel.Safe,
-                        Channel = WindowsProtectionEngine.ChannelFromPath(target),
-                        Path = lnk, SizeBytes = FsUtil.PathSize(lnk),
-                        Description = "Broken shortcut: " + Path.GetFileNameWithoutExtension(lnk),
-                        Evidence = "Points to a browser executable that no longer exists: " + target
-                    });
+                        ct.ThrowIfCancellationRequested();
+                        string target = null;
+                        object scObj = null;
+                        try
+                        {
+                            scObj = shell.CreateShortcut(lnk);
+                            target = (string)((dynamic)scObj).TargetPath;
+                        }
+                        catch { }
+                        finally
+                        {
+                            if (scObj != null && Marshal.IsComObject(scObj))
+                            {
+                                try { Marshal.ReleaseComObject(scObj); } catch { }
+                            }
+                        }
+                        if (string.IsNullOrEmpty(target) || !WindowsProtectionEngine.IsBrowserExecutable(target)) continue;
+                        if (File.Exists(target)) continue; // still valid shortcut to an installed browser
+                        list.Add(new LeftoverItem
+                        {
+                            Category = CleanupCategory.Shortcuts, Kind = LeftoverKind.File, Risk = RiskLevel.Safe,
+                            Channel = WindowsProtectionEngine.ChannelFromPath(target),
+                            Path = lnk, SizeBytes = FsUtil.PathSize(lnk),
+                            Description = "Broken shortcut: " + Path.GetFileNameWithoutExtension(lnk),
+                            Evidence = "Points to a browser executable that no longer exists: " + target
+                        });
+                    }
+                }
+            }
+            catch { }
+            finally
+            {
+                if (shellObj != null && Marshal.IsComObject(shellObj))
+                {
+                    try { Marshal.ReleaseComObject(shellObj); } catch { }
                 }
             }
             return list;

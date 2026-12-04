@@ -207,6 +207,12 @@ namespace BEdge.Core
                 if (isValue)
                 {
                     using var k = root.OpenSubKey(sub, true);
+                    if (k == null)
+                    {
+                        action.Status = ActionStatus.Failed;
+                        action.Message = "Could not open registry key for writing.";
+                        return action;
+                    }
                     var kind = k.GetValueKind(item.ValueName);
                     var data = k.GetValue(item.ValueName, null, RegistryValueOptions.DoNotExpandEnvironmentNames);
                     action.PreviousValueExisted = true;
@@ -216,9 +222,22 @@ namespace BEdge.Core
                 }
                 else
                 {
-                    var parentPath = sub.Substring(0, sub.LastIndexOf('\\'));
-                    var leaf = sub.Substring(sub.LastIndexOf('\\') + 1);
+                    int sep = sub.LastIndexOf('\\');
+                    if (sep <= 0)
+                    {
+                        action.Status = ActionStatus.Blocked;
+                        action.Message = "Refused to delete a top-level registry key.";
+                        return action;
+                    }
+                    var parentPath = sub.Substring(0, sep);
+                    var leaf = sub.Substring(sep + 1);
                     using var parent = root.OpenSubKey(parentPath, true);
+                    if (parent == null)
+                    {
+                        action.Status = ActionStatus.Failed;
+                        action.Message = "Could not open parent registry key for writing.";
+                        return action;
+                    }
                     parent.DeleteSubKeyTree(leaf, false);
                 }
                 action.Status = ActionStatus.Succeeded; action.Restorable = true;

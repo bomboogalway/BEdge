@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.ServiceProcess;
 using System.Threading;
 using System.Threading.Tasks;
@@ -49,6 +50,9 @@ namespace BEdge.Core
             if (!r.System.IsSupportedArchitecture) r.Warnings.Add($"BEdge supports 64-bit (x64) and 32-bit (x86) Windows. Detected architecture: {r.System.Architecture}.");
             if (!r.System.IsSupportedOS) r.Warnings.Add("This Windows version is older than Windows 10 and is not supported.");
 
+            // Launch read-only DISM IE servicing detection in parallel with non-DISM Edge/WebView2 scans.
+            var ieTask = Task.Run(() => InternetExplorerEngine.Detect(r.System.IsAdministrator, ct), ct);
+
             ct.ThrowIfCancellationRequested();
             Step(8, "Detecting Microsoft Edge installations…");
             r.Installations = DetectInstallations(ct);
@@ -85,8 +89,8 @@ namespace BEdge.Core
             r.ProtectedComponents = WindowsProtectionEngine.Snapshot(r.System);
 
             ct.ThrowIfCancellationRequested();
-            Step(71, "Detecting Internet Explorer 11 servicing state…");
-            r.InternetExplorer = InternetExplorerEngine.Detect(r.System.IsAdministrator, ct);
+            Step(71, "Finalizing Internet Explorer 11 servicing state…");
+            r.InternetExplorer = ieTask.GetAwaiter().GetResult();
             LoggingService.Info($"  Internet Explorer: {r.InternetExplorer.StatusText} (Feature={r.InternetExplorer.FeatureState}, Capability={r.InternetExplorer.CapabilityState})");
 
             ct.ThrowIfCancellationRequested();
@@ -143,7 +147,15 @@ namespace BEdge.Core
                 inst.NoRemove = Reg.GetInt(key, "NoRemove") == 1;
                 inst.Version = Reg.GetString(key, "DisplayVersion");
                 var loc = Reg.GetString(key, "InstallLocation");
-                if (!string.IsNullOrWhiteSpace(loc)) dirRoots = new[] { Path.GetDirectoryName(KnownPaths.Normalize(loc)) }.Concat(dirRoots).ToArray();
+                if (!string.IsNullOrWhiteSpace(loc))
+                {
+                    var normLoc = KnownPaths.Normalize(loc);
+                    var candidateRoot = Path.GetFileName(normLoc).Equals("Application", StringComparison.OrdinalIgnoreCase)
+                        ? Path.GetDirectoryName(normLoc)
+                        : normLoc;
+                    if (!string.IsNullOrWhiteSpace(candidateRoot))
+                        dirRoots = new[] { candidateRoot }.Concat(dirRoots).ToArray();
+                }
                 break;
             }
 
@@ -259,19 +271,36 @@ namespace BEdge.Core
         public static List<EdgeTaskInfo> DetectScheduledTasks()
         {
             var list = new List<EdgeTaskInfo>();
+            object svcObj = null;
+            object rootObj = null;
             try
             {
                 var type = Type.GetTypeFromProgID("Schedule.Service");
-                dynamic svc = Activator.CreateInstance(type);
+                if (type == null) return list;
+                svcObj = Activator.CreateInstance(type);
+                dynamic svc = svcObj;
                 svc.Connect();
-                dynamic root = svc.GetFolder("\\");
-                CollectTasks(root, list, 0);
+                rootObj = svc.GetFolder("\\");
+                CollectTasks(rootObj, list, 0);
             }
             catch (Exception ex)
             {
                 LoggingService.Warn("Could not enumerate scheduled tasks: " + ex.Message);
             }
+            finally
+            {
+                ReleaseCom(rootObj);
+                ReleaseCom(svcObj);
+            }
             return list;
+        }
+
+        private static void ReleaseCom(object obj)
+        {
+            if (obj != null && Marshal.IsComObject(obj))
+            {
+                try { Marshal.ReleaseComObject(obj); } catch { }
+            }
         }
 
         private static void CollectTasks(dynamic folder, List<EdgeTaskInfo> list, int depth)

@@ -226,8 +226,16 @@ namespace BEdge.Core
                 using var handler = new HttpClientHandler { AllowAutoRedirect = true };
                 using var client = new HttpClient(handler) { Timeout = TimeSpan.FromSeconds(15) };
                 client.DefaultRequestHeaders.UserAgent.ParseAdd($"BEdge/{current}");
+                client.DefaultRequestHeaders.CacheControl = new System.Net.Http.Headers.CacheControlHeaderValue
+                {
+                    NoCache = true,
+                    NoStore = true,
+                    MustRevalidate = true
+                };
 
-                var json = await client.GetStringAsync(uri).ConfigureAwait(false);
+                using var resp = await client.GetAsync(uri, ct).ConfigureAwait(false);
+                resp.EnsureSuccessStatusCode();
+                var json = await resp.Content.ReadAsStringAsync().ConfigureAwait(false);
                 ct.ThrowIfCancellationRequested();
                 return ParseManifestJson(json, current);
             }
@@ -390,7 +398,9 @@ namespace BEdge.Core
                 result.IsValid = result.HashMatches && result.SignatureTrusted;
                 result.Summary = result.IsValid
                     ? $"Verified (SHA-256 match, signed by {result.SignerSubject ?? "trusted publisher"})."
-                    : $"Hash match: {result.HashMatches}, Trusted Authenticode signature: {result.SignatureTrusted}.";
+                    : (result.HashMatches && !result.SignatureTrusted
+                        ? "SHA-256 matched, but the file is not Authenticode-signed. Install from GitHub Releases or disable 'Require trusted Windows Authenticode signature' in Settings."
+                        : $"Hash match: {result.HashMatches}, Trusted Authenticode signature: {result.SignatureTrusted}.");
             }
             else
             {

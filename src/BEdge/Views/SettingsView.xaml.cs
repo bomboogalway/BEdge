@@ -28,6 +28,14 @@ namespace BEdge.Views
                 LoadSettings();
                 SyncUpdateUi();
             };
+            IsVisibleChanged += (_, __) =>
+            {
+                if (IsVisible)
+                {
+                    LoadSettings();
+                    SyncUpdateUi();
+                }
+            };
 
             _state.PropertyChanged += State_PropertyChanged;
         }
@@ -219,6 +227,7 @@ namespace BEdge.Views
             AppSettings.Current.Save();
 
             await _state.CheckForUpdatesAsync(manual: true);
+            await _state.CheckForBroadcastNotificationsAsync();
         }
 
         private async void InstallUpdate_Click(object sender, RoutedEventArgs e)

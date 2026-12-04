@@ -74,14 +74,16 @@ namespace BEdge.Core
             if (isAdmin)
             {
                 ct.ThrowIfCancellationRequested();
-                var capRes = ProcessRunner.Run(ProcessRunner.System32("dism.exe"), $"/Online /Get-CapabilityInfo /CapabilityName:{CapabilityName}", 20000);
+                var capRes = ProcessRunner.RunAsync(ProcessRunner.System32("dism.exe"), $"/Online /Get-CapabilityInfo /CapabilityName:{CapabilityName}", TimeSpan.FromSeconds(20), ct).GetAwaiter().GetResult();
+                ct.ThrowIfCancellationRequested();
                 var capState = ParseDismState(capRes.Output);
                 if (!string.IsNullOrEmpty(capState)) info.CapabilityState = capState;
 
                 if (info.FeatureState == "Unknown" || info.FeatureState == "Disabled" || info.FeatureState == "Enabled")
                 {
                     // On some Windows builds, DISM reports "Disable Pending" whereas WMI still says Enabled.
-                    var featRes = ProcessRunner.Run(ProcessRunner.System32("dism.exe"), $"/Online /Get-FeatureInfo /FeatureName:{FeatureName}", 20000);
+                    var featRes = ProcessRunner.RunAsync(ProcessRunner.System32("dism.exe"), $"/Online /Get-FeatureInfo /FeatureName:{FeatureName}", TimeSpan.FromSeconds(20), ct).GetAwaiter().GetResult();
+                    ct.ThrowIfCancellationRequested();
                     var featState = ParseDismState(featRes.Output);
                     if (!string.IsNullOrEmpty(featState)) info.FeatureState = featState;
                 }

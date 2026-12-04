@@ -100,7 +100,7 @@
                                         <TextBlock x:Name="UpdateStatusPillText" Text="Standby" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
                                     </Border>
                                 </StackPanel>
-                                <TextBlock x:Name="UpdateCurrentMetaText" Text="v1.6.0 · Works fully offline; checks only touch HTTPS manifest" Style="{StaticResource MutedTextStyle}" FontSize="11.5" Margin="0,3,0,0" />
+                                <TextBlock x:Name="UpdateCurrentMetaText" Text="Works fully offline; checks only touch HTTPS manifest" Style="{StaticResource MutedTextStyle}" FontSize="11.5" Margin="0,3,0,0" />
                                 <TextBlock x:Name="UpdateStatusText" Text="Last checked: Not checked this session." FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
                             </StackPanel>
                             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
@@ -117,7 +117,7 @@
                                         <ColumnDefinition Width="*" />
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock x:Name="UpdateReleaseTitle" Text="BEdge v1.6.1 Ready" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource GoodBrush}" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="UpdateReleaseTitle" Text="BEdge Update Ready" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource GoodBrush}" VerticalAlignment="Center" />
                                     <Button x:Name="BtnReleaseNotesLink" Grid.Column="1" Style="{StaticResource GhostButtonStyle}" MinHeight="24" Padding="8,2" Content="Release Page" Visibility="Collapsed" Click="OpenReleaseNotes_Click" />
                                 </Grid>
                                 <TextBlock x:Name="UpdateReleaseNotesText" Text="" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />

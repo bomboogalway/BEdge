@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using BEdge.Core;
@@ -51,12 +52,12 @@ namespace BEdge.Views
 
         private void Refresh_Click(object sender, RoutedEventArgs e) => Refresh();
 
-        private void RestoreReg_Click(object sender, RoutedEventArgs e) => RunRestore(registryOnly: true);
-        private void RestoreAll_Click(object sender, RoutedEventArgs e) => RunRestore(registryOnly: false);
+        private async void RestoreReg_Click(object sender, RoutedEventArgs e) => await RunRestoreAsync(registryOnly: true);
+        private async void RestoreAll_Click(object sender, RoutedEventArgs e) => await RunRestoreAsync(registryOnly: false);
 
-        private void RunRestore(bool registryOnly)
+        private async Task RunRestoreAsync(bool registryOnly)
         {
-            if (_selected == null) return;
+            if (_selected == null || _state.IsBusy) return;
             if (!Elevation.IsAdministrator())
             {
                 if (MessageBox.Show("Restoring machine-wide registry keys, services, or tasks requires administrator privileges. Restart BEdge as Administrator?", "Elevation Required", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
@@ -65,9 +66,25 @@ namespace BEdge.Views
                 }
                 return;
             }
-            var rec = RecoveryManager.RestoreOperation(_selected, registryOnly);
-            Refresh();
-            MessageBox.Show($"Recovery finished: {rec.Summary}", "Recovery Complete", MessageBoxButton.OK, MessageBoxImage.Information);
+
+            var targetOp = _selected;
+            BtnRestoreReg.IsEnabled = false;
+            BtnRestoreAll.IsEnabled = false;
+            _state.BeginWork(registryOnly ? "Restoring backed-up registry entries…" : "Restoring backed-up items…");
+            try
+            {
+                var rec = await Task.Run(() => RecoveryManager.RestoreOperation(targetOp, registryOnly));
+                _state.EndWork($"Recovery finished ({rec.Summary})");
+                Refresh();
+                await _state.RunScanAsync();
+                MessageBox.Show($"Recovery finished: {rec.Summary}", "Recovery Complete", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (Exception ex)
+            {
+                _state.EndWork("Recovery failed: " + ex.Message);
+                Refresh();
+                MessageBox.Show("Recovery error: " + ex.Message, "Recovery Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void OpenLog_Click(object sender, RoutedEventArgs e)
