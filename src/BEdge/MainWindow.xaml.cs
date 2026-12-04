@@ -232,11 +232,11 @@ namespace BEdge
                     ToastSkipBtn.IsEnabled = !_state.IsUpdating;
                     if (_state.IsUpdating)
                     {
-                        ToastUpdateNowBtn.Content = "Updating…";
+                        ToastUpdateNowBtn.Content = "Downloading…";
                     }
                     else
                     {
-                        ToastUpdateNowBtn.Content = _toastIsPreview ? "Open Update Settings" : "Update Now";
+                        ToastUpdateNowBtn.Content = _toastIsPreview ? "Open Updates" : "Update";
                     }
                 }
                 else if (e.PropertyName == nameof(AppState.UpdateProgressPercent))
@@ -314,7 +314,7 @@ namespace BEdge
                 : update.ReleaseNotes.Trim();
 
             ToastProgressPanel.Visibility = _state.IsUpdating ? Visibility.Visible : Visibility.Collapsed;
-            ToastUpdateNowBtn.Content = isTest ? "Open Update Settings" : "Update Now";
+            ToastUpdateNowBtn.Content = isTest ? "Open Updates" : "Update";
             ToastUpdateNowBtn.IsEnabled = !_state.IsUpdating;
             ToastSettingsBtn.Visibility = Visibility.Visible;
             ToastSkipBtn.Visibility = isTest ? Visibility.Collapsed : Visibility.Visible;
@@ -376,10 +376,29 @@ namespace BEdge
             }
 
             ToastProgressPanel.Visibility = Visibility.Visible;
-            var res = await _state.DownloadAndApplyUpdateAsync(_toastUpdate);
-            if (!res.Success)
+            var dl = await _state.DownloadUpdateAsync(_toastUpdate);
+            if (!dl.Success)
             {
-                ToastBodyText.Text = res.Message;
+                ToastBodyText.Text = dl.Message;
+                return;
+            }
+
+            var ver = dl.Update?.LatestVersion ?? "latest";
+            var answer = MessageBox.Show(
+                $"BEdge v{ver} has finished downloading and passed SHA-256 verification.\n\nDo you want to install it now?\nBEdge will close briefly to apply the update and reopen automatically.",
+                "Install BEdge Update",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (answer == MessageBoxResult.Yes)
+            {
+                var install = _state.InstallDownloadedUpdate(dl.LocalPath, dl.Update, silentInstaller: true);
+                if (!install.Success)
+                    ToastBodyText.Text = install.Message;
+            }
+            else
+            {
+                ToastBodyText.Text = $"BEdge v{ver} is downloaded and ready. Click Update when you want to install.";
             }
         }
 

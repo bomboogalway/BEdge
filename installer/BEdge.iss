@@ -79,6 +79,7 @@ Name: "{autodesktop}\BEdge"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppShortName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent unchecked shellexec
+Filename: "{app}\{#MyAppExeName}"; Flags: nowait postinstall skipifnotsilent shellexec
 
 [Code]
 var

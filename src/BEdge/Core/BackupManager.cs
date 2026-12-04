@@ -22,7 +22,7 @@ namespace BEdge.Core
         [DataMember] public bool CheckForUpdates { get; set; } = true;
         [DataMember] public bool EnableUpdateNotifications { get; set; } = true;
         [DataMember] public int UpdateCheckIntervalHours { get; set; } = 6;
-        [DataMember] public bool RequireAuthenticodeSignature { get; set; } = true;
+        [DataMember] public bool RequireAuthenticodeSignature { get; set; } = false;
         [DataMember] public DateTime? LastUpdateCheck { get; set; }
         [DataMember] public string SkippedUpdateVersion { get; set; }
         [DataMember] public string UpdateManifestUrl { get; set; } = UpdateManager.DefaultManifestUrl;
@@ -43,7 +43,7 @@ namespace BEdge.Core
             CheckForUpdates = true;
             EnableUpdateNotifications = true;
             UpdateCheckIntervalHours = 6;
-            RequireAuthenticodeSignature = true;
+            RequireAuthenticodeSignature = false;
             UpdateManifestUrl = UpdateManager.DefaultManifestUrl;
             BroadcastFeedUrl = BroadcastNotificationManager.DefaultFeedUrl;
             SeenNotificationIds = new List<string>();
@@ -100,7 +100,7 @@ namespace BEdge.Core
             CheckForUpdates = true;
             EnableUpdateNotifications = true;
             UpdateCheckIntervalHours = 6;
-            RequireAuthenticodeSignature = true;
+            RequireAuthenticodeSignature = false;
             LastUpdateCheck = null;
             SkippedUpdateVersion = null;
             UpdateManifestUrl = UpdateManager.DefaultManifestUrl;

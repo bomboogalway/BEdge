@@ -21,7 +21,7 @@ namespace BEdge.Views
             DataPathText.Text = KnownPaths.DataRoot;
             var arch = Environment.Is64BitProcess ? "64-bit (x64)" : "32-bit (x86)";
             var deploy = KnownPaths.IsPortable ? "Portable" : "Installed";
-            UpdateCurrentMetaText.Text = $"Running BEdge v{BackupManager.AppVersion} · {arch} {deploy} · Works fully offline";
+            UpdateCurrentMetaText.Text = $"Running BEdge v{BackupManager.AppVersion} · {arch} {deploy} · SHA-256 verified updates";
 
             Loaded += (_, __) =>
             {
@@ -51,6 +51,7 @@ namespace BEdge.Views
                 or nameof(AppState.IsUpdating)
                 or nameof(AppState.LatestUpdate)
                 or nameof(AppState.HasAvailableUpdate)
+                or nameof(AppState.HasDownloadedUpdate)
                 or nameof(AppState.UpdateProgressPercent)
                 or nameof(AppState.UpdateProgressMessage)
                 or nameof(AppState.UpdateStatusSummary))
@@ -74,82 +75,75 @@ namespace BEdge.Views
 
             ChkAutoCheckUpdates.IsChecked = s.CheckForUpdates;
             ChkPushNotifications.IsChecked = s.EnableUpdateNotifications;
-            ChkRequireAuthenticode.IsChecked = s.RequireAuthenticodeSignature;
-
-            RadInt1h.IsChecked = s.UpdateCheckIntervalHours == 1;
-            RadInt24h.IsChecked = s.UpdateCheckIntervalHours == 24;
-            RadInt168h.IsChecked = s.UpdateCheckIntervalHours == 168;
-            if (s.UpdateCheckIntervalHours != 1 && s.UpdateCheckIntervalHours != 24 && s.UpdateCheckIntervalHours != 168)
-                RadInt6h.IsChecked = true;
-
-            ManifestUrlBox.Text = s.UpdateManifestUrl ?? UpdateManager.DefaultManifestUrl;
             _loading = false;
         }
 
         private void SyncUpdateUi()
         {
-            BtnCheckUpdate.IsEnabled = !_state.IsCheckingUpdate && !_state.IsUpdating;
-            BtnInstallUpdate.IsEnabled = !_state.IsCheckingUpdate && !_state.IsUpdating;
+            bool busy = _state.IsCheckingUpdate || _state.IsUpdating;
+            BtnUpdate.IsEnabled = !busy;
+            BtnUpdate.Content = _state.IsUpdating
+                ? "Downloading…"
+                : (_state.IsCheckingUpdate ? "Checking…" : "Update");
 
-            if (_state.IsCheckingUpdate)
+            if (_state.IsUpdating)
+            {
+                SetStatusPill("Downloading", "WarningSurfaceBrush", "WarningBorderBrush", "WarningBrush");
+                UpdateStatusText.Text = _state.UpdateProgressMessage ?? "Downloading update…";
+            }
+            else if (_state.IsCheckingUpdate)
             {
                 SetStatusPill("Checking…", "WarningSurfaceBrush", "WarningBorderBrush", "WarningBrush");
                 UpdateStatusText.Text = _state.UpdateStatusSummary;
+            }
+            else if (_state.HasDownloadedUpdate)
+            {
+                var upd = _state.LatestUpdate;
+                SetStatusPill($"v{upd.LatestVersion} Ready", "GoodSurfaceBrush", "GoodBorderBrush", "GoodBrush");
+                UpdateStatusText.Text = $"BEdge v{upd.LatestVersion} is downloaded and verified. Click Update to install.";
+                ShowReleaseBanner(upd);
             }
             else if (_state.HasAvailableUpdate)
             {
                 var upd = _state.LatestUpdate;
                 SetStatusPill($"v{upd.LatestVersion} Available", "BrandSurfaceBrush", "BrandBorderBrush", "BrandBrush");
                 UpdateStatusText.Text = _state.UpdateStatusSummary;
-                BtnInstallUpdate.Visibility = Visibility.Visible;
-                BtnInstallUpdate.Content = _state.IsUpdating ? "Updating…" : $"Install v{upd.LatestVersion}";
-
-                UpdateAvailableBanner.Visibility = Visibility.Visible;
-                var kindLabel = KnownPaths.IsPortable ? "Portable Update" : "Installer Update";
-                var sizeText = upd.PackageSizeBytes > 0 ? $" · {Format.Bytes(upd.PackageSizeBytes)}" : "";
-                UpdateReleaseTitle.Text = $"BEdge v{upd.LatestVersion} ({kindLabel}{sizeText})";
-                UpdateReleaseNotesText.Text = string.IsNullOrWhiteSpace(upd.ReleaseNotes)
-                    ? "Verified update package ready for download."
-                    : upd.ReleaseNotes.Trim();
-
-                if (!string.IsNullOrWhiteSpace(upd.ReleaseUrl))
-                {
-                    BtnReleaseNotesLink.Tag = upd.ReleaseUrl;
-                    BtnReleaseNotesLink.Visibility = Visibility.Visible;
-                }
-                else
-                {
-                    BtnReleaseNotesLink.Visibility = Visibility.Collapsed;
-                }
+                ShowReleaseBanner(upd);
             }
             else
             {
-                BtnInstallUpdate.Visibility = Visibility.Collapsed;
                 UpdateAvailableBanner.Visibility = Visibility.Collapsed;
-
                 if (_state.LatestUpdate != null && string.IsNullOrEmpty(_state.LatestUpdate.Error))
                 {
                     SetStatusPill("Up to Date", "GoodSurfaceBrush", "GoodBorderBrush", "GoodBrush");
-                }
-                else if (AppSettings.Current.LastUpdateCheck.HasValue && _state.UpdateStatusSummary == "Not checked this session.")
-                {
-                    SetStatusPill("Standby", "NeutralSurfaceBrush", "NeutralBorderBrush", "TextSecondaryBrush");
-                    UpdateStatusText.Text = $"Last checked: {AppSettings.Current.LastUpdateCheck.Value:g}.";
-                    return;
+                    UpdateStatusText.Text = _state.UpdateStatusSummary;
                 }
                 else
                 {
-                    SetStatusPill("Standby", "NeutralSurfaceBrush", "NeutralBorderBrush", "TextSecondaryBrush");
+                    SetStatusPill("Ready", "NeutralSurfaceBrush", "NeutralBorderBrush", "TextSecondaryBrush");
+                    UpdateStatusText.Text = _state.UpdateStatusSummary == "Not checked this session."
+                        ? "Click Update to check and download the latest version."
+                        : _state.UpdateStatusSummary;
                 }
-                UpdateStatusText.Text = _state.UpdateStatusSummary;
             }
 
             UpdateDownloadProgressPanel.Visibility = _state.IsUpdating ? Visibility.Visible : Visibility.Collapsed;
             if (_state.IsUpdating)
             {
                 UiAnimations.AnimateProgress(UpdateDownloadProgressBar, _state.UpdateProgressPercent, 180);
-                UpdateDownloadProgressText.Text = _state.UpdateProgressMessage ?? "Working…";
+                UpdateDownloadProgressText.Text = _state.UpdateProgressMessage ?? "Downloading…";
             }
+        }
+
+        private void ShowReleaseBanner(UpdateCheckResult upd)
+        {
+            UpdateAvailableBanner.Visibility = Visibility.Visible;
+            var kindLabel = KnownPaths.IsPortable ? "Portable Update" : "Installer Update";
+            var sizeText = upd.PackageSizeBytes > 0 ? $" · {Format.Bytes(upd.PackageSizeBytes)}" : "";
+            UpdateReleaseTitle.Text = $"BEdge v{upd.LatestVersion} ({kindLabel}{sizeText})";
+            UpdateReleaseNotesText.Text = string.IsNullOrWhiteSpace(upd.ReleaseNotes)
+                ? "Verified update package ready to download and install."
+                : upd.ReleaseNotes.Trim();
         }
 
         private void SetStatusPill(string text, string bgKey, string borderKey, string fgKey)
@@ -171,27 +165,14 @@ namespace BEdge.Views
             s.CreateRestorePoint = ChkSysRestore.IsChecked == true;
             s.DefaultCleanupMode = RadDefAdv.IsChecked == true ? "Advanced" : "Safe";
 
-            bool updateScheduleChanged =
-                s.CheckForUpdates != (ChkAutoCheckUpdates.IsChecked == true)
-                || s.UpdateCheckIntervalHours != GetSelectedIntervalHours();
-
+            bool updateScheduleChanged = s.CheckForUpdates != (ChkAutoCheckUpdates.IsChecked == true);
             s.CheckForUpdates = ChkAutoCheckUpdates.IsChecked == true;
             s.EnableUpdateNotifications = ChkPushNotifications.IsChecked == true;
-            s.RequireAuthenticodeSignature = ChkRequireAuthenticode.IsChecked == true;
-            s.UpdateCheckIntervalHours = GetSelectedIntervalHours();
             s.Save();
 
             UiAnimations.Enabled = s.EnableAnimations;
             if (updateScheduleChanged)
                 _state.RestartUpdateTimer();
-        }
-
-        private int GetSelectedIntervalHours()
-        {
-            if (RadInt1h.IsChecked == true) return 1;
-            if (RadInt24h.IsChecked == true) return 24;
-            if (RadInt168h.IsChecked == true) return 168;
-            return 6;
         }
 
         private void OpenDataFolder_Click(object sender, RoutedEventArgs e)
@@ -219,47 +200,65 @@ namespace BEdge.Views
             UiAnimations.PopScale(BtnResetDefaults, 0.92, 200);
         }
 
-        private async void CheckUpdate_Click(object sender, RoutedEventArgs e)
+        private async void Update_Click(object sender, RoutedEventArgs e)
         {
-            AppSettings.Current.UpdateManifestUrl = string.IsNullOrWhiteSpace(ManifestUrlBox.Text)
-                ? UpdateManager.DefaultManifestUrl
-                : ManifestUrlBox.Text.Trim();
-            AppSettings.Current.Save();
+            if (_state.IsCheckingUpdate || _state.IsUpdating) return;
+            UiAnimations.PopScale(BtnUpdate, 0.94, 160);
 
-            await _state.CheckForUpdatesAsync(manual: true);
-            await _state.CheckForBroadcastNotificationsAsync();
-        }
-
-        private async void InstallUpdate_Click(object sender, RoutedEventArgs e)
-        {
-            if (!_state.HasAvailableUpdate) return;
-            var res = await _state.DownloadAndApplyUpdateAsync(_state.LatestUpdate);
-            if (!res.Success)
+            // Step 1: If already downloaded & verified, go straight to the install prompt.
+            if (_state.HasDownloadedUpdate)
             {
-                MessageBox.Show(res.Message, "BEdge Update Blocked", MessageBoxButton.OK, MessageBoxImage.Warning);
+                PromptAndInstall(_state.DownloadedUpdatePath, _state.LatestUpdate);
+                return;
             }
-        }
 
-        private void TestNotification_Click(object sender, RoutedEventArgs e)
-        {
-            UiAnimations.PopScale(BtnTestNotification, 0.93, 200);
-            _state.TriggerTestNotification();
-        }
+            // Step 2: Check GitHub Releases (and live broadcasts).
+            var check = await _state.CheckForUpdatesAsync(manual: true);
+            _ = _state.CheckForBroadcastNotificationsAsync();
 
-        private void ResetManifestUrl_Click(object sender, RoutedEventArgs e)
-        {
-            ManifestUrlBox.Text = UpdateManager.DefaultManifestUrl;
-            AppSettings.Current.UpdateManifestUrl = UpdateManager.DefaultManifestUrl;
-            AppSettings.Current.Save();
-            UiAnimations.PopScale(BtnResetManifestUrl, 0.93, 180);
-        }
-
-        private void OpenReleaseNotes_Click(object sender, RoutedEventArgs e)
-        {
-            if (sender is FrameworkElement fe && fe.Tag is string url && url.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+            if (!string.IsNullOrEmpty(check.Error))
             {
-                try { Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }); }
-                catch { }
+                MessageBox.Show(check.Error, "Update Check Failed", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (!check.UpdateAvailable)
+            {
+                MessageBox.Show($"You are already running the latest version of BEdge (v{check.CurrentVersion}).", "Up to Date", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            // Step 3: Download & SHA-256 verify the update package.
+            var dl = await _state.DownloadUpdateAsync(check);
+            if (!dl.Success)
+            {
+                MessageBox.Show(dl.Message, "Update Download Failed", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            // Step 4: Ask the user before installing.
+            PromptAndInstall(dl.LocalPath, dl.Update);
+        }
+
+        private void PromptAndInstall(string localPath, UpdateCheckResult update)
+        {
+            var ver = update?.LatestVersion ?? "latest";
+            var notes = string.IsNullOrWhiteSpace(update?.ReleaseNotes)
+                ? ""
+                : $"\n\nWhat's new:\n{update.ReleaseNotes.Trim()}";
+
+            var answer = MessageBox.Show(
+                $"BEdge v{ver} has finished downloading and passed SHA-256 verification.{notes}\n\nDo you want to install it now?\nBEdge will close briefly to apply the update and reopen automatically.",
+                "Install BEdge Update",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (answer != MessageBoxResult.Yes) return;
+
+            var install = _state.InstallDownloadedUpdate(localPath, update, silentInstaller: true);
+            if (!install.Success)
+            {
+                MessageBox.Show(install.Message, "Install Failed", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
     }

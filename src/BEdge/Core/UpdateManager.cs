@@ -515,7 +515,7 @@ namespace BEdge.Core
             return sb.ToString();
         }
 
-        public static UpdateApplyResult ApplyVerifiedUpdate(string verifiedPackagePath, UpdateCheckResult update, bool silentInstaller = true)
+        public static UpdateApplyResult ApplyVerifiedUpdate(string verifiedPackagePath, UpdateCheckResult update, bool silentInstaller = true, bool requireAuthenticode = false)
         {
             if (string.IsNullOrWhiteSpace(verifiedPackagePath) || !File.Exists(verifiedPackagePath))
                 return new UpdateApplyResult { Error = "Verified update package file could not be found." };
@@ -540,6 +540,7 @@ namespace BEdge.Core
             {
                 try
                 {
+                    try { RegisterApplicationRestart("", 0); } catch { }
                     var args = silentInstaller
                         ? "/SILENT /SP- /SUPPRESSMSGBOXES /CLOSEAPPLICATIONS /RESTARTAPPLICATIONS /NORESTART"
                         : "/CLOSEAPPLICATIONS /RESTARTAPPLICATIONS /SP-";
@@ -597,7 +598,7 @@ namespace BEdge.Core
                         return new UpdateApplyResult { Error = "Portable update archive did not contain BEdge.exe." };
                     }
 
-                    if (AppSettings.Current.RequireAuthenticodeSignature && VerifyAuthenticode(directExe) != 0)
+                    if (requireAuthenticode && VerifyAuthenticode(directExe) != 0)
                     {
                         try { Directory.Delete(stageRoot, true); } catch { }
                         return new UpdateApplyResult { Error = "Extracted BEdge.exe inside update archive failed Windows Authenticode trust verification." };
@@ -693,6 +694,9 @@ namespace BEdge.Core
 
         [DllImport("wintrust.dll", ExactSpelling = true, SetLastError = false, CharSet = CharSet.Unicode)]
         private static extern uint WinVerifyTrust(IntPtr hwnd, ref Guid pgActionID, ref WINTRUST_DATA pWVTData);
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+        private static extern int RegisterApplicationRestart(string pwzCommandline, int dwFlags);
 
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
         private struct WINTRUST_FILE_INFO

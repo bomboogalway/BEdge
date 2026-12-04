@@ -82,93 +82,51 @@
             </Border>
 
             <!-- Updates & Push Notifications -->
-            <TextBlock Text="UPDATES &amp; PUSH NOTIFICATIONS" Style="{StaticResource MicroLabelStyle}" Margin="0,0,0,8" />
+            <TextBlock Text="UPDATES" Style="{StaticResource MicroLabelStyle}" Margin="0,0,0,8" />
             <Border x:Name="CardUpdates" Style="{StaticResource CardBorderStyle}" Padding="0">
                 <StackPanel>
-                    <!-- Status, Check & One-Click Install Row -->
+                    <!-- Single-Button Update Row -->
                     <StackPanel Margin="18,16">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <StackPanel Margin="0,0,20,0">
+                            <StackPanel Margin="0,0,20,0" VerticalAlignment="Center">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <TextBlock Text="Software Updates" FontWeight="SemiBold" FontSize="13.5" VerticalAlignment="Center" />
                                     <Border x:Name="UpdateStatusPill" Margin="8,0,0,0" Padding="7,2" CornerRadius="6"
                                             Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1" VerticalAlignment="Center">
-                                        <TextBlock x:Name="UpdateStatusPillText" Text="Standby" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                        <TextBlock x:Name="UpdateStatusPillText" Text="Ready" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
                                     </Border>
                                 </StackPanel>
-                                <TextBlock x:Name="UpdateCurrentMetaText" Text="Works fully offline; checks only touch HTTPS manifest" Style="{StaticResource MutedTextStyle}" FontSize="11.5" Margin="0,3,0,0" />
-                                <TextBlock x:Name="UpdateStatusText" Text="Last checked: Not checked this session." FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                <TextBlock x:Name="UpdateCurrentMetaText" Text="Works fully offline; updates download over HTTPS with SHA-256 verification" Style="{StaticResource MutedTextStyle}" FontSize="11.5" Margin="0,3,0,0" />
+                                <TextBlock x:Name="UpdateStatusText" Text="Click Update to check and download the latest version." FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
                             </StackPanel>
-                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                <Button x:Name="BtnInstallUpdate" Style="{StaticResource PrimaryButtonStyle}" Content="Install Update" Margin="0,0,8,0" Visibility="Collapsed" Click="InstallUpdate_Click" />
-                                <Button x:Name="BtnCheckUpdate" Style="{StaticResource SecondaryButtonStyle}" Content="Check for Updates" Click="CheckUpdate_Click" />
-                            </StackPanel>
+                            <Button x:Name="BtnUpdate" Grid.Column="1" Style="{StaticResource PrimaryButtonStyle}" MinWidth="112" Content="Update" VerticalAlignment="Center" Click="Update_Click" />
                         </Grid>
 
-                        <!-- Available Update Details & Live Progress -->
+                        <!-- Download Progress Bar -->
+                        <StackPanel x:Name="UpdateDownloadProgressPanel" Visibility="Collapsed" Margin="0,12,0,0">
+                            <ProgressBar x:Name="UpdateDownloadProgressBar" Height="6" Minimum="0" Maximum="100" Value="0" />
+                            <TextBlock x:Name="UpdateDownloadProgressText" Text="Downloading update…" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,5,0,0" />
+                        </StackPanel>
+
+                        <!-- Available Update Summary -->
                         <Border x:Name="UpdateAvailableBanner" Style="{StaticResource CalloutGoodStyle}" Padding="14,12" Margin="0,12,0,0" Visibility="Collapsed">
                             <StackPanel>
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
-                                    <TextBlock x:Name="UpdateReleaseTitle" Text="BEdge Update Ready" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource GoodBrush}" VerticalAlignment="Center" />
-                                    <Button x:Name="BtnReleaseNotesLink" Grid.Column="1" Style="{StaticResource GhostButtonStyle}" MinHeight="24" Padding="8,2" Content="Release Page" Visibility="Collapsed" Click="OpenReleaseNotes_Click" />
-                                </Grid>
+                                <TextBlock x:Name="UpdateReleaseTitle" Text="BEdge Update Ready" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource GoodBrush}" />
                                 <TextBlock x:Name="UpdateReleaseNotesText" Text="" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
-                                <StackPanel x:Name="UpdateDownloadProgressPanel" Visibility="Collapsed" Margin="0,10,0,0">
-                                    <ProgressBar x:Name="UpdateDownloadProgressBar" Height="6" Minimum="0" Maximum="100" Value="0" />
-                                    <TextBlock x:Name="UpdateDownloadProgressText" Text="Preparing download…" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,5,0,0" />
-                                </StackPanel>
                             </StackPanel>
                         </Border>
                     </StackPanel>
 
                     <Border Height="1" Background="{DynamicResource BorderBrushSubtle}" />
 
-                    <!-- Push Notification & Schedule Options -->
+                    <!-- Minimal Auto-Check & Notification Toggles -->
                     <StackPanel Margin="18,14">
-                        <CheckBox x:Name="ChkAutoCheckUpdates" Content="Automatically check for BEdge updates on startup and in the background" Checked="Opt_Changed" Unchecked="Opt_Changed" Margin="0,0,0,10" />
-                        <CheckBox x:Name="ChkPushNotifications" Content="Push Windows Notification Center &amp; in-app toast alerts when updates are available" Checked="Opt_Changed" Unchecked="Opt_Changed" Margin="0,0,0,14" />
-
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <StackPanel Margin="0,0,20,0">
-                                <TextBlock Text="Background Check Frequency" FontWeight="SemiBold" FontSize="13.5" />
-                                <TextBlock Text="Polling interval while BEdge is open (stays silent when offline)." Style="{StaticResource MutedTextStyle}" Margin="0,2,0,0" />
-                            </StackPanel>
-                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                <RadioButton x:Name="RadInt1h" Content="1 hr" GroupName="UpdateIntervalGrp" Margin="0,0,12,0" Checked="Opt_Changed" />
-                                <RadioButton x:Name="RadInt6h" Content="6 hrs" GroupName="UpdateIntervalGrp" Margin="0,0,12,0" Checked="Opt_Changed" />
-                                <RadioButton x:Name="RadInt24h" Content="Daily" GroupName="UpdateIntervalGrp" Margin="0,0,12,0" Checked="Opt_Changed" />
-                                <RadioButton x:Name="RadInt168h" Content="Weekly" GroupName="UpdateIntervalGrp" Margin="0,0,14,0" Checked="Opt_Changed" />
-                                <Button x:Name="BtnTestNotification" Style="{StaticResource SmallSecondaryButtonStyle}" Content="Test Notification" Click="TestNotification_Click" ToolTip="Send a preview Windows Notification Center &amp; in-app push alert" />
-                            </StackPanel>
-                        </Grid>
-                    </StackPanel>
-
-                    <Border Height="1" Background="{DynamicResource BorderBrushSubtle}" />
-
-                    <!-- Security & Manifest Endpoint -->
-                    <StackPanel Margin="18,14">
-                        <CheckBox x:Name="ChkRequireAuthenticode" Content="Require trusted Windows Authenticode signature alongside mandatory SHA-256 hash verification" Checked="Opt_Changed" Unchecked="Opt_Changed" Margin="0,0,0,12" />
-                        <TextBlock Text="UPDATE MANIFEST URL (HTTPS)" Style="{StaticResource MicroLabelStyle}" Margin="0,0,0,6" />
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <TextBox x:Name="ManifestUrlBox" Margin="0,0,10,0" />
-                            <Button x:Name="BtnResetManifestUrl" Grid.Column="1" Style="{StaticResource SmallSecondaryButtonStyle}" Content="Reset URL" Click="ResetManifestUrl_Click" />
-                        </Grid>
+                        <CheckBox x:Name="ChkAutoCheckUpdates" Content="Automatically check for BEdge updates in the background" Checked="Opt_Changed" Unchecked="Opt_Changed" Margin="0,0,0,10" />
+                        <CheckBox x:Name="ChkPushNotifications" Content="Show desktop &amp; in-app notifications for updates and announcements" Checked="Opt_Changed" Unchecked="Opt_Changed" />
                     </StackPanel>
                 </StackPanel>
             </Border>

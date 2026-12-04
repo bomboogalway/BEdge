@@ -37,6 +37,8 @@ namespace BEdge.ViewModels
 
         private UpdateCheckResult _latestUpdate;
         private BroadcastNotification _latestBroadcast;
+        private string _downloadedUpdatePath;
+        private string _downloadedUpdateVersion;
         private bool _isCheckingUpdate;
         private bool _isCheckingBroadcast;
         private bool _isUpdating;
@@ -357,20 +359,34 @@ namespace BEdge.ViewModels
             }
         }
 
-        public async Task<(bool Success, string Message)> DownloadAndApplyUpdateAsync(
+        public bool HasDownloadedUpdate =>
+            !string.IsNullOrWhiteSpace(_downloadedUpdatePath)
+            && System.IO.File.Exists(_downloadedUpdatePath)
+            && _latestUpdate != null
+            && string.Equals(_downloadedUpdateVersion, _latestUpdate.LatestVersion, StringComparison.OrdinalIgnoreCase);
+        public string DownloadedUpdatePath => _downloadedUpdatePath;
+
+        public async Task<(bool Success, string LocalPath, UpdateCheckResult Update, string Message)> DownloadUpdateAsync(
             UpdateCheckResult update = null,
-            bool silentInstaller = true,
             CancellationToken ct = default)
         {
             var target = update ?? LatestUpdate;
             if (target == null || !target.UpdateAvailable)
-                return (false, "No update is currently available.");
+                return (false, null, target, "No update is currently available.");
             if (IsUpdating)
-                return (false, "An update is already in progress.");
+                return (false, null, target, "An update download is already in progress.");
+
+            // Reuse already-downloaded & verified package for this version if user chose "Install later"
+            if (!string.IsNullOrWhiteSpace(_downloadedUpdatePath)
+                && System.IO.File.Exists(_downloadedUpdatePath)
+                && string.Equals(_downloadedUpdateVersion, target.LatestVersion, StringComparison.OrdinalIgnoreCase))
+            {
+                return (true, _downloadedUpdatePath, target, $"BEdge v{target.LatestVersion} is already downloaded and verified.");
+            }
 
             IsUpdating = true;
             UpdateProgressPercent = 5;
-            UpdateProgressMessage = $"Preparing BEdge v{target.LatestVersion}…";
+            UpdateProgressMessage = $"Downloading BEdge v{target.LatestVersion}…";
             BusyMessage = UpdateProgressMessage;
             BusyPercent = 5;
 
@@ -389,54 +405,33 @@ namespace BEdge.ViewModels
                     }));
                 });
 
-                var dl = await UpdateManager.DownloadAndVerifyAsync(target, progress, ct, AppSettings.Current.RequireAuthenticodeSignature);
+                // Mandatory HTTPS + SHA-256 verification against the GitHub release manifest.
+                var dl = await UpdateManager.DownloadAndVerifyAsync(target, progress, ct, requireAuthenticode: false);
                 if (!dl.Ready)
                 {
                     var err = string.IsNullOrWhiteSpace(dl.Error) ? "Verification failed." : dl.Error;
-                    UpdateStatusSummary = "Update blocked: " + err;
+                    UpdateStatusSummary = "Update failed: " + err;
                     UpdateProgressMessage = UpdateStatusSummary;
                     LoggingService.Warn(UpdateStatusSummary);
-                    return (false, UpdateStatusSummary);
+                    return (false, null, target, UpdateStatusSummary);
                 }
 
-                UpdateProgressPercent = 96;
-                UpdateProgressMessage = "Applying verified update…";
-                UpdateStatusSummary = $"Verified ({dl.Verification?.Summary}). Launching updater…";
-
-                var apply = UpdateManager.ApplyVerifiedUpdate(dl.LocalPath, target, silentInstaller);
-                if (!apply.Launched)
-                {
-                    var err = apply.Error ?? "Failed to apply update.";
-                    UpdateStatusSummary = err;
-                    UpdateProgressMessage = err;
-                    LoggingService.Error("Self-update launch failed: " + err);
-                    return (false, err);
-                }
-
+                _downloadedUpdatePath = dl.LocalPath;
+                _downloadedUpdateVersion = target.LatestVersion;
+                OnPropertyChanged(nameof(HasDownloadedUpdate));
                 UpdateProgressPercent = 100;
-                UpdateProgressMessage = apply.Message;
-                UpdateStatusSummary = apply.Message;
-
-                if (apply.ShouldExitApp)
-                {
-                    var disp = Application.Current?.Dispatcher;
-                    disp?.BeginInvoke(new Action(async () =>
-                    {
-                        await Task.Delay(350);
-                        PushNotificationService.Dispose();
-                        Application.Current?.Shutdown();
-                    }));
-                }
-
-                return (true, apply.Message);
+                UpdateProgressMessage = $"BEdge v{target.LatestVersion} downloaded and verified — ready to install.";
+                UpdateStatusSummary = UpdateProgressMessage;
+                LoggingService.Success($"Downloaded and verified BEdge v{target.LatestVersion}: {dl.LocalPath}");
+                return (true, dl.LocalPath, target, UpdateProgressMessage);
             }
             catch (Exception ex)
             {
-                var msg = "Update error: " + ex.Message;
+                var msg = "Update download error: " + ex.Message;
                 UpdateStatusSummary = msg;
                 UpdateProgressMessage = msg;
-                LoggingService.Error("Self-update failed", ex);
-                return (false, msg);
+                LoggingService.Error("Update download failed", ex);
+                return (false, null, target, msg);
             }
             finally
             {
@@ -444,6 +439,57 @@ namespace BEdge.ViewModels
                 BusyPercent = 0;
                 BusyMessage = "Ready";
             }
+        }
+
+        public (bool Success, string Message) InstallDownloadedUpdate(
+            string verifiedPackagePath = null,
+            UpdateCheckResult update = null,
+            bool silentInstaller = true)
+        {
+            var path = verifiedPackagePath ?? _downloadedUpdatePath;
+            var target = update ?? LatestUpdate;
+            if (string.IsNullOrWhiteSpace(path) || !System.IO.File.Exists(path))
+                return (false, "Downloaded update file could not be found. Click Update to download it again.");
+
+            UpdateStatusSummary = "Launching installer…";
+            UpdateProgressMessage = "Launching installer…";
+
+            var apply = UpdateManager.ApplyVerifiedUpdate(path, target, silentInstaller, requireAuthenticode: false);
+            if (!apply.Launched)
+            {
+                var err = apply.Error ?? "Failed to launch update installer.";
+                UpdateStatusSummary = err;
+                UpdateProgressMessage = err;
+                LoggingService.Error("Self-update launch failed: " + err);
+                return (false, err);
+            }
+
+            UpdateProgressPercent = 100;
+            UpdateProgressMessage = apply.Message;
+            UpdateStatusSummary = apply.Message;
+
+            if (apply.ShouldExitApp)
+            {
+                var disp = Application.Current?.Dispatcher;
+                disp?.BeginInvoke(new Action(async () =>
+                {
+                    await Task.Delay(350);
+                    PushNotificationService.Dispose();
+                    Application.Current?.Shutdown();
+                }));
+            }
+
+            return (true, apply.Message);
+        }
+
+        public async Task<(bool Success, string Message)> DownloadAndApplyUpdateAsync(
+            UpdateCheckResult update = null,
+            bool silentInstaller = true,
+            CancellationToken ct = default)
+        {
+            var dl = await DownloadUpdateAsync(update, ct);
+            if (!dl.Success) return (false, dl.Message);
+            return InstallDownloadedUpdate(dl.LocalPath, dl.Update, silentInstaller);
         }
 
         public void SkipUpdateVersion(string version)

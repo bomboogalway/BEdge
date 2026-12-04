@@ -309,9 +309,9 @@
                                     </StackPanel>
 
                                     <StackPanel Orientation="Horizontal">
-                                        <Button x:Name="ToastUpdateNowBtn" Style="{StaticResource PrimaryButtonStyle}" MinHeight="30" Padding="13,5" Content="Update Now" Margin="0,0,8,0" Click="ToastUpdateNow_Click" />
+                                        <Button x:Name="ToastUpdateNowBtn" Style="{StaticResource PrimaryButtonStyle}" MinHeight="30" Padding="15,5" Content="Update" Margin="0,0,8,0" Click="ToastUpdateNow_Click" />
                                         <Button x:Name="ToastSettingsBtn" Style="{StaticResource SmallSecondaryButtonStyle}" Content="Details" Margin="0,0,6,0" Click="ToastDetails_Click" />
-                                        <Button x:Name="ToastSkipBtn" Style="{StaticResource GhostButtonStyle}" MinHeight="28" Padding="9,4" Content="Skip" Click="ToastSkip_Click" />
+                                        <Button x:Name="ToastSkipBtn" Style="{StaticResource GhostButtonStyle}" MinHeight="28" Padding="9,4" Content="Later" Click="ToastSkip_Click" />
                                     </StackPanel>
                                 </StackPanel>
                             </Grid>
