@@ -1,12 +1,15 @@
-# Release Notes — BEdge v1.6.2
+# Release Notes — BEdge v1.6.3
 
-**Release Date:** December 3, 2026
+**Release Date:** December 4, 2026
 **Product:** BEdge – Microsoft Edge Removal Tool  
 **Target Platform:** Windows 10 and Windows 11 (64-bit x64 & 32-bit x86)
 
 ---
 
 ## Revision History (7 Updates Since v1.0.0)
+
+### v1.6.3 — Restored rounded glass corners, always-Administrator startup, live online push notifications, simplified one-button Update with install prompt, and 4x faster scans.
+- Restored rounded glass corners, always-Administrator startup, live online push notifications, simplified one-button Update with install prompt, and 4x faster scans.
 
 ### v1.6.2 — Minimal dark graphite frosted-glass UI, sharp square corners, single-line About footer, locked minimum window size, and smooth window minimize/restore/maximize animations.
 - Minimal dark graphite frosted-glass UI, sharp square corners, single-line About footer, locked minimum window size, and smooth window minimize/restore/maximize animations.
