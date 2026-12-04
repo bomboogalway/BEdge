@@ -28,19 +28,19 @@
                             <TextBlock Text="PROTECTION PULSE" Style="{StaticResource MicroLabelStyle}" />
                             <TextBlock x:Name="DashProtectScore" Text="Checking guards…" FontSize="15.5" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" Margin="0,2,0,4" />
                             <StackPanel Orientation="Horizontal">
-                                <Border Padding="6,2" CornerRadius="0" Margin="0,0,5,0" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
+                                <Border Padding="6,2" CornerRadius="6" Margin="0,0,5,0" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
                                     <StackPanel Orientation="Horizontal">
                                         <Ellipse x:Name="PulseDotEdge" Width="5.5" Height="5.5" Fill="{DynamicResource NeutralBrush}" Margin="0,0,4,0" VerticalAlignment="Center" />
                                         <TextBlock x:Name="PulseTextEdge" Text="Edge" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
                                     </StackPanel>
                                 </Border>
-                                <Border Padding="6,2" CornerRadius="0" Margin="0,0,5,0" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
+                                <Border Padding="6,2" CornerRadius="6" Margin="0,0,5,0" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
                                     <StackPanel Orientation="Horizontal">
                                         <Ellipse x:Name="PulseDotIe" Width="5.5" Height="5.5" Fill="{DynamicResource NeutralBrush}" Margin="0,0,4,0" VerticalAlignment="Center" />
                                         <TextBlock x:Name="PulseTextIe" Text="IE 11" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
                                     </StackPanel>
                                 </Border>
-                                <Border Padding="6,2" CornerRadius="0" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
+                                <Border Padding="6,2" CornerRadius="6" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
                                     <StackPanel Orientation="Horizontal">
                                         <Ellipse x:Name="PulseDotWv" Width="5.5" Height="5.5" Fill="{DynamicResource GoodBrush}" Margin="0,0,4,0" VerticalAlignment="Center" />
                                         <TextBlock Text="WebView2" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
@@ -96,7 +96,7 @@
                                 <Image Source="{StaticResource EdgeBrandIcon}" Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality" />
                                 <TextBlock Text="Microsoft Edge" FontWeight="SemiBold" FontSize="13.5" VerticalAlignment="Center" />
                             </StackPanel>
-                            <Border x:Name="Card1Pill" HorizontalAlignment="Right" Padding="8,3" CornerRadius="0" Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1">
+                            <Border x:Name="Card1Pill" HorizontalAlignment="Right" Padding="8,3" CornerRadius="10" Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1">
                                 <TextBlock x:Name="Card1Badge" Text="Scanning" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource NeutralBrush}" />
                             </Border>
                         </Grid>
@@ -113,7 +113,7 @@
                                 <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
                                 <TextBlock Text="Edge Leftovers" FontWeight="SemiBold" FontSize="13.5" VerticalAlignment="Center" />
                             </StackPanel>
-                            <Border x:Name="Card2Pill" HorizontalAlignment="Right" Padding="8,3" CornerRadius="0" Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1">
+                            <Border x:Name="Card2Pill" HorizontalAlignment="Right" Padding="8,3" CornerRadius="10" Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1">
                                 <TextBlock x:Name="Card2Badge" Text="Scanning" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource NeutralBrush}" />
                             </Border>
                         </Grid>
@@ -130,7 +130,7 @@
                                 <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xEA18;" FontSize="14" Foreground="{DynamicResource GoodBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
                                 <TextBlock Text="WebView2 Runtime" FontWeight="SemiBold" FontSize="13.5" VerticalAlignment="Center" />
                             </StackPanel>
-                            <Border x:Name="Card3Pill" HorizontalAlignment="Right" Padding="8,3" CornerRadius="0" Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
+                            <Border x:Name="Card3Pill" HorizontalAlignment="Right" Padding="8,3" CornerRadius="10" Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
                                 <TextBlock x:Name="Card3Badge" Text="Protected" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" />
                             </Border>
                         </Grid>
@@ -147,7 +147,7 @@
                                 <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72E;" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
                                 <TextBlock Text="Windows Protection" FontWeight="SemiBold" FontSize="13.5" VerticalAlignment="Center" />
                             </StackPanel>
-                            <Border x:Name="Card4Pill" HorizontalAlignment="Right" Padding="8,3" CornerRadius="0" Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
+                            <Border x:Name="Card4Pill" HorizontalAlignment="Right" Padding="8,3" CornerRadius="10" Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
                                 <TextBlock x:Name="Card4Badge" Text="Active" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" />
                             </Border>
                         </Grid>
@@ -164,7 +164,7 @@
                                 <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8F1;" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
                                 <TextBlock Text="Registry Cleanup" FontWeight="SemiBold" FontSize="13.5" VerticalAlignment="Center" />
                             </StackPanel>
-                            <Border x:Name="Card5Pill" HorizontalAlignment="Right" Padding="8,3" CornerRadius="0" Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1">
+                            <Border x:Name="Card5Pill" HorizontalAlignment="Right" Padding="8,3" CornerRadius="10" Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1">
                                 <TextBlock x:Name="Card5Badge" Text="Scanning" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource NeutralBrush}" />
                             </Border>
                         </Grid>
@@ -181,7 +181,7 @@
                                 <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE81C;" FontSize="14" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
                                 <TextBlock Text="Recovery &amp; Backup" FontWeight="SemiBold" FontSize="13.5" VerticalAlignment="Center" />
                             </StackPanel>
-                            <Border x:Name="Card6Pill" HorizontalAlignment="Right" Padding="8,3" CornerRadius="0" Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
+                            <Border x:Name="Card6Pill" HorizontalAlignment="Right" Padding="8,3" CornerRadius="10" Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
                                 <TextBlock x:Name="Card6Badge" Text="Ready" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" />
                             </Border>
                         </Grid>

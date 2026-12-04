@@ -1,0 +1,13 @@
+{
+  "id": "20261204-init",
+  "title": "BEdge Live Notifications Ready",
+  "message": "Use tools/Send-Notification.ps1 to broadcast a live notification to all running and installed BEdge apps online.",
+  "severity": "info",
+  "actionLabel": "",
+  "actionUrl": "",
+  "minVersion": "",
+  "maxVersion": "",
+  "publishedAt": "2026-12-04T08:00:00Z",
+  "expiresAt": "",
+  "active": false
+}

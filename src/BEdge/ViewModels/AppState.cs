@@ -36,13 +36,17 @@ namespace BEdge.ViewModels
         private NavPage _activePage = NavPage.Dashboard;
 
         private UpdateCheckResult _latestUpdate;
+        private BroadcastNotification _latestBroadcast;
         private bool _isCheckingUpdate;
+        private bool _isCheckingBroadcast;
         private bool _isUpdating;
         private double _updateProgressPercent;
         private string _updateProgressMessage;
         private string _updateStatusSummary = "Not checked this session.";
         private DispatcherTimer _startupUpdateTimer;
         private DispatcherTimer _periodicUpdateTimer;
+        private DispatcherTimer _startupBroadcastTimer;
+        private DispatcherTimer _periodicBroadcastTimer;
 
         public static AppState Instance { get; } = new AppState();
 
@@ -52,6 +56,7 @@ namespace BEdge.ViewModels
         public event Action ScanCompleted;
         public event Action<NavPage> NavigationRequested;
         public event Action<UpdateCheckResult, bool> UpdateNotificationRequested;
+        public event Action<BroadcastNotification> BroadcastNotificationRequested;
 
         public ScanResult Scan { get => _scan; set { if (Set(ref _scan, value)) OnPropertyChanged(nameof(HasScan)); } }
         public bool HasScan => _scan != null;
@@ -68,6 +73,12 @@ namespace BEdge.ViewModels
             set { if (Set(ref _latestUpdate, value)) OnPropertyChanged(nameof(HasAvailableUpdate)); }
         }
         public bool HasAvailableUpdate => _latestUpdate != null && _latestUpdate.UpdateAvailable;
+        public BroadcastNotification LatestBroadcast
+        {
+            get => _latestBroadcast;
+            set { if (Set(ref _latestBroadcast, value)) OnPropertyChanged(nameof(HasActiveBroadcast)); }
+        }
+        public bool HasActiveBroadcast => _latestBroadcast != null && _latestBroadcast.Active;
         public bool IsCheckingUpdate { get => _isCheckingUpdate; set => Set(ref _isCheckingUpdate, value); }
         public bool IsUpdating { get => _isUpdating; set => Set(ref _isUpdating, value); }
         public double UpdateProgressPercent { get => _updateProgressPercent; set => Set(ref _updateProgressPercent, value); }
@@ -168,6 +179,7 @@ namespace BEdge.ViewModels
             if (disp == null) return;
 
             RestartUpdateTimer();
+            StartBroadcastMonitor(disp);
 
             if (!AppSettings.Current.CheckForUpdates)
                 return;
@@ -184,6 +196,34 @@ namespace BEdge.ViewModels
                     await CheckForUpdatesAsync(manual: false);
             };
             _startupUpdateTimer.Start();
+        }
+
+        private void StartBroadcastMonitor(Dispatcher disp)
+        {
+            _startupBroadcastTimer?.Stop();
+            _startupBroadcastTimer = new DispatcherTimer(DispatcherPriority.Background, disp)
+            {
+                Interval = TimeSpan.FromSeconds(4.0)
+            };
+            _startupBroadcastTimer.Tick += async (_, __) =>
+            {
+                _startupBroadcastTimer.Stop();
+                if (AppSettings.Current.EnableUpdateNotifications)
+                    await CheckForBroadcastNotificationsAsync();
+            };
+            _startupBroadcastTimer.Start();
+
+            _periodicBroadcastTimer?.Stop();
+            _periodicBroadcastTimer = new DispatcherTimer(DispatcherPriority.Background, disp)
+            {
+                Interval = TimeSpan.FromMinutes(2)
+            };
+            _periodicBroadcastTimer.Tick += async (_, __) =>
+            {
+                if (AppSettings.Current.EnableUpdateNotifications)
+                    await CheckForBroadcastNotificationsAsync();
+            };
+            _periodicBroadcastTimer.Start();
         }
 
         public void RestartUpdateTimer()
@@ -211,6 +251,46 @@ namespace BEdge.ViewModels
         {
             _startupUpdateTimer?.Stop();
             _periodicUpdateTimer?.Stop();
+            _startupBroadcastTimer?.Stop();
+            _periodicBroadcastTimer?.Stop();
+        }
+
+        public async Task<BroadcastNotification> CheckForBroadcastNotificationsAsync(bool forceShow = false, CancellationToken ct = default)
+        {
+            if (_isCheckingBroadcast) return LatestBroadcast;
+            _isCheckingBroadcast = true;
+            try
+            {
+                var item = await BroadcastNotificationManager.CheckAsync(AppSettings.Current.BroadcastFeedUrl, ct);
+                LatestBroadcast = item;
+                if (item == null) return null;
+
+                var seen = AppSettings.Current.SeenNotificationIds ?? (AppSettings.Current.SeenNotificationIds = new System.Collections.Generic.List<string>());
+                bool alreadySeen = seen.Any(id => string.Equals(id, item.Id, StringComparison.OrdinalIgnoreCase));
+
+                if (forceShow || !alreadySeen)
+                {
+                    if (!alreadySeen)
+                    {
+                        seen.Add(item.Id);
+                        while (seen.Count > 50) seen.RemoveAt(0);
+                        AppSettings.Current.Save();
+                    }
+
+                    BroadcastNotificationRequested?.Invoke(item);
+                    if (AppSettings.Current.EnableUpdateNotifications)
+                        PushNotificationService.ShowUpdateNotification(item.Title, item.Message, item.IsWarningOrCritical);
+                }
+                return item;
+            }
+            catch
+            {
+                return null;
+            }
+            finally
+            {
+                _isCheckingBroadcast = false;
+            }
         }
 
         public async Task<UpdateCheckResult> CheckForUpdatesAsync(bool manual = false, CancellationToken ct = default)

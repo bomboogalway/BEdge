@@ -78,7 +78,7 @@ Name: "{group}\Uninstall BEdge"; Filename: "{uninstallexe}"; Check: IsStandardIn
 Name: "{autodesktop}\BEdge"; Filename: "{app}\{#MyAppExeName}"; IconFilename: "{app}\BEdge.ico"; Tasks: desktopicon; Check: IsStandardInstall
 
 [Run]
-Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppShortName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent unchecked
+Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppShortName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent unchecked shellexec
 
 [Code]
 var

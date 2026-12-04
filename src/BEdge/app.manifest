@@ -4,9 +4,9 @@
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
     <security>
       <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
-        <!-- BEdge starts without elevation so scanning and reporting work for standard users.
-             Operations that change the system relaunch BEdge elevated through the normal UAC prompt. -->
-        <requestedExecutionLevel level="asInvoker" uiAccess="false" />
+        <!-- BEdge starts elevated via Windows UAC so system-level Edge removal,
+             leftover cleanup, and restore operations work immediately as Administrator. -->
+        <requestedExecutionLevel level="requireAdministrator" uiAccess="false" />
       </requestedPrivileges>
     </security>
   </trustInfo>

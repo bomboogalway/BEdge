@@ -14,7 +14,7 @@
                     <TextBlock Text="Disable or uninstall Internet Explorer 11 via official Windows DISM servicing while keeping shared system DLLs and WebView2 protected." Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                    <Border x:Name="IePill" Margin="0,0,10,0" Padding="10,4" CornerRadius="0" Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1">
+                    <Border x:Name="IePill" Margin="0,0,10,0" Padding="10,4" CornerRadius="11" Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1">
                         <StackPanel Orientation="Horizontal">
                             <Ellipse x:Name="IePillDot" Width="6" Height="6" Fill="{DynamicResource NeutralBrush}" Margin="0,0,6,0" VerticalAlignment="Center" />
                             <TextBlock x:Name="IeBadge" Text="Checking…" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource NeutralBrush}" />
@@ -57,7 +57,7 @@
                             <TextBlock x:Name="IeDetailsText" Text="Scanning Optional Feature and Capability state…" Style="{StaticResource MutedTextStyle}" Margin="0,4,0,0" />
                         </StackPanel>
 
-                        <Border x:Name="DismArchBadge" Grid.Column="2" VerticalAlignment="Top" Padding="9,4" CornerRadius="0"
+                        <Border x:Name="DismArchBadge" Grid.Column="2" VerticalAlignment="Top" Padding="9,4" CornerRadius="8"
                                 Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
                             <TextBlock x:Name="DismArchText" Text="DISM Native" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
                         </Border>
@@ -65,7 +65,7 @@
 
                     <!-- 4 Animated KPI Tiles -->
                     <UniformGrid Columns="4" Margin="-5,0">
-                        <Border x:Name="IeTileVersion" Margin="5,0" Padding="14,12" CornerRadius="0" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
+                        <Border x:Name="IeTileVersion" Margin="5,0" Padding="14,12" CornerRadius="8" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <Ellipse x:Name="IeDotVersion" Width="6" Height="6" Fill="{DynamicResource NeutralBrush}" Margin="0,0,6,0" VerticalAlignment="Center" />
@@ -76,7 +76,7 @@
                             </StackPanel>
                         </Border>
 
-                        <Border x:Name="IeTileFeature" Margin="5,0" Padding="14,12" CornerRadius="0" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
+                        <Border x:Name="IeTileFeature" Margin="5,0" Padding="14,12" CornerRadius="8" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <Ellipse x:Name="IeDotFeature" Width="6" Height="6" Fill="{DynamicResource WarningBrush}" Margin="0,0,6,0" VerticalAlignment="Center" />
@@ -87,7 +87,7 @@
                             </StackPanel>
                         </Border>
 
-                        <Border x:Name="IeTileCap" Margin="5,0" Padding="14,12" CornerRadius="0" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
+                        <Border x:Name="IeTileCap" Margin="5,0" Padding="14,12" CornerRadius="8" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <Ellipse x:Name="IeDotCap" Width="6" Height="6" Fill="{DynamicResource WarningBrush}" Margin="0,0,6,0" VerticalAlignment="Center" />
@@ -98,7 +98,7 @@
                             </StackPanel>
                         </Border>
 
-                        <Border x:Name="IeTileProc" Margin="5,0" Padding="14,12" CornerRadius="0" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
+                        <Border x:Name="IeTileProc" Margin="5,0" Padding="14,12" CornerRadius="8" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <Ellipse x:Name="IeDotProc" Width="6" Height="6" Fill="{DynamicResource NeutralBrush}" Margin="0,0,6,0" VerticalAlignment="Center" />
@@ -115,46 +115,46 @@
             <!-- Visual Servicing Architecture Split Card -->
             <Border x:Name="ArchCard" Style="{StaticResource CardBorderStyle}" Padding="16" Margin="0,0,0,14">
                 <UniformGrid Columns="2" Margin="-6,0">
-                    <Border Margin="6,0" Padding="14,12" CornerRadius="0" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
+                    <Border Margin="6,0" Padding="14,12" CornerRadius="8" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                                 <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" FontSize="13" Foreground="{DynamicResource BrandBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
                                 <TextBlock Text="What DISM Safely Removes" FontWeight="SemiBold" FontSize="13" />
                             </StackPanel>
                             <WrapPanel>
-                                <Border Padding="8,3" Margin="0,0,6,6" CornerRadius="0" Background="{DynamicResource BrandSurfaceBrush}" BorderBrush="{DynamicResource BrandBorderBrush}" BorderThickness="1">
+                                <Border Padding="8,3" Margin="0,0,6,6" CornerRadius="6" Background="{DynamicResource BrandSurfaceBrush}" BorderBrush="{DynamicResource BrandBorderBrush}" BorderThickness="1">
                                     <TextBlock Text="iexplore.exe Standalone Browser" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource BrandBrush}" />
                                 </Border>
-                                <Border Padding="8,3" Margin="0,0,6,6" CornerRadius="0" Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1">
+                                <Border Padding="8,3" Margin="0,0,6,6" CornerRadius="6" Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1">
                                     <TextBlock Text="Optional Feature / Capability" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
                                 </Border>
-                                <Border Padding="8,3" Margin="0,0,6,6" CornerRadius="0" Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1">
+                                <Border Padding="8,3" Margin="0,0,6,6" CornerRadius="6" Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1">
                                     <TextBlock Text="Optional .lnk Shortcuts" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
                                 </Border>
                             </WrapPanel>
                         </StackPanel>
                     </Border>
 
-                    <Border Margin="6,0" Padding="14,12" CornerRadius="0" Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
+                    <Border Margin="6,0" Padding="14,12" CornerRadius="8" Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                                 <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE72E;" FontSize="13" Foreground="{DynamicResource GoodBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
                                 <TextBlock Text="What Stays 100% Protected" FontWeight="SemiBold" FontSize="13" Foreground="{DynamicResource GoodBrush}" />
                             </StackPanel>
                             <WrapPanel>
-                                <Border Padding="8,3" Margin="0,0,6,6" CornerRadius="0" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
+                                <Border Padding="8,3" Margin="0,0,6,6" CornerRadius="6" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
                                     <TextBlock Text="mshtml.dll" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" />
                                 </Border>
-                                <Border Padding="8,3" Margin="0,0,6,6" CornerRadius="0" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
+                                <Border Padding="8,3" Margin="0,0,6,6" CornerRadius="6" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
                                     <TextBlock Text="ieframe.dll" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" />
                                 </Border>
-                                <Border Padding="8,3" Margin="0,0,6,6" CornerRadius="0" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
+                                <Border Padding="8,3" Margin="0,0,6,6" CornerRadius="6" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
                                     <TextBlock Text="wininet.dll" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" />
                                 </Border>
-                                <Border Padding="8,3" Margin="0,0,6,6" CornerRadius="0" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
+                                <Border Padding="8,3" Margin="0,0,6,6" CornerRadius="6" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
                                     <TextBlock Text="urlmon.dll" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" />
                                 </Border>
-                                <Border Padding="8,3" Margin="0,0,6,6" CornerRadius="0" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
+                                <Border Padding="8,3" Margin="0,0,6,6" CornerRadius="6" Background="{DynamicResource CardBackgroundBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
                                     <TextBlock Text="WebView2 Runtime" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" />
                                 </Border>
                             </WrapPanel>
@@ -172,7 +172,7 @@
                         <RadioButton x:Name="RadFeature" Style="{StaticResource OptionCardRadioStyle}" GroupName="IeMethod" IsChecked="True" Margin="5,0" Checked="Method_Changed">
                             <StackPanel>
                                 <TextBlock Text="Disable Optional Feature" FontWeight="SemiBold" FontSize="13" />
-                                <Border HorizontalAlignment="Left" Margin="0,5,0,6" Padding="7,2" CornerRadius="0" Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
+                                <Border HorizontalAlignment="Left" Margin="0,5,0,6" Padding="7,2" CornerRadius="6" Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
                                     <TextBlock Text="Recommended · Reversible Offline" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" />
                                 </Border>
                                 <TextBlock Text="Runs DISM /Disable-Feature on Internet-Explorer-Optional. Removes standalone iexplore.exe while preserving Edge IE Mode and shared Windows DLLs."
@@ -183,7 +183,7 @@
                         <RadioButton x:Name="RadCapability" Style="{StaticResource OptionCardRadioStyle}" GroupName="IeMethod" Margin="5,0" Checked="Method_Changed">
                             <StackPanel>
                                 <TextBlock Text="Uninstall Optional Capability" FontWeight="SemiBold" FontSize="13" />
-                                <Border HorizontalAlignment="Left" Margin="0,5,0,6" Padding="7,2" CornerRadius="0" Background="{DynamicResource WarningSurfaceBrush}" BorderBrush="{DynamicResource WarningBorderBrush}" BorderThickness="1">
+                                <Border HorizontalAlignment="Left" Margin="0,5,0,6" Padding="7,2" CornerRadius="6" Background="{DynamicResource WarningSurfaceBrush}" BorderBrush="{DynamicResource WarningBorderBrush}" BorderThickness="1">
                                     <TextBlock Text="Full Removal · Disables Edge IE Mode" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource WarningBrush}" />
                                 </Border>
                                 <TextBlock Text="Runs DISM /Remove-Capability (same as Windows Optional Features → Uninstall). May require Windows Update to reinstall later."
@@ -193,7 +193,7 @@
                     </UniformGrid>
 
                     <!-- Animated Live Method Impact Preview Bar -->
-                    <Border x:Name="ImpactPreviewBar" Padding="14,11" CornerRadius="0" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1" Margin="0,0,0,14">
+                    <Border x:Name="ImpactPreviewBar" Padding="14,11" CornerRadius="8" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1" Margin="0,0,0,14">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="180" />
@@ -230,7 +230,7 @@
                     <Grid Margin="0,0,0,12">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <TextBlock Text="Pre-Flight Safety Verification" Style="{StaticResource SectionTitleStyle}" VerticalAlignment="Center" />
-                            <Border x:Name="IeSafetySummaryPill" Margin="10,0,0,0" Padding="9,3" CornerRadius="0"
+                            <Border x:Name="IeSafetySummaryPill" Margin="10,0,0,0" Padding="9,3" CornerRadius="10"
                                     Background="{DynamicResource GoodSurfaceBrush}" BorderBrush="{DynamicResource GoodBorderBrush}" BorderThickness="1">
                                 <TextBlock x:Name="IeSafetySummaryText" Text="Checking…" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource GoodBrush}" />
                             </Border>
@@ -247,7 +247,7 @@
                             <DataGridTemplateColumn Header="STATUS" Width="98">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Border Padding="8,2" CornerRadius="0" HorizontalAlignment="Left"
+                                        <Border Padding="8,2" CornerRadius="9" HorizontalAlignment="Left"
                                                 Background="{Binding Converter={StaticResource SemanticBrush}, ConverterParameter=bg}"
                                                 BorderBrush="{Binding Converter={StaticResource SemanticBrush}, ConverterParameter=border}" BorderThickness="1">
                                             <TextBlock Text="{Binding Converter={StaticResource SafetyCheckStatus}}" FontSize="11" FontWeight="SemiBold"
@@ -260,7 +260,7 @@
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <Border Padding="14,11" CornerRadius="0" Background="{DynamicResource BrandSurfaceBrush}" BorderBrush="{DynamicResource BrandBorderBrush}" BorderThickness="1" Margin="0,0,0,14">
+                    <Border Padding="14,11" CornerRadius="8" Background="{DynamicResource BrandSurfaceBrush}" BorderBrush="{DynamicResource BrandBorderBrush}" BorderThickness="1" Margin="0,0,0,14">
                         <CheckBox x:Name="ChkConfirm" Content="I understand that DISM servicing modifies Windows features (and may require a restart) while keeping shared Windows DLLs intact." FontWeight="SemiBold" />
                     </Border>
 
@@ -331,7 +331,7 @@
                             <DataGridTemplateColumn Header="STATUS" Width="100">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Border Padding="8,2" CornerRadius="0" HorizontalAlignment="Left"
+                                        <Border Padding="8,2" CornerRadius="9" HorizontalAlignment="Left"
                                                 Background="{Binding Passed, Converter={StaticResource SemanticBrush}, ConverterParameter=bg}"
                                                 BorderBrush="{Binding Passed, Converter={StaticResource SemanticBrush}, ConverterParameter=border}" BorderThickness="1">
                                             <TextBlock Text="{Binding Passed, Converter={StaticResource BoolToStatusText}, ConverterParameter=Pass|Attention}" FontSize="11" FontWeight="SemiBold"

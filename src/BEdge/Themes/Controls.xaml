@@ -53,7 +53,7 @@
         <Setter Property="Background" Value="{DynamicResource CardBackgroundBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushSubtle}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="CornerRadius" Value="12" />
         <Setter Property="Padding" Value="18" />
         <Setter Property="SnapsToDevicePixels" Value="True" />
     </Style>
@@ -72,7 +72,7 @@
         <Setter Property="Background" Value="{DynamicResource GoodSurfaceBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource GoodBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="CornerRadius" Value="10" />
         <Setter Property="Padding" Value="14,11" />
     </Style>
 
@@ -80,7 +80,7 @@
         <Setter Property="Background" Value="{DynamicResource WarningSurfaceBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource WarningBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="CornerRadius" Value="10" />
         <Setter Property="Padding" Value="14,11" />
     </Style>
 
@@ -88,7 +88,7 @@
         <Setter Property="Background" Value="{DynamicResource SubtleSurfaceBrush}" />
         <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushSubtle}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="CornerRadius" Value="10" />
         <Setter Property="Padding" Value="14,11" />
     </Style>
 
@@ -108,9 +108,9 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="0" SnapsToDevicePixels="True">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" SnapsToDevicePixels="True">
                         <Grid>
-                            <Border Height="15" VerticalAlignment="Top" CornerRadius="0" Background="{DynamicResource GlassSheenBrush}" IsHitTestVisible="False" />
+                            <Border Height="15" VerticalAlignment="Top" CornerRadius="7,7,0,0" Background="{DynamicResource GlassSheenBrush}" IsHitTestVisible="False" />
                             <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Grid>
                     </Border>
@@ -145,9 +145,9 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="0" SnapsToDevicePixels="True">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" SnapsToDevicePixels="True">
                         <Grid>
-                            <Border Height="15" VerticalAlignment="Top" CornerRadius="0" Background="{DynamicResource GlassSheenBrush}" IsHitTestVisible="False" />
+                            <Border Height="15" VerticalAlignment="Top" CornerRadius="7,7,0,0" Background="{DynamicResource GlassSheenBrush}" IsHitTestVisible="False" />
                             <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Grid>
                     </Border>
@@ -182,9 +182,9 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="0" SnapsToDevicePixels="True">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" SnapsToDevicePixels="True">
                         <Grid>
-                            <Border Height="15" VerticalAlignment="Top" CornerRadius="0" Background="{DynamicResource GlassSheenBrush}" IsHitTestVisible="False" />
+                            <Border Height="15" VerticalAlignment="Top" CornerRadius="7,7,0,0" Background="{DynamicResource GlassSheenBrush}" IsHitTestVisible="False" />
                             <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Grid>
                     </Border>
@@ -212,9 +212,9 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="0" SnapsToDevicePixels="True">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" SnapsToDevicePixels="True">
                         <Grid>
-                            <Border Height="12" VerticalAlignment="Top" CornerRadius="0" Background="{DynamicResource GlassSheenBrush}" IsHitTestVisible="False" />
+                            <Border Height="12" VerticalAlignment="Top" CornerRadius="5,5,0,0" Background="{DynamicResource GlassSheenBrush}" IsHitTestVisible="False" />
                             <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" />
                         </Grid>
                     </Border>
@@ -249,7 +249,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="0" Padding="{TemplateBinding Padding}">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <ControlTemplate.Triggers>
@@ -278,7 +278,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="0" SnapsToDevicePixels="True">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="7" SnapsToDevicePixels="True">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <ControlTemplate.Triggers>
@@ -296,7 +296,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="0" SnapsToDevicePixels="True">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="7" SnapsToDevicePixels="True">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <ControlTemplate.Triggers>
@@ -327,13 +327,13 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
-                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="0" Padding="{TemplateBinding Padding}">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="5" />
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
-                            <Border x:Name="Pill" Width="3" Height="16" CornerRadius="0" Background="{DynamicResource BrandBrush}" Visibility="Collapsed" HorizontalAlignment="Left" />
+                            <Border x:Name="Pill" Width="3" Height="16" CornerRadius="1.5" Background="{DynamicResource BrandBrush}" Visibility="Collapsed" HorizontalAlignment="Left" />
                             <ContentPresenter Grid.Column="1" VerticalAlignment="Center" Margin="6,0,0,0" />
                         </Grid>
                     </Border>
@@ -366,7 +366,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="CheckBox">
                     <StackPanel Orientation="Horizontal" Background="Transparent">
-                        <Border x:Name="Box" Width="16" Height="16" CornerRadius="0" Margin="0,1,9,0" VerticalAlignment="Top"
+                        <Border x:Name="Box" Width="16" Height="16" CornerRadius="4" Margin="0,1,9,0" VerticalAlignment="Top"
                                 Background="{DynamicResource InputBackgroundBrush}"
                                 BorderBrush="{DynamicResource BorderBrushStrong}" BorderThickness="1.2">
                             <Path x:Name="CheckMark" Data="M 3,8 L 6.5,11.5 L 13,4.5" Stroke="{DynamicResource AccentTextBrush}"
@@ -442,7 +442,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
-                    <Border x:Name="Card" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="0" Padding="14,12">
+                    <Border x:Name="Card" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="10" Padding="14,12">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto" />
@@ -484,14 +484,14 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="CheckBox">
-                    <Border x:Name="Card" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="0" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                    <Border x:Name="Card" Background="{DynamicResource SubtleSurfaceBrush}" BorderBrush="{DynamicResource BorderBrushSubtle}" BorderThickness="1" CornerRadius="10" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <ContentPresenter Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0" />
-                            <Border x:Name="Box" Grid.Column="1" Width="16" Height="16" CornerRadius="0" VerticalAlignment="Top"
+                            <Border x:Name="Box" Grid.Column="1" Width="16" Height="16" CornerRadius="4" VerticalAlignment="Top"
                                     Background="{DynamicResource InputBackgroundBrush}"
                                     BorderBrush="{DynamicResource BorderBrushStrong}" BorderThickness="1.2">
                                 <Path x:Name="CheckMark" Data="M 3,8 L 6.5,11.5 L 13,4.5" Stroke="{DynamicResource AccentTextBrush}"
@@ -536,7 +536,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="TextBox">
-                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="0" SnapsToDevicePixels="True">
+                    <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" SnapsToDevicePixels="True">
                         <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
                     </Border>
                     <ControlTemplate.Triggers>
@@ -563,11 +563,11 @@
             <Setter.Value>
                 <ControlTemplate TargetType="ProgressBar">
                     <Grid x:Name="TemplateRoot" SnapsToDevicePixels="True">
-                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="0" />
-                        <Border x:Name="PART_Track" Margin="1" CornerRadius="0" />
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="3" />
+                        <Border x:Name="PART_Track" Margin="1" CornerRadius="2.5" />
                         <Decorator x:Name="PART_Indicator" HorizontalAlignment="Left" Margin="1">
-                            <Border Background="{TemplateBinding Foreground}" CornerRadius="0">
-                                <Border Height="1.5" VerticalAlignment="Top" CornerRadius="0" Background="#26FFFFFF" />
+                            <Border Background="{TemplateBinding Foreground}" CornerRadius="2.5">
+                                <Border Height="1.5" VerticalAlignment="Top" CornerRadius="2,2,0,0" Background="#26FFFFFF" />
                             </Border>
                         </Decorator>
                     </Grid>
@@ -590,7 +590,7 @@
                                 <Thumb>
                                     <Thumb.Template>
                                         <ControlTemplate TargetType="Thumb">
-                                            <Border x:Name="ThumbBd" Background="{DynamicResource ScrollThumbBrush}" CornerRadius="0" Margin="2,2" />
+                                            <Border x:Name="ThumbBd" Background="{DynamicResource ScrollThumbBrush}" CornerRadius="3" Margin="2,2" />
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
                                                     <Setter TargetName="ThumbBd" Property="Background" Value="{DynamicResource ScrollThumbHoverBrush}" />
@@ -620,7 +620,7 @@
                                         <Thumb>
                                             <Thumb.Template>
                                                 <ControlTemplate TargetType="Thumb">
-                                                    <Border x:Name="ThumbBd" Background="{DynamicResource ScrollThumbBrush}" CornerRadius="0" Margin="2,2" />
+                                                    <Border x:Name="ThumbBd" Background="{DynamicResource ScrollThumbBrush}" CornerRadius="3" Margin="2,2" />
                                                     <ControlTemplate.Triggers>
                                                         <Trigger Property="IsMouseOver" Value="True">
                                                             <Setter TargetName="ThumbBd" Property="Background" Value="{DynamicResource ScrollThumbHoverBrush}" />
@@ -754,10 +754,10 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="TabItem">
-                    <Border x:Name="Bd" Background="Transparent" BorderThickness="1,1,1,0" BorderBrush="Transparent" CornerRadius="0" Margin="0,0,4,-1" Cursor="Hand">
+                    <Border x:Name="Bd" Background="Transparent" BorderThickness="1,1,1,0" BorderBrush="Transparent" CornerRadius="8,8,0,0" Margin="0,0,4,-1" Cursor="Hand">
                         <Grid>
                             <ContentPresenter ContentSource="Header" Margin="{TemplateBinding Padding}" />
-                            <Border x:Name="GlowLine" Height="2" VerticalAlignment="Bottom" CornerRadius="0" Background="{DynamicResource BrandBrush}" Visibility="Collapsed" />
+                            <Border x:Name="GlowLine" Height="2" VerticalAlignment="Bottom" CornerRadius="1" Background="{DynamicResource BrandBrush}" Visibility="Collapsed" />
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>

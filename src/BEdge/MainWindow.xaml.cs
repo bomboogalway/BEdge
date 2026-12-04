@@ -15,6 +15,7 @@ namespace BEdge
     {
         private readonly AppState _state = AppState.Instance;
         private UpdateCheckResult _toastUpdate;
+        private BroadcastNotification _toastBroadcast;
         private bool _toastIsPreview;
         private WindowState _lastWindowState = WindowState.Normal;
         private bool _isMinimizing;
@@ -36,6 +37,8 @@ namespace BEdge
             _state.NavigationRequested += SwitchPage;
             _state.UpdateNotificationRequested += (upd, isTest) =>
                 Dispatcher.BeginInvoke(new Action(() => ShowUpdateToast(upd, isTest)));
+            _state.BroadcastNotificationRequested += msg =>
+                Dispatcher.BeginInvoke(new Action(() => ShowBroadcastToast(msg)));
             PushNotificationService.NotificationActivated += () =>
                 Dispatcher.BeginInvoke(new Action(OnNativePushNotificationClicked));
             _state.ScanCompleted += () => Dispatcher.BeginInvoke(new Action(() =>
@@ -146,9 +149,6 @@ namespace BEdge
                 int dark = 1;
                 DwmSetWindowAttribute(hwnd, 20, ref dark, sizeof(int)); // DWMWA_USE_IMMERSIVE_DARK_MODE
                 DwmSetWindowAttribute(hwnd, 19, ref dark, sizeof(int)); // Windows 10 pre-20H1 fallback
-
-                int cornerPref = 1; // DWMWCP_DONOTROUND
-                DwmSetWindowAttribute(hwnd, 33, ref cornerPref, sizeof(int)); // DWMWA_WINDOW_CORNER_PREFERENCE
             }
             catch { }
         }
@@ -158,8 +158,10 @@ namespace BEdge
         private void UpdateRootClip()
         {
             if (RootClip == null || RootGrid == null) return;
-            RootClip.RadiusX = 0;
-            RootClip.RadiusY = 0;
+            bool max = WindowState == WindowState.Maximized;
+            double radius = max ? 0 : 13;
+            RootClip.RadiusX = radius;
+            RootClip.RadiusY = radius;
             RootClip.Rect = new Rect(0, 0, Math.Max(0, RootGrid.ActualWidth), Math.Max(0, RootGrid.ActualHeight));
         }
 
@@ -168,17 +170,17 @@ namespace BEdge
             bool max = WindowState == WindowState.Maximized;
             var margin = max ? new Thickness(0) : new Thickness(12);
             OuterChromeBorder.Margin = margin;
-            OuterChromeBorder.CornerRadius = new CornerRadius(0);
+            OuterChromeBorder.CornerRadius = max ? new CornerRadius(0) : new CornerRadius(14);
             OuterChromeBorder.BorderThickness = max ? new Thickness(0) : new Thickness(1);
             ShadowLayer.Margin = margin;
-            ShadowLayer.CornerRadius = new CornerRadius(0);
+            ShadowLayer.CornerRadius = OuterChromeBorder.CornerRadius;
             ShadowLayer.Visibility = max ? Visibility.Collapsed : Visibility.Visible;
 
             if (AppWindowChrome != null)
             {
                 AppWindowChrome.CaptionHeight = max ? 46 : 58;
                 AppWindowChrome.ResizeBorderThickness = max ? new Thickness(0) : new Thickness(14);
-                AppWindowChrome.CornerRadius = new CornerRadius(0);
+                AppWindowChrome.CornerRadius = max ? new CornerRadius(0) : new CornerRadius(14);
             }
 
             MaximizeGlyph.Text = max ? "\uE923" : "\uE922";
@@ -207,14 +209,21 @@ namespace BEdge
                 {
                     GlobalProgress.Value = _state.BusyPercent;
                 }
-                else if (e.PropertyName == nameof(AppState.HasAvailableUpdate) || e.PropertyName == nameof(AppState.LatestUpdate))
+                else if (e.PropertyName == nameof(AppState.HasAvailableUpdate)
+                         || e.PropertyName == nameof(AppState.LatestUpdate)
+                         || e.PropertyName == nameof(AppState.HasActiveBroadcast)
+                         || e.PropertyName == nameof(AppState.LatestBroadcast))
                 {
                     bool hasUpd = _state.HasAvailableUpdate;
-                    UpdateBadgeDot.Visibility = hasUpd ? Visibility.Visible : Visibility.Collapsed;
-                    UiAnimations.SetPulse(UpdateBadgeDot, hasUpd, 0.4, 1.0, 1.25, 1100);
+                    bool hasBroadcast = _state.HasActiveBroadcast;
+                    bool showDot = hasUpd || hasBroadcast;
+                    UpdateBadgeDot.Visibility = showDot ? Visibility.Visible : Visibility.Collapsed;
+                    UiAnimations.SetPulse(UpdateBadgeDot, showDot, 0.4, 1.0, 1.25, 1100);
                     UpdateBellButton.ToolTip = hasUpd
                         ? $"BEdge v{_state.LatestUpdate.LatestVersion} available — click to view update"
-                        : "Check update notifications & settings";
+                        : (hasBroadcast
+                            ? $"{_state.LatestBroadcast.Title} — click to view announcement"
+                            : "Check update notifications & settings");
                 }
                 else if (e.PropertyName == nameof(AppState.IsUpdating))
                 {
@@ -250,15 +259,48 @@ namespace BEdge
                 Activate();
                 if (_state.HasAvailableUpdate)
                     ShowUpdateToast(_state.LatestUpdate, isTest: false);
+                else if (_state.HasActiveBroadcast)
+                    ShowBroadcastToast(_state.LatestBroadcast);
                 else
                     _state.Navigate(NavPage.Settings);
             }
             catch { }
         }
 
+        public void ShowBroadcastToast(BroadcastNotification msg)
+        {
+            if (msg == null) return;
+            _toastBroadcast = msg;
+            _toastUpdate = null;
+            _toastIsPreview = false;
+
+            ToastTitleText.Text = msg.Title;
+            ToastVersionText.Text = string.Equals(msg.Severity, "critical", StringComparison.OrdinalIgnoreCase)
+                ? "Alert"
+                : (string.Equals(msg.Severity, "warning", StringComparison.OrdinalIgnoreCase) ? "Notice" : "Live");
+            ToastSubheadText.Text = "BEdge Announcement";
+            ToastBodyText.Text = msg.Message;
+
+            ToastProgressPanel.Visibility = Visibility.Collapsed;
+            bool hasAction = !string.IsNullOrWhiteSpace(msg.ActionUrl);
+            ToastUpdateNowBtn.Content = hasAction
+                ? (string.IsNullOrWhiteSpace(msg.ActionLabel) ? "Open Link" : msg.ActionLabel)
+                : "Got It";
+            ToastUpdateNowBtn.IsEnabled = true;
+            ToastSettingsBtn.Visibility = Visibility.Collapsed;
+            ToastSkipBtn.Visibility = Visibility.Collapsed;
+
+            bool wasCollapsed = UpdateToastOverlay.Visibility != Visibility.Visible;
+            UpdateToastOverlay.Visibility = Visibility.Visible;
+            if (wasCollapsed)
+                UiAnimations.SlideFadeIn(UpdateToastOverlay, 24, 10, 260);
+            UiAnimations.PopScale(ToastIconBadge, 0.84, 240);
+        }
+
         public void ShowUpdateToast(UpdateCheckResult update, bool isTest)
         {
             if (update == null) return;
+            _toastBroadcast = null;
             _toastUpdate = update;
             _toastIsPreview = isTest;
 
@@ -274,6 +316,7 @@ namespace BEdge
             ToastProgressPanel.Visibility = _state.IsUpdating ? Visibility.Visible : Visibility.Collapsed;
             ToastUpdateNowBtn.Content = isTest ? "Open Update Settings" : "Update Now";
             ToastUpdateNowBtn.IsEnabled = !_state.IsUpdating;
+            ToastSettingsBtn.Visibility = Visibility.Visible;
             ToastSkipBtn.Visibility = isTest ? Visibility.Collapsed : Visibility.Visible;
 
             bool wasCollapsed = UpdateToastOverlay.Visibility != Visibility.Visible;
@@ -298,6 +341,13 @@ namespace BEdge
                 else
                     ShowUpdateToast(_state.LatestUpdate, isTest: false);
             }
+            else if (_state.HasActiveBroadcast)
+            {
+                if (UpdateToastOverlay.Visibility == Visibility.Visible)
+                    HideUpdateToast();
+                else
+                    ShowBroadcastToast(_state.LatestBroadcast);
+            }
             else
             {
                 _state.Navigate(NavPage.Settings);
@@ -306,6 +356,18 @@ namespace BEdge
 
         private async void ToastUpdateNow_Click(object sender, RoutedEventArgs e)
         {
+            if (_toastBroadcast != null)
+            {
+                var actionUrl = BroadcastNotificationManager.SanitizeHttpsUrl(_toastBroadcast.ActionUrl);
+                HideUpdateToast();
+                if (!string.IsNullOrEmpty(actionUrl))
+                {
+                    try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(actionUrl) { UseShellExecute = true }); }
+                    catch { }
+                }
+                return;
+            }
+
             if (_toastIsPreview || _toastUpdate == null)
             {
                 HideUpdateToast();

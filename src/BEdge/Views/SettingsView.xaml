@@ -67,7 +67,7 @@
                         <StackPanel Margin="0,0,20,0">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="Logs, Backups &amp; Quarantine Directory" FontWeight="SemiBold" FontSize="13.5" />
-                                <Border x:Name="StorageModePill" Margin="8,0,0,0" Padding="7,2" CornerRadius="0" Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1">
+                                <Border x:Name="StorageModePill" Margin="8,0,0,0" Padding="7,2" CornerRadius="6" Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1">
                                     <TextBlock x:Name="StorageModeText" Text="Installed" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
                                 </Border>
                             </StackPanel>
@@ -95,7 +95,7 @@
                             <StackPanel Margin="0,0,20,0">
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <TextBlock Text="Software Updates" FontWeight="SemiBold" FontSize="13.5" VerticalAlignment="Center" />
-                                    <Border x:Name="UpdateStatusPill" Margin="8,0,0,0" Padding="7,2" CornerRadius="0"
+                                    <Border x:Name="UpdateStatusPill" Margin="8,0,0,0" Padding="7,2" CornerRadius="6"
                                             Background="{DynamicResource NeutralSurfaceBrush}" BorderBrush="{DynamicResource NeutralBorderBrush}" BorderThickness="1" VerticalAlignment="Center">
                                         <TextBlock x:Name="UpdateStatusPillText" Text="Standby" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondaryBrush}" />
                                     </Border>

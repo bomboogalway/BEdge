@@ -31,6 +31,7 @@ namespace BEdge.Tests
             Run("WebView2RemovalEngine detects uninstall metadata and enforces NoRemove, admin, and process safety gates", TestWebView2RemovalEngine);
             Run("UpdateManager resolves architecture/deployment packages, versions, and HTTPS enforcement", TestUpdateManifestAndVersionResolution);
             Run("UpdateManager enforces SHA-256 + Authenticode policy, prevents Zip-Slip, and generates safe swap script", TestUpdateVerificationAndPortableSwap);
+            Run("BroadcastNotificationManager validates active broadcasts, HTTPS links, expiry, and version targeting", TestBroadcastNotificationParsing);
 
             Console.WriteLine();
             Console.WriteLine($"Summary: {_passed} passed, {_failed} failed.");
@@ -493,6 +494,53 @@ namespace BEdge.Tests
             {
                 try { Directory.Delete(root, true); } catch { }
             }
+        }
+
+        private static void TestBroadcastNotificationParsing()
+        {
+            var now = new DateTime(2026, 12, 4, 12, 0, 0, DateTimeKind.Utc);
+
+            // Inactive notification must return null
+            var inactive = BroadcastNotificationManager.ParseNotificationJson(
+                "{\"id\":\"n0\",\"title\":\"Hi\",\"message\":\"Body\",\"active\":false}", "1.6.2", now);
+            Assert(inactive == null, "Inactive broadcast must be ignored");
+
+            // Active notification with HTTPS link and valid version range
+            var activeJson = "{"
+                + "\"id\":\"20261204-01\","
+                + "\"title\":\"Live Alert\","
+                + "\"message\":\"Hello all running BEdge apps.\","
+                + "\"severity\":\"WARNING\","
+                + "\"actionLabel\":\"View Release\","
+                + "\"actionUrl\":\"https://github.com/bomboogalway/BEdge/releases\","
+                + "\"minVersion\":\"1.6.0\","
+                + "\"maxVersion\":\"2.0.0\","
+                + "\"expiresAt\":\"2026-12-05T12:00:00Z\","
+                + "\"active\":true"
+                + "}";
+            var parsed = BroadcastNotificationManager.ParseNotificationJson(activeJson, "1.6.2", now);
+            Assert(parsed != null, "Valid active broadcast should parse");
+            Assert(parsed.Id == "20261204-01" && parsed.Severity == "warning" && parsed.IsWarningOrCritical, "Broadcast fields should normalize");
+            Assert(parsed.ActionUrl == "https://github.com/bomboogalway/BEdge/releases", "HTTPS action URL should be preserved");
+
+            // Non-HTTPS action URL must be stripped
+            var badLink = BroadcastNotificationManager.ParseNotificationJson(
+                "{\"id\":\"n1\",\"title\":\"T\",\"message\":\"M\",\"actionUrl\":\"http://insecure.example/x\",\"active\":true}", "1.6.2", now);
+            Assert(badLink != null && badLink.ActionUrl == null, "Non-HTTPS actionUrl must be stripped");
+
+            // Expired notification must be skipped
+            var expired = BroadcastNotificationManager.ParseNotificationJson(
+                "{\"id\":\"n2\",\"title\":\"T\",\"message\":\"M\",\"expiresAt\":\"2026-12-04T11:59:00Z\",\"active\":true}", "1.6.2", now);
+            Assert(expired == null, "Expired broadcast must be skipped");
+
+            // Version range filtering
+            var tooOld = BroadcastNotificationManager.ParseNotificationJson(
+                "{\"id\":\"n3\",\"title\":\"T\",\"message\":\"M\",\"minVersion\":\"1.7.0\",\"active\":true}", "1.6.2", now);
+            Assert(tooOld == null, "Broadcast requiring minVersion 1.7.0 must skip 1.6.2");
+
+            var tooNew = BroadcastNotificationManager.ParseNotificationJson(
+                "{\"id\":\"n4\",\"title\":\"T\",\"message\":\"M\",\"maxVersion\":\"1.6.1\",\"active\":true}", "1.6.2", now);
+            Assert(tooNew == null, "Broadcast capped at maxVersion 1.6.1 must skip 1.6.2");
         }
     }
 }

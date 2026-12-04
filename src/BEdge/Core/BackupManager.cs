@@ -26,6 +26,8 @@ namespace BEdge.Core
         [DataMember] public DateTime? LastUpdateCheck { get; set; }
         [DataMember] public string SkippedUpdateVersion { get; set; }
         [DataMember] public string UpdateManifestUrl { get; set; } = UpdateManager.DefaultManifestUrl;
+        [DataMember] public string BroadcastFeedUrl { get; set; } = BroadcastNotificationManager.DefaultFeedUrl;
+        [DataMember] public List<string> SeenNotificationIds { get; set; } = new List<string>();
         [DataMember] public DateTime? LastScan { get; set; }
         [DataMember] public string LastScanSummary { get; set; }
 
@@ -43,6 +45,8 @@ namespace BEdge.Core
             UpdateCheckIntervalHours = 6;
             RequireAuthenticodeSignature = true;
             UpdateManifestUrl = UpdateManager.DefaultManifestUrl;
+            BroadcastFeedUrl = BroadcastNotificationManager.DefaultFeedUrl;
+            SeenNotificationIds = new List<string>();
         }
 
         private static AppSettings _current;
@@ -68,6 +72,10 @@ namespace BEdge.Core
                     }
                     if (loaded.UpdateCheckIntervalHours <= 0)
                         loaded.UpdateCheckIntervalHours = 6;
+                    if (string.IsNullOrWhiteSpace(loaded.BroadcastFeedUrl))
+                        loaded.BroadcastFeedUrl = BroadcastNotificationManager.DefaultFeedUrl;
+                    if (loaded.SeenNotificationIds == null)
+                        loaded.SeenNotificationIds = new List<string>();
                     return loaded;
                 }
             }
@@ -96,6 +104,8 @@ namespace BEdge.Core
             LastUpdateCheck = null;
             SkippedUpdateVersion = null;
             UpdateManifestUrl = UpdateManager.DefaultManifestUrl;
+            BroadcastFeedUrl = BroadcastNotificationManager.DefaultFeedUrl;
+            SeenNotificationIds = new List<string>();
             Save();
         }
     }
