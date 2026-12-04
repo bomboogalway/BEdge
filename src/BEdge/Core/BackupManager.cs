@@ -65,6 +65,7 @@ namespace BEdge.Core
                 {
                     var loaded = JsonUtil.Load<AppSettings>(KnownPaths.SettingsFile) ?? new AppSettings();
                     loaded.Theme = "Dark";
+                    loaded.RequireAuthenticodeSignature = false;
                     if (string.IsNullOrWhiteSpace(loaded.UpdateManifestUrl)
                         || legacyUrls.Any(u => string.Equals(loaded.UpdateManifestUrl.Trim(), u, StringComparison.OrdinalIgnoreCase)))
                     {

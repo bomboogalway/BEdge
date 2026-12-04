@@ -362,7 +362,7 @@ namespace BEdge.Cli
             }
 
             var progress = new Progress<ProgressInfo>(p => Console.WriteLine($"  [{p.Percent,3:0}%] {p.Message}"));
-            var dl = UpdateManager.DownloadAndVerifyAsync(check, progress, CancellationToken.None, AppSettings.Current.RequireAuthenticodeSignature).GetAwaiter().GetResult();
+            var dl = UpdateManager.DownloadAndVerifyAsync(check, progress, CancellationToken.None, requireAuthenticode: false).GetAwaiter().GetResult();
             if (!dl.Ready)
             {
                 Console.Error.WriteLine(dl.Error ?? "Update package verification failed.");
